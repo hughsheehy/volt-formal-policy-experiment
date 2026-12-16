@@ -1,0 +1,610 @@
+challenge:
+  id: "PORT-ENERGY"
+  name: "Energy Transition and Climate Change"
+  source_doc: "Volt's Energy Transition and Climate Change Policy: A Comprehensive Green Transformation of Europe"
+  mutable_by_chapters: true
+
+values:
+  - { id: VAL-1, name: "Democracy" }
+  - { id: VAL-2, name: "Subsidiarity" }
+  - { id: VAL-3, name: "Efficiency" }
+  - { id: VAL-4, name: "Transparency" }
+  - { id: VAL-5, name: "Clarity" }
+  - { id: VAL-6, name: "Ease of citizen involvement" }
+
+goals:
+  - id: ENG-GOAL-1
+    title: "Achieve EU carbon neutrality by 2040 and 80% net GHG cut by 2030"
+    description: "Reduce net EU greenhouse gas emissions by 80% by 2030 (vs. 2019) and 100% by 2040, backed by a long-term carbon negativity buffer strategy to limit warming to 1.5°C."
+    serves: [VAL-3, VAL-5]
+    source_ref: "Energy & Climate, pp. 2-4"
+
+  - id: ENG-GOAL-2
+    title: "Price 100% of EU greenhouse gas emissions and prevent carbon leakage"
+    description: "Cover all EU emissions through an expanded EU ETS and complementary carbon tax, paired with comprehensive Border Carbon Adjustments (BCAs) and end-to-end CO2e accounting."
+    serves: [VAL-3, VAL-4, VAL-5]
+    source_ref: "Energy & Climate, pp. 4-8"
+
+  - id: ENG-GOAL-3
+    title: "Decarbonize the European energy system by 2035 and secure sovereignty"
+    description: "Achieve full decarbonization of energy production and use by 2035, eliminate Russian fossil fuel dependency, liberalize and integrate electricity grids, and regulate nuclear and bioenergy within strict safety and sustainability limits."
+    serves: [VAL-3, VAL-2, VAL-6]
+    source_ref: "Energy & Climate, pp. 2, 9-17"
+
+  - id: ENG-GOAL-4
+    title: "Decarbonize road, rail, aviation, and maritime transportation"
+    description: "Shift public spending and regulation toward sustainable mobility, a European High-Speed Rail network, net-zero EU aviation by 2040, and net-zero EU maritime shipping by 2035."
+    serves: [VAL-3, VAL-4]
+    source_ref: "Energy & Climate, pp. 17-21"
+
+  - id: ENG-GOAL-5
+    title: "Achieve net-zero emissions and circularity in the EU building stock by 2035"
+    description: "Mandate near-zero energy standards for new buildings by 2030 and net-zero emissions for all buildings by 2035 through heat pumps, insulation, Whole Life Carbon standards, and accessible financing."
+    serves: [VAL-3, VAL-6]
+    source_ref: "Energy & Climate, pp. 21-24"
+
+  - id: ENG-GOAL-6
+    title: "Transform agriculture and land use into a net GHG sink"
+    description: "Replace soil-degrading industrial agriculture with regenerative practices, restore peatlands and waterways, expand protected wildlife areas, and reform the Common Agricultural Policy (CAP)."
+    serves: [VAL-2, VAL-3]
+    source_ref: "Energy & Climate, pp. 24-28"
+
+  - id: ENG-GOAL-7
+    title: "Scale natural and technological negative emissions for 1.5°C compliance"
+    description: "Deploy a diversified portfolio of carbon sinks—afforestation/reforestation, biochar (PyCCS), best-practice BECCS, and Direct Air Carbon Capture and Storage (DACCS)—matched to local conditions."
+    serves: [VAL-3, VAL-6]
+    source_ref: "Energy & Climate, pp. 27-33"
+
+  - id: ENG-GOAL-8
+    title: "Build EU-wide climate resilience and adaptive capacity"
+    description: "Protect vulnerable regions from sea-level rise and extreme weather through coordinated flood defences, disaster response, insurance risk-pooling, planned climate migration treaties, and circular-economy adaptation."
+    serves: [VAL-2, VAL-3]
+    source_ref: "Energy & Climate, pp. 32, 34"
+
+  - id: ENG-GOAL-9
+    title: "Deliver a fair, citizen-empowered transition and global climate diplomacy"
+    description: "Combine clear EU/Member State governance, CAETA coordination, participatory democracy, progressive carbon-dividend redistribution, fossil-subsidy phase-out, and assertive EU climate diplomacy."
+    serves: [VAL-1, VAL-2, VAL-4, VAL-6]
+    source_ref: "Energy & Climate, pp. 33-41"
+
+hypotheses:
+  - id: ENG-HYP-1
+    status: explicit
+    claim: "Covering 100% of EU emissions with an expanded upstream ETS (≥90% of emissions) and a complementary carbon tax for fragmented sectors corrects market failure and drives cost-effective decarbonization."
+    assumptions:
+      - "End-to-end CO2e accounting and monitoring can reliably verify emissions across sectors."
+      - "National reductions in ETS sectors are matched by certificate retirement to prevent the waterbed effect."
+    effects:
+      - target: ENG-GOAL-2
+        direction: "+help"
+        falsified_if: "ETS price volatility or free allowances undermine investment signals for abatement."
+      - target: ENG-GOAL-1
+        direction: "+help"
+    source_ref: "Energy & Climate, pp. 4-6"
+
+  - id: ENG-HYP-2
+    status: explicit
+    claim: "Comprehensive Border Carbon Adjustments (BCAs) on imports and exports prevent carbon leakage and maintain a level competitive playing field as EU carbon prices rise."
+    assumptions:
+      - "Carbon footprints of imported goods can be accurately measured rather than relying on rough averages."
+    effects:
+      - target: ENG-GOAL-2
+        direction: "+help"
+        falsified_if: "Energy-intensive industries relocate outside the EU despite BCAs, or trade retaliation blocks implementation."
+      - target: VAL-3
+        direction: "+help"
+    source_ref: "Energy & Climate, pp. 6-8"
+
+  - id: ENG-HYP-3
+    status: explicit
+    claim: "Nodal dynamic electricity pricing, cross-border TSO coordination, smart meters, and EU-funded HVDC 'electricity motorways' minimize the need for fossil-fuel backup plants in a high-renewable grid."
+    assumptions:
+      - "Demand response, storage, and cross-border transmission can balance intermittent wind and solar supply."
+    effects:
+      - target: ENG-GOAL-3
+        direction: "+help"
+        falsified_if: "Grid congestion or insufficient storage forces continued reliance on fossil-fuel peaker plants."
+      - target: VAL-3
+        direction: "+help"
+    source_ref: "Energy & Climate, pp. 9-12"
+
+  - id: ENG-HYP-4
+    status: explicit
+    claim: "Including dispatchable low-carbon nuclear energy—subject to walk-away safety, verified waste storage, and full-liability insurance—lowers total system cost and timeline risk for carbon neutrality."
+    assumptions:
+      - "Existing reactors can operate safely until end-of-lifecycle while Gen4/fusion technologies mature."
+    effects:
+      - target: ENG-GOAL-3
+        direction: "+help"
+        falsified_if: "Capital-cost overruns, project delays, or unresolved waste/liability risks make nuclear slower or costlier than renewables plus storage."
+    source_ref: "Energy & Climate, pp. 13-16"
+
+  - id: ENG-HYP-5
+    status: inferred
+    claim: "Abolishing aviation fuel tax exemptions while shifting public investment into European High-Speed Rail and night trains will induce modal shift and cut emissions with negligible net GDP or employment loss."
+    assumptions:
+      - "Harmonized rail standards (ETCS, gauge) and night-train capacity can absorb displaced short-haul air passengers."
+    effects:
+      - target: ENG-GOAL-4
+        direction: "+help"
+        falsified_if: "Air-travel demand remains inelastic without viable rail alternatives, causing disproportionate regional economic harm."
+    source_ref: "Energy & Climate, pp. 17-20"
+
+  - id: ENG-HYP-6
+    status: explicit
+    claim: "Allowing landlords to recoup energy-efficiency renovation costs via rent adjustments—strictly capped so tenants' energy-bill savings exceed rent increases—overcomes split-incentive barriers in existing buildings."
+    assumptions:
+      - "EIB low-interest financing and qualified retrofit labor are available to execute renovations at scale."
+    effects:
+      - target: ENG-GOAL-5
+        direction: "+help"
+        falsified_if: "Rent adjustments outpace actual energy savings, displacing low-income tenants."
+    source_ref: "Energy & Climate, p. 23"
+
+  - id: ENG-HYP-7
+    status: explicit
+    claim: "Adapting EU agricultural legislation to define sustainability goals and reliable evaluation methods—rather than dictating farming methods—unlocks farmer creativity and accelerates regenerative agriculture."
+    assumptions:
+      - "Farmers receive adequate financial support and expert education during the transition."
+    effects:
+      - target: ENG-GOAL-6
+        direction: "+help"
+        falsified_if: "Outcome-based flexibility leads to weak enforcement or greenwashing without measurable soil-carbon gains."
+      - target: VAL-2
+        direction: "+help"
+    source_ref: "Energy & Climate, p. 27"
+
+  - id: ENG-HYP-8
+    status: explicit
+    claim: "Early deployment of Direct Air Carbon Capture and Storage (DACCS), funded initially by a 1–2% mandatory fossil-industry removal quota, drives learning curves and scale without competing for scarce land."
+    assumptions:
+      - "Geological CO2 storage bans are lifted and DACCS energy demand drops via technological progress."
+    effects:
+      - target: ENG-GOAL-7
+        direction: "+help"
+        falsified_if: "High energy demand from DACCS diverts scarce renewable electricity away from direct fossil displacement."
+    source_ref: "Energy & Climate, pp. 32-33"
+
+  - id: ENG-HYP-9
+    status: explicit
+    claim: "Redistributing ~€200B/year in carbon-pricing proceeds within originating Member States (33% carbon dividends, 33% green product subsidies, 33% green R&D/infrastructure) offsets regressive costs and prevents populist backlash."
+    assumptions:
+      - "Revenues are returned transparently and predictably to households."
+    effects:
+      - target: ENG-GOAL-9
+        direction: "+help"
+        falsified_if: "Low-income households still face net welfare losses or perceive carbon pricing as unfair."
+      - target: VAL-4
+        direction: "+help"
+    source_ref: "Energy & Climate, pp. 37-38"
+
+  - id: ENG-HYP-10
+    status: explicit
+    claim: "Linking CAETA transition planning with citizen assemblies, participatory budgets, and real-time carbon-footprint feedback empowers citizens and can cut electricity consumption by up to 20%."
+    assumptions:
+      - "Citizens have access to clear, cradle-to-grave product carbon declarations and smart-platform feedback."
+    effects:
+      - target: ENG-GOAL-9
+        direction: "+help"
+        falsified_if: "Information and participatory platforms fail to reach beyond already-engaged demographics."
+      - target: VAL-6
+        direction: "+help"
+    source_ref: "Energy & Climate, pp. 36-37"
+
+  - id: ENG-HYP-11
+    status: explicit
+    claim: "Making EU trade agreements contingent on Paris Agreement compliance and environmental standards leverages EU market power to cut the ~90% of global emissions occurring outside Europe."
+    assumptions:
+      - "The EU maintains unified diplomatic resolve to reject or sanction non-compliant trade partners."
+    effects:
+      - target: ENG-GOAL-9
+        direction: "+help"
+        falsified_if: "Trading partners pivot to non-EU markets rather than adopting stricter climate standards."
+    source_ref: "Energy & Climate, pp. 39-40"
+
+policies:
+  - id: ENG-POL-1
+    title: "EU 2030/2040 net-zero targets and carbon-negativity buffer"
+    action: "Cut net EU GHG emissions by 80% by 2030 (vs. 2019) and 100% by 2040; support technological, structural, and behavioural transformation; and implement a long-term carbon-negativity strategy (natural and technical sinks) as a global buffer."
+    targets: [ENG-GOAL-1]
+    source_ref: "Energy & Climate, p. 4"
+
+  - id: ENG-POL-2
+    title: "Expand EU ETS upstream with accelerated cap reduction and price corridor"
+    action: "Extend the EU ETS upstream (ports, pipelines, mines) to cover ≥90% of EU emissions across energy, industry, transport, residential, and commercial sectors; reduce allowances by 8 ppts/year (2020–2030); and set an EU-wide +/-50% price corridor around the CO2e tax."
+    implements: [ENG-HYP-1]
+    source_ref: "Energy & Climate, pp. 5-6"
+
+  - id: ENG-POL-3
+    title: "Retire ETS certificates for national emission-cutting policies"
+    action: "Mandate the deletion of EU ETS certificates whenever national policies (e.g., feed-in tariffs) directly reduce emissions in ETS sectors, preventing the 'waterbed effect'."
+    implements: [ENG-HYP-1]
+    source_ref: "Energy & Climate, p. 6"
+
+  - id: ENG-POL-4
+    title: "Complementary CO2e carbon tax and double-taxation credit"
+    action: "Introduce a CO2e tax (€65.40/t in 2021 rising to €205/t in 2030, capped within scientific social-cost-of-carbon consensus) for fragmented sectors unsuitable for upstream ETS; support national/EU carbon taxes as an interim Plan B; and credit national levies against the EU CO2 price."
+    implements: [ENG-HYP-1]
+    tensions:
+      - status: explicit
+        target: "Low-income household affordability (VAL-6 / Social Equality)"
+        severity: "High"
+        resolution: "Offset via carbon dividends, green product subsidies, and fossil-subsidy redirection (ENG-POL-47)."
+    source_ref: "Energy & Climate, pp. 6, 37-38"
+
+  - id: ENG-POL-5
+    title: "End-to-end CO2e accounting and ETS/tax credits for carbon removal"
+    action: "Implement mandatory end-to-end CO2e accounting standards by 2025 with strengthened geographic/sector/company monitoring, and include permanent technological or natural GHG removals in the ETS or grant equivalent CO2e tax refunds (explicitly excluding solar geoengineering)."
+    implements: [ENG-HYP-1]
+    source_ref: "Energy & Climate, pp. 6-7"
+
+  - id: ENG-POL-6
+    title: "Sector-specific carbon pricing for LULUCF, aviation, shipping, and agriculture"
+    action: "Include LULUCF in the ETS treating each Member State as a single emitter; include aviation in the ETS with full non-CO2 multipliers, 0% free allowances, no direct-offsetting reductions, and CORSIA alignment; price maritime vessels >5,000 GT via per-voyage port berthing fees; and tax livestock/soil emissions at source."
+    implements: [ENG-HYP-1]
+    source_ref: "Energy & Climate, pp. 7-8"
+
+  - id: ENG-POL-7
+    title: "Comprehensive Border Carbon Adjustments (BCAs) and end free allowances"
+    action: "Implement BCAs across a wide range of imported goods (taxing lower-priced carbon imports and reimbursing export differences), end free allowance 'grandfathering', and channel net BCA revenues into the Paris Agreement Adaptation Fund and Green Climate Fund."
+    implements: [ENG-HYP-2]
+    cross_refs: ["MoP Global Balance: Trade & Development"]
+    contested_contradictions:
+      - status: inferred
+        claimed_conflict: "WTO free-trade rules and protectionism concerns"
+        argument: "Border adjustments on broad imports risk being challenged as disguised trade barriers or hurting developing-country exporters."
+        response_type: "mitigation_design"
+        response: "Applies symmetrical import/export carbon-price adjustments, ends domestic free allowances, and redirects net BCA gains to global climate adaptation and green funds."
+    source_ref: "Energy & Climate, p. 8"
+
+  - id: ENG-POL-8
+    title: "EU-wide fossil energy reduction targets for energy sovereignty"
+    action: "Impose additional EU-wide targets to reduce fossil energy use as early as possible to eliminate dependency on Russian oil and gas imports and achieve full energy-system decarbonization by 2035."
+    targets: [ENG-GOAL-3]
+    cross_refs: ["MoP Global Balance: EU Security & Energy Sovereignty"]
+    source_ref: "Energy & Climate, p. 9"
+
+  - id: ENG-POL-9
+    title: "Liberalize retail electricity markets and optimize cross-border TSOs"
+    action: "Separate ownership of generation, transmission, distribution, and retailing; reduce supplier-switching barriers with transparent pricing; allow direct bilateral supplier-consumer agreements; and optimize coordinated cross-border TSO networks."
+    implements: [ENG-HYP-3]
+    source_ref: "Energy & Climate, p. 9"
+
+  - id: ENG-POL-10
+    title: "Nodal dynamic electricity pricing, smart meters, and free grid access"
+    action: "Adopt EU-wide nodal dynamic electricity pricing and harmonized market regulation; roll out smart meters and variable pricing to all consumers; and grant citizens free grid access while removing private feed-in caps."
+    implements: [ENG-HYP-3]
+    tensions:
+      - status: inferred
+        target: "Consumer price predictability & smart-meter data privacy (VAL-4)"
+        severity: "Moderate"
+        resolution: "Transparent retail pricing and consumer empowerment to shift load or feed in decentralized generation."
+    source_ref: "Energy & Climate, pp. 9-10"
+
+  - id: ENG-POL-11
+    title: "Diversified renewable energy and clean-tech R&D portfolio"
+    action: "Promote R&D across geothermal, ocean thermal, tidal/wave, industrial residual heat, biomass, new wind/solar designs, sustainable chemistry, bio-based solutions, and organic/plastic waste-to-fuel technologies."
+    targets: [ENG-GOAL-3]
+    source_ref: "Energy & Climate, pp. 10-11"
+
+  - id: ENG-POL-12
+    title: "Phase out coal by 2030, ban new drilling, and ban fossil fuel ads"
+    action: "Phase out coal by 2030 (lignite by 2025); prohibit new fossil-fuel drilling permits; eliminate flaring immediately; leave 80% of known fossil fuel reserves in the ground; and ban fossil-fuel product advertising akin to cigarette ad bans."
+    targets: [ENG-GOAL-3]
+    contested_contradictions:
+      - status: inferred
+        claimed_conflict: "Commercial free speech and energy supply security"
+        argument: "Banning fossil-fuel ads restricts commercial expression, and leaving 80% of reserves unextracted risks supply shocks if clean capacity lags."
+        response_type: "precedent_and_pairing"
+        response: "Follows EU tobacco-advertising public-health precedent while pairing fossil phase-outs with accelerated RES, grid, storage, and nuclear buildout."
+    source_ref: "Energy & Climate, p. 11"
+
+  - id: ENG-POL-13
+    title: "EU-funded HVDC 'electricity motorways', smart grids, and gas-grid repurposing"
+    action: "Repurpose existing fossil gas infrastructure for Power-to-Gas, Gas-to-Power, and hydrogen; deploy smart grids with open operational grid data; and build EU-budget-funded high-voltage 'electricity motorways' and storage systems."
+    implements: [ENG-HYP-3]
+    source_ref: "Energy & Climate, pp. 11-12"
+
+  - id: ENG-POL-14
+    title: "Fast-track RES permitting, citizen financing, and demand-response parity"
+    action: "Simplify RES approval rules with participatory financing for citizens/municipalities; incentivize home/grid storage; put demand-response on equal regulatory footing with generation/storage; fund EU Agency energy-systems research; and update EN 50160 voltage standards."
+    implements: [ENG-HYP-3]
+    source_ref: "Energy & Climate, p. 12"
+
+  - id: ENG-POL-15
+    title: "Advance Gen4 nuclear fission, fusion, and medical radioisotopes"
+    action: "Promote R&D and adoption of advanced nuclear fission and fusion concepts (thorium, molten salt, liquid-metal, Gen4, fast breeder, SMRs) plus research reactors and radioisotopes for medicine, food sterilization, and space."
+    implements: [ENG-HYP-4]
+    source_ref: "Energy & Climate, pp. 13-14"
+
+  - id: ENG-POL-16
+    title: "Strict safety, public consultation, waste, and full-liability rules for new nuclear"
+    action: "Permit new nuclear reactors only if walk-away inherently safe and robust against climate/human threats; mandate public consultation and cross-border citizen indemnification; require verified long-term waste storage with independent risk assessments; and enforce mandatory cradle-to-grave liability insurance."
+    implements: [ENG-HYP-4]
+    tensions:
+      - status: explicit
+        target: "Nuclear accident, waste, and taxpayer-bailout risks"
+        severity: "High"
+        resolution: "Explicitly resolved via walk-away safety requirement, proven waste storage, and mandatory full-chain liability insurance so utilities internalize all risk costs."
+    source_ref: "Energy & Climate, pp. 14-15"
+
+  - id: ENG-POL-17
+    title: "Lifecycle rules, waste directive reform, and subsidiarity exit for existing nuclear"
+    action: "Allow approved/existing reactors to operate until lifecycle end (then decommission, refurbish, or upgrade to low-waste inherent safety); prohibit runtime extensions once viable next-gen nuclear or renewables suffice; reform the Radioactive Waste Directive; and allow subsidiarity-based early decommissioning if nearby populations favour a nuclear exit."
+    implements: [ENG-HYP-4]
+    contested_contradictions:
+      - status: inferred
+        claimed_conflict: "Member State nuclear-exit sovereignty vs. EU climate-neutrality timeline (VAL-2)"
+        argument: "Supporting nuclear at EU level conflicts with Member States committed to rapid national nuclear phase-outs."
+        response_type: "subsidiarity_carveout"
+        response: "Explicitly empowers Member States and local populations near reactors to opt for earlier decommissioning based on subsidiarity."
+    source_ref: "Energy & Climate, pp. 15-16"
+
+  - id: ENG-POL-18
+    title: "Reform EU RED directive to limit bioenergy to sustainable waste/local biomass"
+    action: "Reform the EU Renewable Energy Directive (RED) to prohibit uncompensated wood harvesting for bioenergy, prioritize local sourcing and waste biomass, and avoid deforestation or food-crop competition."
+    targets: [ENG-GOAL-3]
+    source_ref: "Energy & Climate, pp. 16-17"
+
+  - id: ENG-POL-19
+    title: "Urban green zones, public transit, cycling, and shared mobility"
+    action: "Shift public spending from roads/airports to sustainable transport; harmonize urban green zones in towns >50,000 inhabitants; expand city public transit, bike lanes, and shared mobility; and offer free public parking for electric cars."
+    targets: [ENG-GOAL-4]
+    source_ref: "Energy & Climate, pp. 17-18"
+
+  - id: ENG-POL-20
+    title: "Ban fossil fuels in road vehicles by 2035 and redirect EV/synfuel subsidies"
+    action: "Ban fossil fuels in road vehicles by 2035 (permitting internal combustion engines running on biofuels or net-zero synfuels) and redirect subsidies to R&D, purchase incentives, and EU-wide charging/refuelling networks."
+    targets: [ENG-GOAL-4]
+    contested_contradictions:
+      - status: inferred
+        claimed_conflict: "Technological neutrality & rural affordability"
+        argument: "Mandating battery-electric vehicles could strand rural drivers and existing automotive supply chains."
+        response_type: "scope_clarification"
+        response: "Bans fossil fuels rather than internal combustion engines themselves, allowing biofuels and synfuels alongside EV subsidies."
+    source_ref: "Energy & Climate, p. 18"
+
+  - id: ENG-POL-21
+    title: "Dynamic traffic management, lower speed limits, and transport efficiency rules"
+    action: "Promote smart dynamic road traffic management and innovative road-charging solutions, enforce reduced speed limits (e.g., 120 to 110 km/h), and extend energy-efficiency obligations to the transport sector."
+    targets: [ENG-GOAL-4]
+    source_ref: "Energy & Climate, pp. 18-19"
+
+  - id: ENG-POL-22
+    title: "European High-Speed Rail, night trains, and technical rail harmonization"
+    action: "Invest heavily in European High-Speed Rail (HSR), long/medium-distance passenger/freight rail, and national/international night trains; harmonize ETCS, platform heights, track gauges, and vehicle approvals across Europe."
+    implements: [ENG-HYP-5]
+    source_ref: "Energy & Climate, p. 19"
+
+  - id: ENG-POL-23
+    title: "Abolish aviation fuel tax exemptions and target net-zero aviation by 2040"
+    action: "Abolish tax exemptions on aircraft fuel for European flights (with exemptions for primary residents of remote European regions) and accelerate ACARE efforts to achieve net-zero EU domestic and international aviation by 2040."
+    implements: [ENG-HYP-5]
+    tensions:
+      - status: explicit
+        target: "Remote-region connectivity & aviation sector employment"
+        severity: "Moderate"
+        resolution: "Explicitly exempts primary residents of remote European regions; footnote cites CE Delft showing -11% aviation jobs has negligible impact on total EU employment/GDP."
+    source_ref: "Energy & Climate, pp. 19-20"
+
+  - id: ENG-POL-24
+    title: "Revolutionary green aviation R&D, Single European Sky, and airport cap"
+    action: "Fund revolutionary green aviation (electro-fuels, hydrogen, electric/hybrid aircraft); implement Single European Sky efficiency and contrail-avoidance routing; mandate ticket name-swap/resale flexibility; end frequent-flyer programs; limit aircraft age/speed; and halt airport expansion unless ETS ≥ €50/ton."
+    targets: [ENG-GOAL-4]
+    source_ref: "Energy & Climate, pp. 20-21"
+
+  - id: ENG-POL-25
+    title: "Net-zero EU maritime shipping by 2035, ECAs, and shore-to-ship power"
+    action: "Target net-zero maritime emissions in European waters by 2035 with a dedicated EU agency and PPPs; designate all EU seas as Emission Control Areas (with potential 30% speed reductions); mandate public CO2 monitoring (>5,000 GT); and harmonize shore-to-ship power (SSP) at all ports."
+    targets: [ENG-GOAL-4]
+    source_ref: "Energy & Climate, p. 21"
+
+  - id: ENG-POL-26
+    title: "2030 nZEB and 2035 net-zero building standards with fossil-heating phase-out"
+    action: "Mandate near-zero energy building (nZEB) standards for all new EU buildings by 2030 and net-zero emissions for all buildings (including existing stock) by 2035, replacing fossil heating/cooling with heat pumps, renewable electric heating, and solar water heating."
+    targets: [ENG-GOAL-5]
+    source_ref: "Energy & Climate, p. 22"
+
+  - id: ENG-POL-27
+    title: "Whole Life Carbon building standards, mapping, and EIB green financing"
+    action: "Establish resource-efficient design standards measuring both Operational and Embodied ('Whole Life') Carbon via continual energy-performance mapping; enforce 'Clean Energy for All Europeans'; and provide harmonized public and low-interest EIB financing for owners."
+    targets: [ENG-GOAL-5]
+    source_ref: "Energy & Climate, p. 23"
+
+  - id: ENG-POL-28
+    title: "Modernize renovation rent rules, preserve heritage, and grow retrofit workforce"
+    action: "Ease legal barriers so landlords can recoup energy-renovation costs via rent adjustments strictly when tenants achieve net energy-bill savings; keep architectural heritage protections intact; support ESCOs/performance contracting; and train a qualified, mobile retrofit workforce."
+    implements: [ENG-HYP-6]
+    cross_refs: ["MoP Social Equality: Affordable Housing"]
+    tensions:
+      - status: explicit
+        target: "Tenant affordability & architectural heritage protection"
+        severity: "Moderate"
+        resolution: "Rent recoupment is gated on net tenant energy-bill savings, and architectural preservation rules are explicitly not softened."
+    source_ref: "Energy & Climate, p. 23"
+
+  - id: ENG-POL-29
+    title: "Positive-impact building incentives, digital platform, and land-use biodiversity"
+    action: "Incentivize buildings that beat net-zero targets; build a digital construction platform for architect-policymaker-community collaboration; and mandate sustainable water use and biodiversity in land-development planning approvals."
+    targets: [ENG-GOAL-5]
+    source_ref: "Energy & Climate, p. 24"
+
+  - id: ENG-POL-30
+    title: "Redirect farm subsidies to regenerative agriculture and sustainable forestry"
+    action: "Phase out subsidies for soil-degrading, eroding, or chemical-polluting agriculture and redirect them to regenerative practices that build topsoil, capture GHGs, protect water, and reduce fertilizer, pesticide, and diesel use; restore natural forests toward pre-industrial carbon stocks."
+    targets: [ENG-GOAL-6]
+    source_ref: "Energy & Climate, pp. 24-26"
+
+  - id: ENG-POL-31
+    title: "Immediate moratorium on peatland exploitation and wetland restoration"
+    action: "Impose an immediate moratorium on peatland exploitation until protective legislation is strengthened, and actively restore degraded peatlands and wetlands to their natural carbon-sink state."
+    targets: [ENG-GOAL-6]
+    tensions:
+      - status: inferred
+        target: "Agricultural/forestry land-use livelihoods (VAL-2)"
+        severity: "Moderate"
+        resolution: "Paired with redirected CAP eco-subsidies and farmer climate-adaptation support (ENG-POL-34, ENG-POL-35)."
+    source_ref: "Energy & Climate, p. 26"
+
+  - id: ENG-POL-32
+    title: "Expand protected wildlife areas, citizen exploitation maps, and waterway health"
+    action: "Expand protected wildlife areas per the UN biodiversity plan; increase funding and enforcement for European natural parks; create a public exploitation map for citizen reporting of illegal practices; and improve ecological health of European waterways."
+    targets: [ENG-GOAL-6]
+    source_ref: "Energy & Climate, pp. 26-27"
+
+  - id: ENG-POL-33
+    title: "European critical-materials strategy for the clean energy transition"
+    action: "Create a European strategy to assess material needs for the green transition, coordinate sustainable processing and extraction of key resources, and push for its global extension."
+    targets: [ENG-GOAL-6]
+    source_ref: "Energy & Climate, p. 26"
+
+  - id: ENG-POL-34
+    title: "Reform CAP (≥50% climate/environment) and legislate goals over methods"
+    action: "Reform the Common Agricultural Policy so ≥50% of EAGF and EAFRD budgets fund climate and environmental action with harmonized standards; define EU-level goals and evaluation methods rather than dictating farming methods, backed by R&D and farmer education."
+    implements: [ENG-HYP-7]
+    source_ref: "Energy & Climate, p. 27"
+
+  - id: ENG-POL-35
+    title: "Local farm-to-market chains, water efficiency, sustainable diets, and adaptation"
+    action: "Connect primary producers directly to local markets; cut agricultural irrigation reliance; educate consumers and encourage plant-based, seasonal, circular diets; and support farmers adapting crops and infrastructure to floods and droughts."
+    targets: [ENG-GOAL-6]
+    source_ref: "Energy & Climate, pp. 27-28"
+
+  - id: ENG-POL-36
+    title: "Biodiverse mixed forests, agroforestry funding, urban forests, and marine biomass"
+    action: "Transition forestry to resilient, biodiverse mixed forests; integrate controllable agroforestry definitions into farm funding; pair infrastructure deforestation with reforestation; and promote urban 'smart forest cities' alongside microalgae and kelp biomass."
+    targets: [ENG-GOAL-7]
+    source_ref: "Energy & Climate, pp. 29-30"
+
+  - id: ENG-POL-37
+    title: "Legalize and standardize biochar (PyCCS) cascade use in agriculture"
+    action: "Reform European and national waste laws that classify biochar as waste so PyCCS can be widely researched and applied in cascade uses (e.g., animal feed to field slurry) with clear quality standards, enabling municipal carbon sinks."
+    targets: [ENG-GOAL-7]
+    source_ref: "Energy & Climate, pp. 30-31"
+
+  - id: ENG-POL-38
+    title: "Restrict large-scale biomass public funding to best-practice BECCS"
+    action: "Ensure large-scale biomass receives policy support and public funding only when equipped with CCS (BECCS), prioritizing biomass residues and organic waste while safeguarding food security, biodiversity, and UN SDGs."
+    targets: [ENG-GOAL-7]
+    tensions:
+      - status: explicit
+        target: "Food security & biodiversity land competition"
+        severity: "High"
+        resolution: "Rejects overreliance on BECCS and restricts public support to regional best practices using residues/waste without threatening food security."
+    source_ref: "Energy & Climate, p. 31"
+
+  - id: ENG-POL-39
+    title: "Legalize geological CO2 storage and mandate fossil-industry DACCS quotas"
+    action: "End national bans on geological CO2 storage (e.g., in Germany), support DACCS R&D and replication (e.g., Carbfix/Orca), and mandate fossil-fuel companies to remove 1–2% of product emissions via DACCS, scaling up as costs fall."
+    implements: [ENG-HYP-8]
+    tensions:
+      - status: explicit
+        target: "High DACCS energy demand & national geological-storage bans"
+        severity: "Moderate"
+        resolution: "Relies on technological learning curves to halve energy demand and requires repealing national storage prohibitions."
+    source_ref: "Energy & Climate, pp. 32-33"
+
+  - id: ENG-POL-40
+    title: "Coastal flood defences, EU disaster agency, and 50-year insurer risk reserves"
+    action: "Reinforce coastal flood defences with long-term regional adaptation plans; create an EU natural-disaster coordination agency; and require insurers to assess risks over ≥50 years with ring-fenced capital reserves and subsidies for catastrophe-mitigating infrastructure."
+    targets: [ENG-GOAL-8]
+    source_ref: "Energy & Climate, p. 34"
+
+  - id: ENG-POL-41
+    title: "Legally binding climate-migration treaties and circular-economy adaptation"
+    action: "Support legally binding treaties that define 'climate migration' and fund planned relocation to prevent conflicts, and apply circular-economy principles (design out waste, retain materials, regenerate ecosystems) to adaptation policy."
+    targets: [ENG-GOAL-8]
+    cross_refs: ["MoP Global Balance: Migration & Asylum"]
+    source_ref: "Energy & Climate, p. 34"
+
+  - id: ENG-POL-42
+    title: "EU vs. Member State subsidiarity split on energy transition governance"
+    action: "Assign the EU the role of setting overall goals, instituting stimulus packages, acting as high-level system integrator, and serving as final arbiter on deployment conditions; preserve Member State authority over actual energy mix, local deployment conditions, and local distribution."
+    targets: [ENG-GOAL-9]
+    source_ref: "Energy & Climate, pp. 35-36"
+
+  - id: ENG-POL-43
+    title: "Establish CAETA and mandate climate-impact compliance across all EU laws"
+    action: "Create a multidisciplinary European Climate Action and Energy Transition Agency (CAETA) to manage transition funding, support local/regional projects (with Covenant of Mayors), and oversee tech transfer; require climate-target compliance checks for all new and revised EU legislation."
+    implements: [ENG-HYP-10]
+    cross_refs: ["MoP EU Reform: Institutional Governance"]
+    tensions:
+      - status: explicit
+        target: "Non-climate EU legislation that inevitably increases emissions"
+        severity: "Low"
+        resolution: "Explicitly resolved in footnote 144: compliance rule applies at an aggregate level (e.g., per Directorate-General)."
+    source_ref: "Energy & Climate, pp. 36-37"
+
+  - id: ENG-POL-44
+    title: "Trade CO2e reporting/reduction targets and product carbon declarations"
+    action: "Mandate yearly reporting and reduction targets for imported/exported CO2e in trade; require cradle-to-grave carbon-footprint declarations on products and services (starting with travel and fuel); and integrate climate education across public channels and all school levels."
+    implements: [ENG-HYP-10]
+    source_ref: "Energy & Climate, p. 37"
+
+  - id: ENG-POL-45
+    title: "Participatory green budgets, citizen assemblies, and CAETA smart platform"
+    action: "Establish citizen assemblies and participatory budgets for green initiatives at all governance levels, linked via a smart CAETA platform offering personal carbon-footprint feedback, sustainable options, and crowdfunding."
+    implements: [ENG-HYP-10]
+    cross_refs: ["MoP CH-5: Citizen Assemblies & Participatory Budgeting"]
+    source_ref: "Energy & Climate, p. 37"
+
+  - id: ENG-POL-46
+    title: "Phase out fossil fuel subsidies and earmark ≥50% of EU budget/stimulus"
+    action: "End all fossil fuel subsidies (€40–200B/yr) and redirect savings to citizen compensation, climate mitigation, and worker retraining; ensure ≥50% of EU expenditure and any new EU stimulus package fund climate objectives; and mobilize EIB/ECB green financing and R&D."
+    implements: [ENG-HYP-9]
+    source_ref: "Energy & Climate, pp. 38-39"
+
+  - id: ENG-POL-47
+    title: "Redistribute CO2 pricing proceeds 33/33/33 within originating Member States"
+    action: "Allocate ~€200B/year in CO2 pricing revenues evenly within originating Member States: 33% as direct citizen cash 'carbon dividends', 33% as green product subsidies, and 33% as additional state investments in green R&D and infrastructure."
+    implements: [ENG-HYP-9]
+    tensions:
+      - status: explicit
+        target: "Cross-border EU fiscal solidarity"
+        severity: "Moderate"
+        resolution: "Explicitly requires spending proceeds in the country of origin to avoid unintended cross-border financial redistribution."
+    source_ref: "Energy & Climate, p. 38"
+
+  - id: ENG-POL-48
+    title: "Worker retraining, citizen infrastructure co-investment, and fossil divestment"
+    action: "Create subsidized retraining and re-employment programs for fossil-fuel workers; enable citizen/municipal co-investment in local green infrastructure to overcome NIMBY resistance; and require public administrations, banks, and pension funds to divest from fossil fuels."
+    implements: [ENG-HYP-9]
+    cross_refs: ["MoP Social Equality: Just Transition & Labour"]
+    tensions:
+      - status: explicit
+        target: "Local citizen resistance to nearby energy infrastructure"
+        severity: "Moderate"
+        resolution: "Overcome by enabling individual and municipal financial participation in local infrastructure projects."
+    source_ref: "Energy & Climate, p. 39"
+
+  - id: ENG-POL-49
+    title: "Climate Diplomacy Group, Paris-linked trade deals, and deforestation bans"
+    action: "Form a joint CFSP–DG CLIMA Climate Diplomacy Group; make EU trade agreements contingent on Paris Agreement compliance (opposing deals with severe polluters); and protect tropical rainforests via bans on unsustainable tropical wood/palm oil and environmental sanctions."
+    implements: [ENG-HYP-11]
+    cross_refs: ["MoP Global Balance: Foreign Policy & Trade"]
+    source_ref: "Energy & Climate, pp. 39-40"
+
+  - id: ENG-POL-50
+    title: "Low-carbon development leapfrogging and single global carbon-pricing framework"
+    action: "Center EU development cooperation on climate protection and SDG-aligned technology/know-how transfer for low-carbon leapfrogging, while pursuing global adoption and harmonization toward a single global carbon-pricing framework."
+    implements: [ENG-HYP-11]
+    source_ref: "Energy & Climate, pp. 40-41"
+
+  - id: ENG-POL-51
+    title: "UN International Panel on Geoengineering under Oxford Principles"
+    action: "Promote a UN international panel on geoengineering (with IPCC, experts, and governments) following the Oxford Principles, restricting dangerous geoengineering like solar radiation management to an internationally agreed last resort while encouraging CCS and reforestation."
+    targets: [ENG-GOAL-9]
+    source_ref: "Energy & Climate, p. 41"
+
+  - id: ENG-POL-52
+    title: "Recognize ecocide in Rome Statute, EU/UN court, and 5th Geneva Convention"
+    action: "Amend the Rome Statute to recognize ecocide (including long-term fossil-fuel investment strategies and obstruction of emission-cutting laws without alternatives), establish an EU/UN international environmental court, and protect conflict-zone biodiversity via a 5th Geneva Convention."
+    targets: [ENG-GOAL-9]
+    cross_refs: ["MoP Global Balance: International Law & Human Rights"]
+    contested_contradictions:
+      - status: inferred
+        claimed_conflict: "Legal certainty and democratic policy debate (VAL-1 / VAL-5)"
+        argument: "Defining ecocide to cover politicians opposing environmental regulations risks criminalizing legitimate legislative disagreement."
+        response_type: "institutional_safeguard"
+        response: "Requires formal Rome Statute amendment and adjudication by an independent international environmental court within the EU and UN."
+    source_ref: "Energy & Climate, p. 41"

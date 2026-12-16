@@ -1,0 +1,156 @@
+challenge:
+  id: "PORT-ANIMAL"
+  name: "Regulation of Live Animal Transportation"
+  source_doc: "Volt Europa Policy: Regulation of Live Animal Transportation"
+  mutable_by_chapters: false
+
+values:
+  - { id: VAL-1, name: "Democracy" }
+  - { id: VAL-2, name: "Subsidiarity" }
+  - { id: VAL-3, name: "Efficiency" }
+  - { id: VAL-4, name: "Transparency" }
+  - { id: VAL-5, name: "Clarity" }
+  - { id: VAL-6, name: "Ease of citizen involvement" }
+
+goals:
+  - id: ANM-GOAL-1
+    title: "Reduce, refine, and replace live farm animal transport"
+    description: "Transition from long-distance live farm animal transport to meat/carcasses and semen/embryos, enforce strict species-specific journey limits, and ban live livestock exports outside the EU."
+    serves: [VAL-3, VAL-5]
+    source_ref: "Regulation of Live Animal Transportation, p. 3"
+
+  - id: ANM-GOAL-2
+    title: "Ensure humane aquatic and equine transport conditions"
+    description: "Guarantee continuous water-quality monitoring and injury prevention for fish and aquatic animals, and enforce rest periods, ventilation, control posts, and staff training for equidae."
+    serves: [VAL-3, VAL-4]
+    source_ref: "Regulation of Live Animal Transportation, pp. 4-5"
+
+  - id: ANM-GOAL-3
+    title: "Harmonise EU pet commerce rules and curb illegal trade"
+    description: "Eliminate legal ambiguities in cat and dog commerce through harmonised EU-wide rules, effective enforcement, and a common EU database."
+    serves: [VAL-4, VAL-5]
+    source_ref: "Regulation of Live Animal Transportation, p. 5"
+
+  - id: ANM-GOAL-4
+    title: "Minimise and strictly regulate laboratory animal transport"
+    description: "Avoid transporting animals for scientific purposes where possible, and mandate species-specific welfare rules, trained attendants, geolocation tracking, and annual inspection reporting."
+    serves: [VAL-4, VAL-5, VAL-3]
+    source_ref: "Regulation of Live Animal Transportation, pp. 5-6"
+
+hypotheses:
+  - id: ANM-HYP-1
+    status: explicit
+    claim: "Replacing live farm animal transport with meat/carcasses and semen/embryos while capping land/sea journey times reduces animal suffering and aligns EU law with EFSA, OIE, and FVE scientific recommendations."
+    assumptions:
+      - "Slaughterhouse capacity and cold-chain logistics exist near farms to process meat/carcasses locally."
+      - "Third-country trading partners accept carcass or genetic imports in place of live animals."
+    effects:
+      - target: ANM-GOAL-1
+        direction: "+help"
+        falsified_if: "Local slaughter capacity gaps cause longer waiting times or illegal cross-border live transport."
+      - target: VAL-3
+        direction: "+help"
+        falsified_if: "Cold-chain transport of carcasses proves significantly more energy-intensive or logistically brittle than regulated live transport."
+    source_ref: "Regulation of Live Animal Transportation, p. 3"
+
+  - id: ANM-HYP-2
+    status: explicit
+    claim: "Stricter regulation of equine transport—including longer rest periods, vehicle cleaning, and dedicated control posts—is a public health measure that helps prevent zoonotic diseases and future pandemics."
+    assumptions:
+      - "Pathogen transmission in equidae is amplified by transport stress and inadequately cleaned vehicles or mixed control posts."
+    effects:
+      - target: ANM-GOAL-2
+        direction: "+help"
+        falsified_if: "Zoonotic spillover risk in equidae is unaffected by transport duration or control-post separation."
+    source_ref: "Regulation of Live Animal Transportation, p. 4"
+
+  - id: ANM-HYP-3
+    status: explicit
+    claim: "Clarifying and harmonising EU rules for cat and dog commerce alongside a common EU database removes legal loopholes that currently encourage illegal pet trade."
+    assumptions:
+      - "Member States integrate national pet registries into the common EU database and enforce border/market checks."
+    effects:
+      - target: ANM-GOAL-3
+        direction: "+help"
+        falsified_if: "Illegal breeders bypass the EU database via forged documentation or unregulated online sales."
+      - target: VAL-4
+        direction: "+help"
+    source_ref: "Regulation of Live Animal Transportation, p. 5"
+
+  - id: ANM-HYP-4
+    status: inferred
+    claim: "Combining geolocation tracking, unannounced inspections, and mandatory journey logs deters non-compliance with transport schedules for laboratory animals."
+    assumptions:
+      - "National authorities have sufficient inspection capacity and sanction powers to act on geolocation anomalies."
+    effects:
+      - target: ANM-GOAL-4
+        direction: "+help"
+        falsified_if: "Geolocation data is collected without follow-up enforcement or penalties for schedule breaches."
+    source_ref: "Regulation of Live Animal Transportation, pp. 5-6"
+
+policies:
+  - id: ANM-POL-1
+    title: "Replace live farm animal transport with carcasses and genetics"
+    action: "Reduce, refine, and replace live farmed animal transport with meat/carcasses and semen/embryos per EFSA, OIE, and FVE recommendations."
+    implements: [ANM-HYP-1]
+    cross_refs: ["MoP Global Balance: Sustainable agriculture & trade"]
+    source_ref: "Regulation of Live Animal Transportation, p. 3"
+
+  - id: ANM-POL-2
+    title: "Cap species-specific farm animal journey times"
+    action: "Set maximum travel times of 4 hours for poultry and rabbits, and 8 hours for adult bovines, ovines, and swine, measured from loading to final destination (including road legs after sea transport)."
+    implements: [ANM-HYP-1]
+    tensions:
+      - status: inferred
+        target: VAL-2
+        severity: "Moderate"
+        resolution: "Uniform EU maximum journey times override national exemptions to prevent race-to-the-bottom routing."
+    source_ref: "Regulation of Live Animal Transportation, p. 3"
+
+  - id: ANM-POL-3
+    title: "Ban non-EU live livestock and pregnant animal exports"
+    action: "Forbid the export of pregnant animals and ban long-term transport of live livestock to countries outside the EU; require EU authority approval and technical compliance for livestock vessels."
+    implements: [ANM-HYP-1]
+    source_ref: "Regulation of Live Animal Transportation, p. 3"
+
+  - id: ANM-POL-4
+    title: "Codify species-specific farm transport conditions"
+    action: "Set binding legal standards by species and category for transportability, minimum/maximum external temperatures, space allowance, watering, and feeding."
+    targets: [ANM-GOAL-1]
+    source_ref: "Regulation of Live Animal Transportation, p. 3"
+
+  - id: ANM-POL-5
+    title: "Mandate aquatic transport water quality and pre-loading checks"
+    action: "Continuously monitor and maintain water quality, minimise time out of water with gentle handling, assess fish fitness before loading, construct injury-preventing vehicles, record/share journey data, and require contingency plans and trained staff."
+    targets: [ANM-GOAL-2]
+    source_ref: "Regulation of Live Animal Transportation, p. 4"
+
+  - id: ANM-POL-6
+    title: "Enforce equine rest periods, cleaning, and control-post network"
+    action: "Mandate maximum journey times, fixed rest periods, increased rest time, and vehicle cleaning for horses, asses, mules, and hinnies; establish a Member State network of authorised equidae-only control posts and assembly centres."
+    implements: [ANM-HYP-2]
+    source_ref: "Regulation of Live Animal Transportation, p. 4"
+
+  - id: ANM-POL-7
+    title: "Upgrade equine staff training, ventilation, and camera monitoring"
+    action: "Improve staff training and supervision based on EU Animal Transport Guides, guarantee comfortable ventilation (prohibiting travel in extreme temperatures), and strongly recommend voluntary camera observation during transport."
+    targets: [ANM-GOAL-2]
+    source_ref: "Regulation of Live Animal Transportation, pp. 4-5"
+
+  - id: ANM-POL-8
+    title: "Harmonise cat and dog commerce rules and EU database"
+    action: "Harmonise species-specific rules for cat and dog commerce at EU level, clarify ambiguous provisions enabling illegal trade, ensure effective enforcement, and establish a common EU database."
+    implements: [ANM-HYP-3]
+    source_ref: "Regulation of Live Animal Transportation, p. 5"
+
+  - id: ANM-POL-9
+    title: "Avoid laboratory animal transport and set air/land welfare rules"
+    action: "Avoid transporting amphibians, zebrafish, rodents, ferrets, minipigs, and non-human primates for scientific purposes; where unavoidable, mandate species-specific legal provisions (enrichment, temperature, feeding/watering, grouping, density, air transport), a trained attendant, journey logs, and EU-wide translated good-practice guides."
+    targets: [ANM-GOAL-4]
+    source_ref: "Regulation of Live Animal Transportation, p. 5"
+
+  - id: ANM-POL-10
+    title: "Conduct unannounced controls and geolocation tracking for lab animals"
+    action: "Require Member States to carry out announced and unannounced compliance controls, use geolocation systems to track location, duration, and schedule non-compliance, and submit detailed annual inspection reports on laboratory animals."
+    implements: [ANM-HYP-4]
+    source_ref: "Regulation of Live Animal Transportation, p. 6"

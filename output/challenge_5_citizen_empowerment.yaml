@@ -1,0 +1,251 @@
+challenge:
+  id: CH-5
+  name: "Citizen Empowerment"
+  source_doc: "Volt's Mapping of Policies, Edition 9.0 (Challenge 5)"
+  mutable_by_chapters: true
+
+values:
+  - { id: VAL-1, name: "Democracy" }
+  - { id: VAL-2, name: "Subsidiarity" }
+  - { id: VAL-3, name: "Efficiency" }
+  - { id: VAL-4, name: "Transparency" }
+  - { id: VAL-5, name: "Clarity" }
+  - { id: VAL-6, name: "Ease of citizen involvement" }
+
+goals:
+  - id: CH5-GOAL-1
+    title: "Safeguard media pluralism and journalist safety"
+    description: "Ensure free, independent, and pluralistic media landscapes across EU Member States, with safe working conditions and media literacy."
+    serves: [VAL-1, VAL-4]
+    source_ref: "MoP 9.0 CH-5, pp. 4-9"
+
+  - id: CH5-GOAL-2
+    title: "Build a pan-European public sphere and cultural sector"
+    description: "Create cross-border European media/broadcasting access and strengthen cultural & creative industries."
+    serves: [VAL-1, VAL-6]
+    source_ref: "MoP 9.0 CH-5, pp. 8, 10-11"
+
+  - id: CH5-GOAL-3
+    title: "Open public data by default while protecting privacy"
+    description: "Make public-institution data and publicly funded research open, machine-readable, and interoperable without compromising personal privacy."
+    serves: [VAL-4, VAL-3, VAL-6]
+    source_ref: "MoP 9.0 CH-5, pp. 11-12"
+
+  - id: CH5-GOAL-4
+    title: "Universalize voting rights and election accessibility"
+    description: "Grant full voting rights to mobile EU citizens in their host country and remove physical, legal, and administrative barriers to voting."
+    serves: [VAL-1, VAL-6]
+    source_ref: "MoP 9.0 CH-5, pp. 13-15"
+
+  - id: CH5-GOAL-5
+    title: "Expand citizen influence beyond elections"
+    description: "Strengthen transnational and direct democratic participation via ECI reform, citizen assemblies, participatory budgeting, and civic training."
+    serves: [VAL-1, VAL-6, VAL-2]
+    source_ref: "MoP 9.0 CH-5, pp. 15-19"
+
+hypotheses:
+  - id: CH5-HYP-1
+    status: explicit
+    claim: "Treating quality journalism and public media as public goods with transparent, non-discriminatory funding preserves pluralism where market advertising fails."
+    assumptions:
+      - "Independent media councils can prevent both state capture and unfair competition with private outlets."
+    effects:
+      - target: CH5-GOAL-1
+        direction: "+help"
+        falsified_if: "Publicly funded media loses editorial independence or crowds out viable private investigative journalism."
+      - target: VAL-3
+        direction: "-hurt"
+        falsified_if: "Subsidy oversight creates heavy bureaucratic overhead."
+    source_ref: "MoP 9.0 CH-5, pp. 5, 9"
+
+  - id: CH5-HYP-2
+    status: explicit
+    claim: "Open public data empowers citizens to verify political realities and drives government efficiency—provided citizens have data-literacy skills and privacy is protected."
+    assumptions:
+      - "Personal identifiers can be reliably stripped before publication."
+    effects:
+      - target: CH5-GOAL-3
+        direction: "+help"
+        falsified_if: "Open data portals are underused due to low data literacy or withheld via broad exemptions."
+      - target: VAL-4
+        direction: "+help"
+    source_ref: "MoP 9.0 CH-5, pp. 11-12"
+
+  - id: CH5-HYP-3
+    status: inferred
+    claim: "Lowering the European Citizens' Initiative threshold from 1M to 500k signatories will increase meaningful transnational agenda-setting without overwhelming EU institutions."
+    assumptions:
+      - "The low success rate since 2012 (only 4 met requirements by 2019) is caused by an overly high signature barrier."
+    effects:
+      - target: CH5-GOAL-5
+        direction: "+help"
+        falsified_if: "Lower threshold floods the Commission with low-effort initiatives that are ignored anyway."
+    source_ref: "MoP 9.0 CH-5, p. 16"
+
+  - id: CH5-HYP-4
+    status: inferred
+    claim: "Randomly selected citizen assemblies and participatory budgeting increase policy legitimacy and responsiveness when politicians commit upfront to act on outputs."
+    assumptions:
+      - "Expert briefings prevent capture by vocal minorities; political buy-in prevents assemblies from becoming purely symbolic."
+    effects:
+      - target: CH5-GOAL-5
+        direction: "+help"
+        falsified_if: "Assembly recommendations are routinely shelved by legislatures, eroding trust further."
+    source_ref: "MoP 9.0 CH-5, pp. 17-18"
+
+policies:
+  - id: CH5-POL-1
+    title: "Innovative public-good funding for quality journalism"
+    action: "Explore innovative funding mechanisms to support quality journalism as a non-excludable, non-rivalrous public good."
+    implements: [CH5-HYP-1]
+    source_ref: "MoP 9.0 CH-5, p. 5"
+
+  - id: CH5-POL-2
+    title: "Uphold online/offline freedom of information & expression"
+    action: "Strengthen EU tools (Media Pluralism Monitor, CoE Journalism Safety Platform) to protect Art. 11 Charter rights."
+    targets: [CH5-GOAL-1]
+    cross_refs: ["MoP Smart State: Digital rights"]
+    source_ref: "MoP 9.0 CH-5, pp. 5-6"
+
+  - id: CH5-POL-3
+    title: "Protect journalist safety"
+    action: "Support measures for safe journalist working environments, including backing a UN Special Representative for journalist safety."
+    targets: [CH5-GOAL-1]
+    source_ref: "MoP 9.0 CH-5, p. 6"
+
+  - id: CH5-POL-4
+    title: "Media ownership & funding transparency"
+    action: "Ensure independent audiovisual regulators, transparent media ownership/funding, source protection, and anti-concentration rules."
+    targets: [CH5-GOAL-1]
+    source_ref: "MoP 9.0 CH-5, pp. 6-7"
+
+  - id: CH5-POL-5
+    title: "Media literacy & critical thinking in schools"
+    action: "Support media literacy and critical-thinking curricula in schools, civil society, and academia."
+    targets: [CH5-GOAL-1]
+    cross_refs: ["MoP Smart State: Curriculum reform"]
+    source_ref: "MoP 9.0 CH-5, p. 7"
+
+  - id: CH5-POL-6
+    title: "EU Anti-SLAPP Directive & media oversight"
+    action: "Enact an EU Anti-SLAPP Directive, strengthen Art. 7 TEU interventions on media threats, and explore an independent EU media oversight body."
+    targets: [CH5-GOAL-1]
+    tensions:
+      - status: inferred
+        target: VAL-2
+        severity: "Moderate"
+        resolution: "EU intervention triggered only when Member State actions threaten Charter Art. 11 fundamental rights."
+    source_ref: "MoP 9.0 CH-5, pp. 7-8"
+
+  - id: CH5-POL-7
+    title: "Pan-European public sphere & Single Market media rules"
+    action: "Harmonize Single Market rules where divergent national laws distort online news/media; fund pan-European outlets, cross-border broadcasting, and investigative journalism training."
+    targets: [CH5-GOAL-2]
+    source_ref: "MoP 9.0 CH-5, pp. 8, 10"
+
+  - id: CH5-POL-8
+    title: "Incentivize EU affairs coverage & live parliamentary broadcasts"
+    action: "Encourage live public-media coverage of national/EU parliaments and regular pan-European media interviews with EU institutional presidents."
+    targets: [CH5-GOAL-2]
+    source_ref: "MoP 9.0 CH-5, p. 8"
+
+  - id: CH5-POL-9
+    title: "Sustainable, non-discriminatory public media funding"
+    action: "Fund public media via objective, transparent criteria (contingent on Art. 2 TEU values), cover non-commercial pluralism gaps, and enable EU intervention against politicized budget cuts."
+    implements: [CH5-HYP-1]
+    source_ref: "MoP 9.0 CH-5, p. 9"
+
+  - id: CH5-POL-10
+    title: "Independent media councils & public-private balance"
+    action: "Shield public media from government interference via diverse independent councils/ombudspersons and balance public vs. private competition; involve citizens in programme selection."
+    implements: [CH5-HYP-1]
+    tensions:
+      - status: explicit
+        target: "Private media market competition"
+        severity: "Moderate"
+        resolution: "Explicitly noted in text: independent media councils/ombudspersons police unfair competition."
+    source_ref: "MoP 9.0 CH-5, p. 9"
+
+  - id: CH5-POL-11
+    title: "European public broadcasting platform (Arte-style)"
+    action: "Establish a common European broadcasting platform translating national public media across radio, TV, and internet."
+    targets: [CH5-GOAL-2]
+    source_ref: "MoP 9.0 CH-5, p. 10"
+
+  - id: CH5-POL-12
+    title: "Increase EU cultural funding & cut grant bureaucracy"
+    action: "Increase Erasmus+ and Creative Europe funding for transnational cultural cooperation, lower administrative burdens for small actors/CSOs, and uphold UNESCO 2005 Cultural Diversity goals."
+    targets: [CH5-GOAL-2]
+    source_ref: "MoP 9.0 CH-5, pp. 10-11"
+
+  - id: CH5-POL-13
+    title: "Open public data & open-source public research"
+    action: "Comply with the Open Data Charter: publish public-institution data and publicly funded research automatically in open, machine-readable, interoperable formats; publish user-friendly budgets."
+    implements: [CH5-HYP-2]
+    cross_refs: ["MoP Smart State: Glass State & e-Governance"]
+    tensions:
+      - status: explicit
+        target: "Citizen Privacy (AX-1)"
+        severity: "High"
+        resolution: "Strict anonymization/aggregation safeguards; no linkage to personal identifiers (names, IDs, addresses)."
+    source_ref: "MoP 9.0 CH-5, pp. 11-12"
+
+  - id: CH5-POL-14
+    title: "Full host-country voting rights for mobile EU citizens"
+    action: "Grant mobile EU citizens active and passive voting rights at municipal, regional, and national levels after permanent residence (Scotland/NZ model), while restricting home-country voting to preserve 'one person, one vote' (with opt-out/revocation option), via a harmonized digital registry."
+    targets: [CH5-GOAL-4]
+    contested_contradictions:
+      - status: inferred
+        claimed_conflict: "Citizenship-based national sovereignty & diaspora rights"
+        argument: "Restricting home-country voting rights disenfranchises expats from homeland affairs; granting national voting without citizenship decouples nationality from national elections."
+        response_type: "principle_priority"
+        response: "Prioritizes 'one person, one vote' and 'no taxation without representation' in the place of permanent residence, while allowing citizens to opt to keep home-country voting instead."
+    source_ref: "MoP 9.0 CH-5, pp. 13-14"
+
+  - id: CH5-POL-15
+    title: "Accessible elections & e-voting research"
+    action: "Remove legal-capacity and physical barriers for disabled/elderly/sick voters, ease mobile-citizen registration, and research secure, anonymous, verifiable e-voting."
+    targets: [CH5-GOAL-4]
+    cross_refs: ["MoP EU Reform: Legislative & Executive branch"]
+    contested_contradictions:
+      - status: inferred
+        claimed_conflict: "Election integrity & verifiability (VAL-4)"
+        argument: "E-voting risks invisible tampering or coercion compared to paper ballots."
+        response_type: "condition_gate"
+        response: "Implementation is explicitly gated on security and verifiability concerns being solved first."
+    source_ref: "MoP 9.0 CH-5, pp. 14-15"
+
+  - id: CH5-POL-16
+    title: "Halve European Citizens' Initiative (ECI) threshold"
+    action: "Cut the ECI signature requirement from 1,000,000 to 500,000 signatories."
+    implements: [CH5-HYP-3]
+    source_ref: "MoP 9.0 CH-5, p. 16"
+
+  - id: CH5-POL-17
+    title: "Pan-European moderated discussion platform"
+    action: "Establish a cross-language, independently moderated pan-European deliberation platform free from social-media privacy/algorithmic distortion."
+    targets: [CH5-GOAL-5]
+    source_ref: "MoP 9.0 CH-5, pp. 16-17"
+
+  - id: CH5-POL-18
+    title: "Local digital deliberation + face-to-face consultations"
+    action: "Incentivize administrations to run open, high-privacy digital participation platforms paired with in-person consultations."
+    targets: [CH5-GOAL-5]
+    source_ref: "MoP 9.0 CH-5, p. 17"
+
+  - id: CH5-POL-19
+    title: "Citizen assemblies & participatory budgeting"
+    action: "Introduce sortition-based citizen assemblies (triggered by signature quorum, backed by expert briefings and politician accountability) and participatory budgeting (Madrid/Paris model), exploring EU-level rollout plus citizen juries/audits."
+    implements: [CH5-HYP-4]
+    tensions:
+      - status: inferred
+        target: "Representative Parliamentary Supremacy (VAL-1)"
+        severity: "Moderate"
+        resolution: "Assemblies/audits complement rather than replace elected councils, which supervise implementation."
+    source_ref: "MoP 9.0 CH-5, pp. 17-18"
+
+  - id: CH5-POL-20
+    title: "Civic-engagement funding & training for citizens, civil servants, and politicians"
+    action: "Increase EU funding for civil-society engagement, add civic-organizing curricula to high schools/universities, and train civil servants and politicians to respond constructively to citizen initiatives."
+    targets: [CH5-GOAL-5]
+    source_ref: "MoP 9.0 CH-5, p. 19"

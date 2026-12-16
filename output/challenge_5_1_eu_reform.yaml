@@ -1,0 +1,514 @@
+challenge:
+  id: "CH-5+1"
+  name: "EU Reform"
+  source_doc: "Volt's Mapping of Policies, Edition 9.0 (Challenge 5+1)"
+  mutable_by_chapters: false
+
+values:
+  - { id: VAL-1, name: "Democracy" }
+  - { id: VAL-2, name: "Subsidiarity" }
+  - { id: VAL-3, name: "Efficiency" }
+  - { id: VAL-4, name: "Transparency" }
+  - { id: VAL-5, name: "Clarity" }
+  - { id: VAL-6, name: "Ease of citizen involvement" }
+
+goals:
+  - id: CH5P1-GOAL-1
+    title: "Establish a democratic, transparent, federal EU institutional architecture"
+    description: "Reform EU legislative, executive, and judicial institutions to embody democracy, subsidiarity, efficiency, transparency, clarity, and citizen involvement, culminating in a federal parliamentary Europe governed by a concise European Constitution."
+    serves: [VAL-1, VAL-2, VAL-3, VAL-4, VAL-5, VAL-6]
+    source_ref: "MoP 9.0 CH-5+1, pp. 4-20"
+
+  - id: CH5P1-GOAL-2
+    title: "Safeguard EU fundamental rights, rule of law, and constitutional order"
+    description: "Enshrine inviolable human rights, strengthen independent federal and ECJ judicial review, and empower the EU to sanction, suspend, or exclude Member States violating Art. 2 TEU values while protecting pro-rule-of-law civil society."
+    serves: [VAL-1, VAL-4, VAL-5]
+    source_ref: "MoP 9.0 CH-5+1, pp. 11, 17-20, 28"
+
+  - id: CH5P1-GOAL-3
+    title: "Complete the Eurozone and EMU with democratic fiscal governance"
+    description: "Democratise EU economic policymaking under an EU Finance Minister and Parliament, triple the EU budget with own-taxation powers for countercyclical stabilisation and public goods, complete the Banking Union, and resolve legacy debt without bailouts."
+    serves: [VAL-1, VAL-3, VAL-4]
+    source_ref: "MoP 9.0 CH-5+1, pp. 21-27"
+
+  - id: CH5P1-GOAL-4
+    title: "Ensure internal security, humane border management, and common asylum"
+    description: "Make external border protection an exclusive EU competence upholding fundamental rights, unify cross-border policing and cyber/internal security via Europol and a European Guard, and replace Dublin with a humane, quota-based common migration and refugee policy."
+    serves: [VAL-1, VAL-2, VAL-3, VAL-4]
+    source_ref: "MoP 9.0 CH-5+1, pp. 28-33"
+
+  - id: CH5P1-GOAL-5
+    title: "Project a unified, values-based EU foreign policy and reform multilateralism"
+    description: "Make foreign policy an exclusive EU competence through a bolstered EEAS and EU embassies, reform the UN Security Council and create a UN Parliamentary Assembly, apply more-for-more conditionality in the neighbourhood, and pursue a principled China and Taiwan policy."
+    serves: [VAL-1, VAL-3, VAL-4]
+    source_ref: "MoP 9.0 CH-5+1, pp. 34-50"
+
+  - id: CH5P1-GOAL-6
+    title: "Build an integrated, democratically controlled European Defence Force"
+    description: "Unite European military capabilities under a European Ministry of Defence and permanent command structures with parliamentary oversight, common procurement, cyber defence, and a shared security culture, while partnering with NATO, UN, and OSCE."
+    serves: [VAL-1, VAL-3, VAL-4]
+    source_ref: "MoP 9.0 CH-5+1, pp. 51-61"
+
+hypotheses:
+  - id: CH5P1-HYP-1
+    status: explicit
+    claim: "Replacing intergovernmental unanimity and opaque backroom deals with majority-rule parliamentary democracy, a directly elected lower house with legislative initiative, and a transparent upper chamber will end institutional gridlock and restore citizens' trust."
+    assumptions:
+      - "Citizens will engage with EU-wide parliamentary politics once local districts and European party lists clarify accountability."
+      - "Smaller Member States will accept losing national vetoes if represented in a reformed upper chamber."
+    effects:
+      - target: CH5P1-GOAL-1
+        direction: "+help"
+        falsified_if: "Majoritarian EU decision-making triggers severe legitimacy backlash or exits by outvoted Member States."
+      - target: VAL-3
+        direction: "+help"
+    source_ref: "MoP 9.0 CH-5+1, pp. 6-10, 16"
+
+  - id: CH5P1-HYP-2
+    status: explicit
+    claim: "Constitutionalising a legal, rule-of-law pathway for regional self-determination with EU mediation and temporary 'Territory of the EU' status prevents political escalation and preserves EU rights for citizens."
+    assumptions:
+      - "Both Member States and seceding regions will accept EU mediation and qualified-majority/turnout thresholds rather than unilateral action."
+    effects:
+      - target: CH5P1-GOAL-2
+        direction: "+help"
+        falsified_if: "Codifying a secession pathway incentivises fragmentation and destabilises Member States."
+    source_ref: "MoP 9.0 CH-5+1, pp. 14-15"
+
+  - id: CH5P1-HYP-3
+    status: explicit
+    claim: "Removing unanimity from Article 7 TEU and tying all EU funds to a tightened rule-of-law mechanism decided by the Commission and Parliament will deter democratic backsliding without harming pro-democracy civil society."
+    assumptions:
+      - "Direct EU funding to rule-of-law activists remains operationally feasible even if a Member State is suspended or excluded."
+    effects:
+      - target: CH5P1-GOAL-2
+        direction: "+help"
+        falsified_if: "Financial sanctions entrench nationalist backlash against the EU rather than restoring rule-of-law compliance."
+    source_ref: "MoP 9.0 CH-5+1, pp. 19-20"
+
+  - id: CH5P1-HYP-4
+    status: explicit
+    claim: "Issuing EU safe-asset debt to proportionally take over Member State legacy debt, paired with EU-wide deposit insurance, sovereign concentration charges, and flexible countercyclical fiscal rules, will break the sovereign-bank nexus and prevent future bailouts."
+    assumptions:
+      - "Member States will credibly enact and honour constitutional-status fiscal rules in exchange for proportional debt transfer."
+      - "Regulatory safeguards prevent European deposit insurance from encouraging excessive bank risk-taking."
+    effects:
+      - target: CH5P1-GOAL-3
+        direction: "+help"
+        falsified_if: "Moral hazard leads Member States to accumulate unsustainable deficits despite constitutional fiscal rules."
+      - target: VAL-3
+        direction: "+help"
+    source_ref: "MoP 9.0 CH-5+1, pp. 21, 25-27"
+
+  - id: CH5P1-HYP-5
+    status: explicit
+    claim: "Tripling the EU budget (~€1T/year) financed by EU taxes enables countercyclical stabilisation and European public goods without requiring high national crisis deficits."
+    assumptions:
+      - "Automatic EU stabilisers can be triggered rapidly enough during asymmetric shocks to protect unemployment benefits and public services."
+    effects:
+      - target: CH5P1-GOAL-3
+        direction: "+help"
+        falsified_if: "EU-level fiscal transfers become permanent unidirectional subsidies rather than cyclical stabilisation."
+    source_ref: "MoP 9.0 CH-5+1, pp. 21, 23"
+
+  - id: CH5P1-HYP-6
+    status: explicit
+    claim: "Making external border protection an exclusive EU competence and replacing the Dublin first-arrival rule with pre-allocated burden-sharing quotas will allow intra-Schengen border controls to end while upholding human rights."
+    assumptions:
+      - "Member States comply with mandatory refugee quotas and penalties for non-compliance."
+    effects:
+      - target: CH5P1-GOAL-4
+        direction: "+help"
+        falsified_if: "Member States refuse quota allocations or reimpose internal Schengen checks due to secondary movements."
+    source_ref: "MoP 9.0 CH-5+1, pp. 28-30, 32"
+
+  - id: CH5P1-HYP-7
+    status: inferred
+    claim: "Expanding legal migration channels (visas, scholarships, work permits) combined with instalment-based development aid will reduce irregular migration and secure readmission agreements with source countries."
+    assumptions:
+      - "Source countries accept returns of future arrivals in exchange for legal pathways and conditional development funding."
+    effects:
+      - target: CH5P1-GOAL-4
+        direction: "+help"
+        falsified_if: "Legal channels fail to deter irregular arrivals or source countries continue refusing readmission."
+    source_ref: "MoP 9.0 CH-5+1, p. 33"
+
+  - id: CH5P1-HYP-8
+    status: explicit
+    claim: "Speaking with one voice through an EU Foreign Minister, unified embassies, and 'more-for-more' / 'less-for-less' neighbourhood conditionality increases the EU's geopolitical leverage and promotes democracy."
+    assumptions:
+      - "Neighbouring governments value EU market access, DCFTAs, and visa liberalisation enough to undertake genuine judicial and anti-corruption reforms."
+    effects:
+      - target: CH5P1-GOAL-5
+        direction: "+help"
+        falsified_if: "Conditionality pushes neighbourhood states toward rival autocratic powers rather than democratic reform."
+    source_ref: "MoP 9.0 CH-5+1, pp. 34-35, 38-42"
+
+  - id: CH5P1-HYP-9
+    status: inferred
+    claim: "Combining strategic autonomy, supply-chain diversification, strict reciprocity, and targeted human-rights sanctions with selective climate and people-to-people cooperation with China protects European democracy without severing essential global cooperation."
+    assumptions:
+      - "The PRC will not retaliate against European diplomatic recognition of Taiwan or reciprocity rules by halting climate cooperation or essential trade."
+    effects:
+      - target: CH5P1-GOAL-5
+        direction: "+help"
+        falsified_if: "Diplomatic recognition of Taiwan or licence revocations trigger full economic and climate decoupling by Beijing."
+    source_ref: "MoP 9.0 CH-5+1, pp. 43-49"
+
+  - id: CH5P1-HYP-10
+    status: explicit
+    claim: "Integrating national armed forces into a single European Defence Force with permanent command headquarters and centralised EDA procurement will eliminate costly duplication and give the EU autonomous deterrence."
+    assumptions:
+      - "Member States will pool sovereignty over deployments and accept unified equipment standards (e.g., saving €600M/yr on infantry vehicles and €500M/yr on ammunition)."
+    effects:
+      - target: CH5P1-GOAL-6
+        direction: "+help"
+        falsified_if: "Procurement centralisation stalls over national industrial interests or creates bureaucratic delays in crisis response."
+      - target: VAL-3
+        direction: "+help"
+    source_ref: "MoP 9.0 CH-5+1, pp. 52, 55-57"
+
+policies:
+  # --- Section II: Institutional Reform and Governance ---
+  - id: CH5P1-POL-1
+    title: "Grant European Parliament the right of legislative initiative"
+    action: "Empower the directly elected European Parliament to propose and discuss legislative bills directly, without relying on national or European executive filters."
+    implements: [CH5P1-HYP-1]
+    source_ref: "MoP 9.0 CH-5+1, p. 8"
+
+  - id: CH5P1-POL-2
+    title: "Harmonise EU legislative adoption with Parliament as final arbiter"
+    action: "Require all EU legislation to pass both Parliament and Council; convene a conciliation committee to resolve disagreements, with the European Parliament (by qualified majority in constitutional design) holding the final say."
+    implements: [CH5P1-HYP-1]
+    source_ref: "MoP 9.0 CH-5+1, pp. 8, 17"
+
+  - id: CH5P1-POL-3
+    title: "Reform EP elections via Volt's Improved Bundestag Method"
+    action: "Abolish degressive proportionality in favour of 'one person, one vote'; divide Member States into roughly equal-population districts via an independent electoral commission; give voters two ballots (local district candidate + national/state-wide European party list); and have MEPs directly elect the EP President."
+    implements: [CH5P1-HYP-1]
+    tensions:
+      - status: explicit
+        target: "Small Member State representation"
+        severity: "Moderate"
+        resolution: "Counterbalanced by the reformed upper house (Council) where states are represented equally or with low demographic proportionality."
+    source_ref: "MoP 9.0 CH-5+1, pp. 8-9, 17"
+
+  - id: CH5P1-POL-4
+    title: "Transform Council of the EU into a democratic upper chamber"
+    action: "Short-term: abolish topic-based Council configurations in favour of a single representative per state working in preparatory committees and plenaries. Long-term: elect members directly by citizens or by state lower houses with equal or low-proportionality state representation, end the 6-month rotating presidency, and elect a Council President."
+    implements: [CH5P1-HYP-1]
+    source_ref: "MoP 9.0 CH-5+1, pp. 8-9, 17"
+
+  - id: CH5P1-POL-5
+    title: "Mandate legislative transparency, compulsory voting, and 72-hour bill delay"
+    action: "Broadcast and record all legislative debates, publish every representative's vote, require legislators to vote (allowing blank ballots, with majority blank ballots invalidating elections for re-run with new candidates), and enforce a 72-hour delay between online bill publication and voting."
+    targets: [CH5P1-GOAL-1]
+    source_ref: "MoP 9.0 CH-5+1, p. 9"
+
+  - id: CH5P1-POL-6
+    title: "Limit and eventually abolish the European Council"
+    action: "Short-term: strictly confine the European Council to strategic treaty prerogatives with no legislative or day-to-day interference. Medium-term: abolish the European Council entirely in favour of supranational executive bodies."
+    implements: [CH5P1-HYP-1]
+    tensions:
+      - status: inferred
+        target: VAL-2
+        severity: "High"
+        resolution: "National heads of government step back from day-to-day EU executive action while Member State interests remain represented in the bicameral upper chamber."
+    source_ref: "MoP 9.0 CH-5+1, p. 10"
+
+  - id: CH5P1-POL-7
+    title: "Make Commission portfolios subject-oriented & strengthen leading candidate"
+    action: "Remove the one-commissioner-per-Member-State rule so the Commission President freely determines cabinet size and portfolios based on gender balance rather than nationality, elected by the newly elected EP from European party/coalition leading candidates."
+    implements: [CH5P1-HYP-1]
+    source_ref: "MoP 9.0 CH-5+1, p. 10"
+
+  - id: CH5P1-POL-8
+    title: "Create EU Finance and Foreign Ministers as first step to federal cabinet"
+    action: "Immediately establish an EU Finance Minister to strengthen economic governance, fully integrate the EEAS into the Commission, and replace the HR/VP with an EU Foreign Minister."
+    targets: [CH5P1-GOAL-1, CH5P1-GOAL-3, CH5P1-GOAL-5]
+    source_ref: "MoP 9.0 CH-5+1, p. 10"
+
+  - id: CH5P1-POL-9
+    title: "Establish a federal parliamentary government with PM and ceremonial President"
+    action: "Transition to a parliamentary democracy led by a Federal Prime Minister elected by and from the EP (subject to a constructive vote of no-confidence) heading a cabinet of Federal Ministers, alongside a directly or indirectly elected ceremonial European President who signs bills and may refer unconstitutional bills to the Constitutional Court."
+    implements: [CH5P1-HYP-1]
+    source_ref: "MoP 9.0 CH-5+1, pp. 10-11, 18"
+
+  - id: CH5P1-POL-10
+    title: "Extend ECJ prerogatives, dissuasive sanctions, and regional court branches"
+    action: "Remove the national referral requirement so the ECJ can directly review national/EU law compatibility with treaties and settle EU, interstate, state-citizen, and inter-citizen disputes; provide dissuasive sanctions for non-compliance; and establish regional ECJ branches covering groups of countries."
+    targets: [CH5P1-GOAL-2]
+    source_ref: "MoP 9.0 CH-5+1, p. 11"
+
+  - id: CH5P1-POL-11
+    title: "Enforce gender-alternating party lists & reform European political parties"
+    action: "Mandate strict gender alternation on all list-based election ballots and reform EU party regulations so national branches operate as one single European party structure with regulated joint cross-border campaign financing."
+    targets: [CH5P1-GOAL-1]
+    source_ref: "MoP 9.0 CH-5+1, pp. 11-12"
+
+  - id: CH5P1-POL-12
+    title: "Regulate residency, term limits, campaign finance, and conflicts of interest"
+    action: "Require 6-month district residency for local MEPs (exempting incumbents who moved to Brussels) and state citizenship for Council candidates; set term limits, synchronised terms, and campaign duration/spending limits overseen by an independent commission; require full income/affiliation disclosure, ban corruption/embezzlement convicts, and prohibit dual mandates."
+    targets: [CH5P1-GOAL-1, CH5P1-GOAL-2]
+    cross_refs: ["MoP 9.0 CH-5: Citizen Empowerment"]
+    source_ref: "MoP 9.0 CH-5+1, p. 12"
+
+  - id: CH5P1-POL-13
+    title: "Create dedicated EU bodies & adopt English as single working language"
+    action: "Empower the EU legislature to establish needed agencies—specifically an EU intelligence agency, a federalised Europol, a Committee of European Cities alongside the Committee of the Regions, and an Office for Future Generations to audit policies—and adopt English as the single working language of EU institutions."
+    targets: [CH5P1-GOAL-1, CH5P1-GOAL-4]
+    tensions:
+      - status: inferred
+        target: "Linguistic diversity & citizen clarity (VAL-5)"
+        severity: "Low"
+        resolution: "English applies only to internal institutional working processes irrespective of official languages spoken by Member States."
+    source_ref: "MoP 9.0 CH-5+1, p. 13"
+
+  - id: CH5P1-POL-14
+    title: "Harmonise Art. 50 secession rules & establish regional self-determination framework"
+    action: "Adopt harmonised EU rules for Member State secession under Art. 50 TEU; establish a regional self-determination framework prioritising dialogue and subsidiarity first, permitting peaceful legal referendums (with qualified majority and turnout threshold), prohibiting unilateral secession absent large-scale human rights violations, providing EU mediation, and creating temporary 'Territory of the EU' status (single market/free movement, no new EU funds, non-voting EP seat, no Council seat) prior to full accession."
+    implements: [CH5P1-HYP-2]
+    tensions:
+      - status: explicit
+        target: "Territorial integrity of Member States"
+        severity: "High"
+        resolution: "Secession is treated strictly as a last resort after genuine dialogue and mediation; unilateral declarations are rejected except in cases of massive human rights violations."
+    source_ref: "MoP 9.0 CH-5+1, pp. 13-15"
+
+  - id: CH5P1-POL-15
+    title: "Establish a coherent two-tier EU integration model"
+    action: "Allow willing Member States to deepen policy integration uniformly in a first tier without unanimity vetoes, while rejecting 'à la carte' opt-ins and incentivising—not penalising—second-tier states to join."
+    targets: [CH5P1-GOAL-1]
+    source_ref: "MoP 9.0 CH-5+1, p. 15"
+
+  - id: CH5P1-POL-16
+    title: "Draft and adopt a concise, readable European Constitution"
+    action: "Replace existing treaties with a concise European Constitution written and adopted by citizen representatives, enshrining republicanism, representative democracy, parliamentary government, federalism, subsidiarity, primacy of federal law, majority rule, binding human rights (UDHR, Charter, ECHR, ICCPR, ICESCR), an independent judiciary (Constitutional Court, Supreme Court, non-political judicial council), exclusive federal competences (foreign, defence, monetary, taxation), and qualified-majority constitutional amendments."
+    implements: [CH5P1-HYP-1]
+    targets: [CH5P1-GOAL-2]
+    cross_refs: ["Volt Provisions for a European Constitution"]
+    source_ref: "MoP 9.0 CH-5+1, pp. 15-19"
+
+  - id: CH5P1-POL-17
+    title: "Amend Article 7 TEU & tighten Rule of Law financial conditionality"
+    action: "Replace Art. 7 TEU unanimity with a two-thirds majority at all levels and add suspension/exclusion powers while continuing financial support to rule-of-law activists; tighten the rule-of-law mechanism so the Commission (confirmed by EP absolute majority) can cut any EU funds for treaty/value breaches; allow enhanced-cooperation financial projects outside Council only as a last resort."
+    implements: [CH5P1-HYP-3]
+    tensions:
+      - status: explicit
+        target: "Pro-democracy civil society in sanctioned states"
+        severity: "Moderate"
+        resolution: "Groups and activists furthering rule-of-law principles continue receiving direct EU financial support even after state suspension or exclusion."
+    source_ref: "MoP 9.0 CH-5+1, pp. 19-20"
+
+  # --- Section III: Economic and Financial Reform ---
+  - id: CH5P1-POL-18
+    title: "Abolish informal Eurogroup/Euro Summit meetings & democratise economic policy"
+    action: "Immediately abolish informal heads-of-government and finance-minister meetings (Euro Summit/Eurogroup); formalise finance ministerial meetings transparently and transition economic and financial policymaking to European Parliament and Council co-legislation."
+    targets: [CH5P1-GOAL-3, CH5P1-GOAL-1]
+    source_ref: "MoP 9.0 CH-5+1, p. 22"
+
+  - id: CH5P1-POL-19
+    title: "Grant the ECB a dual mandate & end indirect government financing"
+    action: "Amend the EU Treaty in the long term to give an independent ECB a US Fed-style dual mandate adding full employment and moderate long-term interest rates to price stability, while ending unconventional bond-purchasing near direct state financing."
+    targets: [CH5P1-GOAL-3]
+    contested_contradictions:
+      - status: inferred
+        claimed_conflict: "Monetary independence vs. employment targeting (inflation risk)"
+        argument: "Adding an employment mandate could pressure the ECB to tolerate higher inflation or monetise fiscal deficits."
+        response_type: "condition_gate"
+        response: "Pairs the dual mandate with strict ECB independence, no government financing, and orderly sovereign restructuring rules."
+    source_ref: "MoP 9.0 CH-5+1, pp. 22-23"
+
+  - id: CH5P1-POL-20
+    title: "Promote Euro adoption without opt-outs & triple EU budget with EU taxes"
+    action: "Encourage all EU Member States to adopt the Euro and oppose country opt-outs; triple the EU budget (~€1 trillion/year) financed by discretionary EU taxes for (1) targeted countercyclical support, (2) European public goods (defence, climate, transnational energy/digital infrastructure), and (3) emergency automatic stabilisers (unemployment benefits, public-sector pay)."
+    implements: [CH5P1-HYP-5]
+    source_ref: "MoP 9.0 CH-5+1, p. 23"
+
+  - id: CH5P1-POL-21
+    title: "Integrate ESM into EU law with QMV and sovereign insolvency rules"
+    action: "Bring the European Stability Mechanism under EU law and EP accountability using qualified majority voting (short-term board elected by EP; long-term under EU Finance Minister), and establish transparent national insolvency rules so states can restructure debt with creditors before receiving conditional aid."
+    targets: [CH5P1-GOAL-3]
+    source_ref: "MoP 9.0 CH-5+1, p. 24"
+
+  - id: CH5P1-POL-22
+    title: "Create a pan-European Economic and Finance Ministry"
+    action: "Establish an EU Finance Minister—initially as a European Commissioner chairing the Eurogroup and representing the EU internationally (e.g., at the IMF), covering compliant non-Euro states—and long-term as a full ministry with own staff under legislative scrutiny."
+    targets: [CH5P1-GOAL-3, CH5P1-GOAL-1]
+    source_ref: "MoP 9.0 CH-5+1, pp. 24-25"
+
+  - id: CH5P1-POL-23
+    title: "Complete Banking Union with supervision, safe assets, concentration charges, and deposit insurance"
+    action: "Further Europeanise banking supervision under the SSM; create EU safe-asset government bonds to break the sovereign-bank nexus; impose concentration risk charges on national sovereign bond holdings to diversify bank portfolios; and establish EU-wide deposit insurance paired with regulation against bank risk-taking."
+    implements: [CH5P1-HYP-4]
+    source_ref: "MoP 9.0 CH-5+1, pp. 25-26"
+
+  - id: CH5P1-POL-24
+    title: "Execute proportional debt transfer, reform fiscal rules, and end bailouts"
+    action: "Have the EU issue safe-asset debt to proportionally purchase and retire Member State legacy debt in exchange for constitutional-status binding fiscal rules (with further debt-relief incentives); replace the rigid Stability and Growth Pact with transparent flexible rules allowing crisis deficits balanced by post-crisis surpluses; and replace bailouts with orderly restructuring."
+    implements: [CH5P1-HYP-4]
+    contested_contradictions:
+      - status: inferred
+        claimed_conflict: "Fiscal moral hazard & debt mutualisation"
+        argument: "Transferring national debt to the EU balance sheet rewards high-debt states and weakens fiscal discipline."
+        response_type: "condition_gate"
+        response: "Debt transfer is strictly conditioned on Member States passing constitutional-status binding fiscal rules and is paired with a no-bailout orderly default regime."
+    source_ref: "MoP 9.0 CH-5+1, pp. 26-27"
+
+  # --- Section IV: Justice & Home Affairs ---
+  - id: CH5P1-POL-25
+    title: "Make external border protection an exclusive EU competence & end intra-Schengen checks"
+    action: "Develop Frontex into a fully operational EU border agency with its own EU-funded guards and equipment under clear EP scrutiny, integrating national structures; embed the Charter of Fundamental Rights, search-and-rescue, and humane asylum reception; end intra-Schengen border controls and redeploy personnel/quotas to external borders."
+    implements: [CH5P1-HYP-6]
+    tensions:
+      - status: inferred
+        target: VAL-2
+        severity: "Moderate"
+        resolution: "External border control is an inherently cross-border prerequisite for internal Schengen free movement; landlocked states contribute personnel quotas or funding."
+    source_ref: "MoP 9.0 CH-5+1, pp. 28-30"
+
+  - id: CH5P1-POL-26
+    title: "Expand Europol into a federal law enforcement & cyber-security agency"
+    action: "Establish binding police information-sharing and direct Europol access to national data; direct Member State resources toward common EU cyber-security capabilities over national agencies; and grant Europol exclusive authority over cross-border crime, terrorism, and cyber threats under an EP oversight committee and commissioner."
+    targets: [CH5P1-GOAL-4]
+    source_ref: "MoP 9.0 CH-5+1, p. 30"
+
+  - id: CH5P1-POL-27
+    title: "Establish a European Guard for internal security and disaster response"
+    action: "Create a reservist European Guard performing civilian, police, and partly military tasks (counter-terrorism public order, critical facility protection, natural disaster/epidemic relief, state-visit representation) upon Member State request, merging national equivalents such as the French National Guard."
+    targets: [CH5P1-GOAL-4]
+    source_ref: "MoP 9.0 CH-5+1, pp. 30-31"
+
+  - id: CH5P1-POL-28
+    title: "Abolish Dublin first-arrival rule & institute pre-planned refugee quotas"
+    action: "Immediately abolish the Dublin principle and replace it with a binding burden-sharing quota system (based on population, density, wealth, age, and growth) with penalties for non-compliance; maintain an annual refugee budget, a 5–7 year refugee housing database, and stronger cooperation with UNHCR and developing host countries."
+    implements: [CH5P1-HYP-6]
+    source_ref: "MoP 9.0 CH-5+1, pp. 31-32"
+
+  - id: CH5P1-POL-29
+    title: "Upgrade EASO to EU Asylum Agency, end detention, and set integration/return rules"
+    action: "Transform EASO into the primary EU Agency for Asylum with humane officer training; end detention of asylum seekers and refugees (e.g., Greek islands, Hungary); offer permanent residence after 5–7 years if risk persists (immediate for unaccompanied minors and severely traumatised refugees) while supporting safe voluntary return and rebuilding."
+    targets: [CH5P1-GOAL-4]
+    cross_refs: ["MoP: Migration"]
+    source_ref: "MoP 9.0 CH-5+1, pp. 32-33"
+
+  - id: CH5P1-POL-30
+    title: "Strengthen legal migration channels & long-term root-cause strategy"
+    action: "Expand legal migration via visas, scholarships, and work permits; tie readmission agreements (limited to future arrivals) to instalment-based EU development funding; and pursue a long-term strategy improving security and economic opportunity in origin countries."
+    implements: [CH5P1-HYP-7]
+    source_ref: "MoP 9.0 CH-5+1, p. 33"
+
+  # --- Section V: Foreign and Neighbourhood Policy Reform ---
+  - id: CH5P1-POL-31
+    title: "Make foreign policy an exclusive EU competence with EU embassies & EP sanctions power"
+    action: "Make foreign policy an exclusive EU competence under a strengthened EEAS; convert EU delegations into EU embassies replacing most Member State embassies; represent the EU as a single seat/ambassador in all international fora (UN, G7, G20, OECD, OSCE, NATO); and require European Parliament approval for all political and economic sanctions and embargoes."
+    implements: [CH5P1-HYP-8]
+    source_ref: "MoP 9.0 CH-5+1, pp. 34-35, 38"
+
+  - id: CH5P1-POL-32
+    title: "Strengthen UN commitments, reform UNSC, and establish UN Parliamentary Assembly"
+    action: "Increase EU regular, non-earmarked voluntary, in-kind, and peacekeeping UN contributions; short-term UNSC: suspend veto in human-rights/humanitarian crises, require public veto justifications, use Uniting for Peace, open meetings to NGOs/TCCs; long-term UNSC: abolish permanent seats/veto, have France cede its seat to the EU, adopt QMV for military action, and elect members via General Assembly/UNPA; campaign for a directly elected UN Parliamentary Assembly (UNPA)."
+    targets: [CH5P1-GOAL-5]
+    contested_contradictions:
+      - status: inferred
+        claimed_conflict: "UN Charter reform feasibility & French diplomatic sovereignty"
+        argument: "Permanent UNSC members can veto Charter amendments abolishing permanent seats, and France may resist ceding its national seat."
+        response_type: "condition_gate"
+        response: "Pairs long-term Charter abolition with pragmatic short-term reforms (veto suspension on atrocities, Uniting for Peace, and single EU seat)."
+    source_ref: "MoP 9.0 CH-5+1, pp. 35-37"
+
+  - id: CH5P1-POL-33
+    title: "Scale regional/multilateral engagement, EIB soft power, disarmament, and exchanges"
+    action: "Deepen EEAS cooperation with AU, ASEAN, WTO, and ICC; scale up EIB external investments for democracy, rule of law, and human rights; enforce Arms Trade Treaty, NPT, CWC, BWC, and Nuclear-Free Zones with EU states leading disarmament; and expand Erasmus+ and Horizon exchanges with third countries."
+    targets: [CH5P1-GOAL-5]
+    source_ref: "MoP 9.0 CH-5+1, pp. 37-38"
+
+  - id: CH5P1-POL-34
+    title: "Apply 'more-for-more' conditionality & Energy Union integration in Neighbourhood Policy"
+    action: "Condition closer neighbourhood ties on human rights, democracy, and rule of law; implement the 20/20/20 renewable transition and Energy Union to cut fossil-fuel dependence on autocracies; extend DCFTAs, use visa liberalisation as soft power, and act as conflict-resolution mediator when requested."
+    implements: [CH5P1-HYP-8]
+    source_ref: "MoP 9.0 CH-5+1, pp. 39-40"
+
+  - id: CH5P1-POL-35
+    title: "Advance Western Balkan accession with upfront judicial, anti-corruption, and reconciliation reforms"
+    action: "Continue Western Balkan EU accession negotiations starting with judicial reforms upfront; enforce strong anti-corruption penalties, digital public services, and law-enforcement partnerships; mediate/arbitrate border disputes (EU or PCA); and require peaceful ethnic reconciliation (e.g., Bosnia-Herzegovina, North Macedonia) for accession."
+    implements: [CH5P1-HYP-8]
+    source_ref: "MoP 9.0 CH-5+1, pp. 40-41"
+
+  - id: CH5P1-POL-36
+    title: "Differentiate Eastern Partnership, Southern Neighbourhood, and Türkiye relations"
+    action: "Apply more-for-more to Moldova/Georgia and less-for-less to Azerbaijan/Belarus while supporting civil society; fund renewables; deepen DCFTAs (Moldova, Georgia, Ukraine) and explore Armenia/Azerbaijan trade ties; prepare Southern DCFTAs/mobility partnerships (Tunisia, Morocco, Jordan) and strengthen the Union for the Mediterranean; maintain EU-Türkiye economic/civil-society partnership while voicing human-rights concerns."
+    implements: [CH5P1-HYP-8]
+    source_ref: "MoP 9.0 CH-5+1, pp. 41-43"
+
+  - id: CH5P1-POL-37
+    title: "Enact Magnitsky-style human rights sanctions & Hong Kong protections in China policy"
+    action: "Prioritise EU citizens' safety abroad; create a targeted asset-freeze and entry-ban sanctions regime for human rights offenders; cooperate with China on gender/economic rights while rejecting rights relativism; sanction Hong Kong liberty violators, seek legal redress with the UK, halt political extraditions, and offer Hong Kongers easy EU settlement."
+    implements: [CH5P1-HYP-9]
+    source_ref: "MoP 9.0 CH-5+1, pp. 43-44"
+
+  - id: CH5P1-POL-38
+    title: "Cooperate with China on climate & apply EU border carbon tax"
+    action: "Urge China to peak emissions before 2030 and reach climate neutrality by 2050; apply an EU carbon tax on imports from China and other non-EU countries; and expand cooperation on renewables, circular economy, clean tech, and support for Chinese environmental NGOs."
+    implements: [CH5P1-HYP-9]
+    source_ref: "MoP 9.0 CH-5+1, p. 44"
+
+  - id: CH5P1-POL-39
+    title: "Counter Chinese interference, enforce platform privacy/reciprocity, and fund exchanges"
+    action: "Revoke operating licences of Chinese internet platforms failing to guarantee EU users' free expression and GDPR privacy; condition Chinese media/United Front operations on reciprocity; counter foreign interference (studies, university protections, diaspora engagement, expelling interference agents); expand EEAS China mandate; and finance whole-of-society exchanges (excluding security forces)."
+    implements: [CH5P1-HYP-9]
+    source_ref: "MoP 9.0 CH-5+1, pp. 44-46"
+
+  - id: CH5P1-POL-40
+    title: "Align China development, trade, supply-chain, and 5G strategic autonomy"
+    action: "Promote OECD-DAC standards in AIIB and refrain from BRI projects failing sustainability standards; pursue an investment agreement for equal market access and implement the International Procurement Instrument against state-subsidised bids; achieve strategic autonomy (medical supplies, rare earths) and diversify FTAs (ASEAN, India, Taiwan); ban dual-use/surveillance exports and prioritise European 5G providers."
+    implements: [CH5P1-HYP-9]
+    source_ref: "MoP 9.0 CH-5+1, pp. 46-47"
+
+  - id: CH5P1-POL-41
+    title: "Uphold South China Sea rulings, recognise Taiwan diplomatically, and back democratic China initiatives"
+    action: "Reject unlawful PRC South China Sea claims per Tribunal ruling and conduct Freedom of Navigation Operations; recognise ROC/PRC sovereignty over respective territories, establish diplomatic relations with Taiwan, back Taiwan's UN/international participation and exchanges; and support progressive PRC movements, a league of democratic nations, and IPAC participation."
+    implements: [CH5P1-HYP-9]
+    contested_contradictions:
+      - status: inferred
+        claimed_conflict: "Diplomatic rupture with PRC over Taiwan recognition"
+        argument: "Establishing formal diplomatic relations with Taiwan violates Beijing's 'One China' red line and risks severe diplomatic and trade retaliation."
+        response_type: "empirical_bet"
+        response: "Explicitly notes (p. 49 fn. 44) that the PRC cannot afford to break diplomatic ties with its largest trading partner Europe, citing dual-recognition precedents (East/West Germany, North/South Korea)."
+    source_ref: "MoP 9.0 CH-5+1, pp. 47-50"
+
+  # --- Section VI: Security and Defence Policy Reform ---
+  - id: CH5P1-POL-42
+    title: "Establish parliamentary oversight, European Ministry of Defence, and Defence White Book"
+    action: "Require EP and Council QMV for standard military deployments (with limited ex-post parliamentary control for emergencies); create a full EP Committee on Security and Defence and an EU defence budget via the MFF; replace national defence ministries with an integrated civilian European Ministry of Defence; and formulate an EU Security & Defence White Book under the EEAS."
+    targets: [CH5P1-GOAL-6, CH5P1-GOAL-1]
+    source_ref: "MoP 9.0 CH-5+1, pp. 54, 59"
+
+  - id: CH5P1-POL-43
+    title: "Build a unified European Defence Force with permanent OHQs & regional vanguard"
+    action: "Integrate national armies into one European Defence Force open to all EU citizens, starting via PESCO and regional unifications (Benelux, Baltics, Eurocorps); establish permanent OHQs (using MARCOM Naples, SHAPE/SACEUR Belgium) under HR/VP and EP oversight; and build dispersed Rapid Reaction units and Military Mobility."
+    implements: [CH5P1-HYP-10]
+    source_ref: "MoP 9.0 CH-5+1, pp. 53, 55-56, 58-59"
+
+  - id: CH5P1-POL-44
+    title: "Centralise defence procurement via EDA & establish Cyber Security Department"
+    action: "Upgrade the European Defence Agency into a central EU Procurement Department buying single-version standardised equipment across Member States (saving ~€600M/yr on infantry vehicles and ~€500M/yr on ammunition); and establish an external Cyber Security Department in the Defence Ministry to protect critical infrastructure, counter disinformation, and draft cyber specialists during external attacks."
+    implements: [CH5P1-HYP-10]
+    source_ref: "MoP 9.0 CH-5+1, pp. 56-57"
+
+  - id: CH5P1-POL-45
+    title: "Cultivate European military culture, defence academies, and nuclear/disarmament posture"
+    action: "Develop a European esprit de corps and open civil-military outreach (CIMIC, base open days); establish branch-specific European Security and Defence Academies teaching critical security studies and mandatory English proficiency; and pursue NPT nuclear disarmament and defensive anti-missile R&D while maintaining French nuclear deterrence until long-term Europeanisation under unified democratic command."
+    targets: [CH5P1-GOAL-6]
+    tensions:
+      - status: explicit
+        target: "Global nuclear disarmament (NPT)"
+        severity: "Moderate"
+        resolution: "Pursues global disarmament and non-proliferation while retaining French nuclear deterrence—and eventually a Europeanised arsenal—as a security backstop given uncertain US commitments."
+    source_ref: "MoP 9.0 CH-5+1, pp. 54, 57-59"
+
+  - id: CH5P1-POL-46
+    title: "Rebalance EU-NATO, EU-UN, OSCE, and global security partnerships"
+    action: "Maintain NATO cooperation while building autonomous EU defence, eventually making the EU an equal partner to the US and replacing single Member State seats in NATO; strengthen EU-UN mandates and convert Member State UNSC seats into one EU seat; enhance OSCE for neighbourhood/Russia security dialogue; and build ethical partnerships with the African Union, Arab League, and global actors."
+    targets: [CH5P1-GOAL-6, CH5P1-GOAL-5]
+    source_ref: "MoP 9.0 CH-5+1, pp. 59-61"

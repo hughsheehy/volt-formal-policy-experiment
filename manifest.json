@@ -1,0 +1,187 @@
+[
+  {
+    "file": "mop-9.0-challenge-1-smart-state.pdf",
+    "pages": 49,
+    "words": 14670,
+    "est_tokens": 19804,
+    "chunks": [
+      "mop-9.0-challenge-1-smart-state_part01_p1-10.md",
+      "mop-9.0-challenge-1-smart-state_part02_p11-19.md",
+      "mop-9.0-challenge-1-smart-state_part03_p20-27.md",
+      "mop-9.0-challenge-1-smart-state_part04_p28-36.md",
+      "mop-9.0-challenge-1-smart-state_part05_p37-46.md",
+      "mop-9.0-challenge-1-smart-state_part06_p47-49.md"
+    ]
+  },
+  {
+    "file": "mop-9.0-challenge-2-economic-renaissance.pdf",
+    "pages": 41,
+    "words": 12734,
+    "est_tokens": 17190,
+    "chunks": [
+      "mop-9.0-challenge-2-economic-renaissance_part01_p1-12.md",
+      "mop-9.0-challenge-2-economic-renaissance_part02_p13-20.md",
+      "mop-9.0-challenge-2-economic-renaissance_part03_p21-29.md",
+      "mop-9.0-challenge-2-economic-renaissance_part04_p30-38.md",
+      "mop-9.0-challenge-2-economic-renaissance_part05_p39-41.md"
+    ]
+  },
+  {
+    "file": "mop-9.0-challenge-3-social-equality.pdf",
+    "pages": 51,
+    "words": 17391,
+    "est_tokens": 23477,
+    "chunks": [
+      "mop-9.0-challenge-3-social-equality_part01_p1-9.md",
+      "mop-9.0-challenge-3-social-equality_part02_p10-16.md",
+      "mop-9.0-challenge-3-social-equality_part03_p17-24.md",
+      "mop-9.0-challenge-3-social-equality_part04_p25-31.md",
+      "mop-9.0-challenge-3-social-equality_part05_p32-39.md",
+      "mop-9.0-challenge-3-social-equality_part06_p40-47.md",
+      "mop-9.0-challenge-3-social-equality_part07_p48-51.md"
+    ]
+  },
+  {
+    "file": "mop-9.0-challenge-4-global-balance.pdf",
+    "pages": 39,
+    "words": 12940,
+    "est_tokens": 17469,
+    "chunks": [
+      "mop-9.0-challenge-4-global-balance_part01_p1-9.md",
+      "mop-9.0-challenge-4-global-balance_part02_p10-16.md",
+      "mop-9.0-challenge-4-global-balance_part03_p17-23.md",
+      "mop-9.0-challenge-4-global-balance_part04_p24-30.md",
+      "mop-9.0-challenge-4-global-balance_part05_p31-39.md"
+    ]
+  },
+  {
+    "file": "mop-9.0-challenge-5-citizen-empowerment.pdf",
+    "pages": 19,
+    "words": 6921,
+    "est_tokens": 9343,
+    "chunks": [
+      "mop-9.0-challenge-5-citizen-empowerment_part01_p1-9.md",
+      "mop-9.0-challenge-5-citizen-empowerment_part02_p10-16.md",
+      "mop-9.0-challenge-5-citizen-empowerment_part03_p17-19.md"
+    ]
+  },
+  {
+    "file": "mop-9.0-challenge-5-1-eu-reform.pdf",
+    "pages": 61,
+    "words": 21816,
+    "est_tokens": 29451,
+    "chunks": [
+      "mop-9.0-challenge-5-1-eu-reform_part01_p1-11.md",
+      "mop-9.0-challenge-5-1-eu-reform_part02_p12-19.md",
+      "mop-9.0-challenge-5-1-eu-reform_part03_p20-28.md",
+      "mop-9.0-challenge-5-1-eu-reform_part04_p29-36.md",
+      "mop-9.0-challenge-5-1-eu-reform_part05_p37-44.md",
+      "mop-9.0-challenge-5-1-eu-reform_part06_p45-53.md",
+      "mop-9.0-challenge-5-1-eu-reform_part07_p54-61.md"
+    ]
+  },
+  {
+    "file": "electoral-reform-policy.pdf",
+    "pages": 18,
+    "words": 5161,
+    "est_tokens": 6967,
+    "chunks": [
+      "electoral-reform-policy_part01_p1-11.md",
+      "electoral-reform-policy_part02_p12-18.md"
+    ]
+  },
+  {
+    "file": "energy-transition-_-climate-change.pdf",
+    "pages": 42,
+    "words": 12708,
+    "est_tokens": 17155,
+    "chunks": [
+      "energy-transition-_-climate-change_part01_p1-10.md",
+      "energy-transition-_-climate-change_part02_p11-19.md",
+      "energy-transition-_-climate-change_part03_p20-27.md",
+      "energy-transition-_-climate-change_part04_p28-37.md",
+      "energy-transition-_-climate-change_part05_p38-42.md"
+    ]
+  },
+  {
+    "file": "provisions-for-a-european-constitution.pdf",
+    "pages": 10,
+    "words": 3084,
+    "est_tokens": 4163,
+    "chunks": [
+      "provisions-for-a-european-constitution_part01_p1-10.md"
+    ]
+  },
+  {
+    "file": "regulation-of-live-animal-transportation.pdf",
+    "pages": 6,
+    "words": 823,
+    "est_tokens": 1111,
+    "chunks": [
+      "regulation-of-live-animal-transportation_part01_p1-6.md"
+    ]
+  },
+  {
+    "file": "the-economic-vision-of-volt-europa-final.pdf",
+    "pages": 11,
+    "words": 3843,
+    "est_tokens": 5188,
+    "chunks": [
+      "the-economic-vision-of-volt-europa-final_part01_p1-9.md",
+      "the-economic-vision-of-volt-europa-final_part02_p10-11.md"
+    ]
+  },
+  {
+    "file": "volt-space-policy.pdf",
+    "pages": 63,
+    "words": 20482,
+    "est_tokens": 27650,
+    "chunks": [
+      "volt-space-policy_part01_p1-11.md",
+      "volt-space-policy_part02_p12-20.md",
+      "volt-space-policy_part03_p21-28.md",
+      "volt-space-policy_part04_p29-36.md",
+      "volt-space-policy_part05_p37-45.md",
+      "volt-space-policy_part06_p46-52.md",
+      "volt-space-policy_part07_p53-61.md",
+      "volt-space-policy_part08_p62-63.md"
+    ]
+  },
+  {
+    "file": "amsterdam_declaration.pdf",
+    "pages": 13,
+    "words": 3596,
+    "est_tokens": 4854,
+    "chunks": [
+      "amsterdam_declaration_part01_p1-11.md",
+      "amsterdam_declaration_part02_p12-13.md"
+    ]
+  },
+  {
+    "file": "supporting_document_amsterdam_declaration.pdf",
+    "pages": 63,
+    "words": 22262,
+    "est_tokens": 30053,
+    "chunks": [
+      "supporting_document_amsterdam_declaration_part01_p1-8.md",
+      "supporting_document_amsterdam_declaration_part02_p9-14.md",
+      "supporting_document_amsterdam_declaration_part03_p15-20.md",
+      "supporting_document_amsterdam_declaration_part04_p21-27.md",
+      "supporting_document_amsterdam_declaration_part05_p28-34.md",
+      "supporting_document_amsterdam_declaration_part06_p35-41.md",
+      "supporting_document_amsterdam_declaration_part07_p42-47.md",
+      "supporting_document_amsterdam_declaration_part08_p48-54.md",
+      "supporting_document_amsterdam_declaration_part09_p55-61.md",
+      "supporting_document_amsterdam_declaration_part10_p62-63.md"
+    ]
+  },
+  {
+    "file": "campaign-narrative-2024-eu-elections.pdf",
+    "pages": 2,
+    "words": 483,
+    "est_tokens": 652,
+    "chunks": [
+      "campaign-narrative-2024-eu-elections_part01_p1-2.md"
+    ]
+  }
+]

@@ -1,0 +1,210 @@
+challenge:
+  id: "PORT-ECON"
+  name: "The Economic Vision of Volt Europa"
+  source_doc: "Volt Europa Policy: The Economic Vision of Volt Europa"
+  mutable_by_chapters: false
+
+values:
+  - { id: VAL-1, name: "Democracy" }
+  - { id: VAL-2, name: "Subsidiarity" }
+  - { id: VAL-3, name: "Efficiency" }
+  - { id: VAL-4, name: "Transparency" }
+  - { id: VAL-5, name: "Clarity" }
+  - { id: VAL-6, name: "Ease of citizen involvement" }
+
+goals:
+  - id: ECN-GOAL-1
+    title: "Build an innovative, competitive, and corruption-free Single Market"
+    description: "Foster high-productivity work, technological innovation, Single Market harmonisation, competitive market regulation, digitalised public services, lifelong education, and anti-corruption institutions."
+    serves: [VAL-3, VAL-4, VAL-5]
+    source_ref: "The Economic Vision of Volt Europa, pp. 1-3"
+
+  - id: ECN-GOAL-2
+    title: "Ensure a fair, equitable, and inclusive society for all Europeans"
+    description: "Distribute prosperity equitably through progressive taxation, living wages via collective bargaining and EU minimum wages, inclusive employment, sustainable pensions, evidence-based welfare, and universal healthcare."
+    serves: [VAL-1, VAL-6, VAL-3]
+    source_ref: "The Economic Vision of Volt Europa, pp. 1, 4-6"
+
+  - id: ECN-GOAL-3
+    title: "Decouple economic prosperity from environmental and social harm"
+    description: "Adopt beyond-GDP well-being indicators within planetary boundaries, accelerate clean/nuclear energy and smart grids, expand sustainable transport, enforce carbon pricing and border standards, and mandate corporate decarbonisation."
+    serves: [VAL-3, VAL-4, VAL-5]
+    source_ref: "The Economic Vision of Volt Europa, pp. 1, 7-8"
+
+  - id: ECN-GOAL-4
+    title: "Achieve a truly pan-European economy with strategic autonomy"
+    description: "Establish a European finance ministry and Eurobonds, reform fiscal rules, federalise fair trade, unify the EU labour market and immigration, complete the banking union and Eurozone, update the ECB mandate, and secure strategic autonomy."
+    serves: [VAL-1, VAL-3, VAL-4]
+    source_ref: "The Economic Vision of Volt Europa, pp. 1, 9-11"
+
+hypotheses:
+  - id: ECN-HYP-1
+    status: explicit
+    claim: "As much market as possible and as much state as necessary—combining economic freedom with state correction of market failures, digitalised administration, and anti-corruption enforcement—drives innovation and prosperity without sacrificing equity."
+    assumptions:
+      - "Independent regulators and legal systems can prevent market concentration, collusion, and corruption."
+    effects:
+      - target: ECN-GOAL-1
+        direction: "+help"
+        falsified_if: "State intervention or digitalisation creates bureaucratic barriers or fails to curb monopolistic concentration."
+      - target: VAL-3
+        direction: "+help"
+    source_ref: "The Economic Vision of Volt Europa, pp. 1-3"
+
+  - id: ECN-HYP-2
+    status: explicit
+    claim: "A strong safety net (including evidence-based welfare and universal healthcare) funded by progressive wealth, inheritance, land value, and corporate taxes reduces inequality while incentivising entrepreneurship and risk-taking."
+    assumptions:
+      - "Tax evasion and profit shifting can be curtailed through European corporate taxation and international enforcement."
+    effects:
+      - target: ECN-GOAL-2
+        direction: "+help"
+        falsified_if: "Higher wealth/corporate taxes trigger capital flight that erodes revenue or suppresses investment."
+    source_ref: "The Economic Vision of Volt Europa, pp. 1, 4-6"
+
+  - id: ECN-HYP-3
+    status: explicit
+    claim: "Preventive healthcare and environmental/lifestyle disease reduction (clean air/water, healthy diet, reduced smoking) improve population health while lowering long-term state healthcare costs."
+    assumptions:
+      - "Upfront investments in preventive and rural healthcare infrastructure are maintained across political cycles."
+    effects:
+      - target: ECN-GOAL-2
+        direction: "+help"
+        falsified_if: "Preventive spending fails to offset rising chronic or ageing-related healthcare expenditures."
+      - target: VAL-3
+        direction: "+help"
+    source_ref: "The Economic Vision of Volt Europa, p. 6"
+
+  - id: ECN-HYP-4
+    status: explicit
+    claim: "Replacing GDP-only metrics with beyond-GDP social and planetary-boundary indicators, paired with universal carbon pricing and border standards, reconciles growth with sustainability and protects EU industry competitiveness."
+    assumptions:
+      - "European and international partners accept border carbon/sustainability adjustments without retaliatory trade wars."
+    effects:
+      - target: ECN-GOAL-3
+        direction: "+help"
+        falsified_if: "Border standards fail to prevent carbon leakage or disproportionately harm developing-country exporters."
+    source_ref: "The Economic Vision of Volt Europa, pp. 7-8, 10"
+
+  - id: ECN-HYP-5
+    status: explicit
+    claim: "A European finance ministry with Eurobonds, countercyclical fiscal rules, a complete banking union, universal Euro adoption, and a dual-mandate ECB (low inflation + high employment) stabilises growth and strengthens strategic autonomy."
+    assumptions:
+      - "Member States comply with countercyclical fiscal discipline enforced by conditional EU fund withholding during booms."
+    effects:
+      - target: ECN-GOAL-4
+        direction: "+help"
+        falsified_if: "Dual ECB mandate compromises price stability or Member States fail to save during economic booms."
+    source_ref: "The Economic Vision of Volt Europa, pp. 9-11"
+
+policies:
+  - id: ECN-POL-1
+    title: "Invest in fundamental/applied research, tech hubs, and SMEs"
+    action: "Continue joint research programs like Horizon Europe (focusing on Big Data, AI, cybersecurity), reinforce/create specialised tech hubs, and establish a transparent investment-promoting tax system for innovative SMEs."
+    implements: [ECN-HYP-1]
+    source_ref: "The Economic Vision of Volt Europa, p. 2"
+
+  - id: ECN-POL-2
+    title: "Harmonise Single Market and enforce pro-competitive regulation"
+    action: "Simplify and harmonise Single Market rules to foster cross-border growth; monitor market concentration and collusion; calibrate IP laws to reward investment without stifling competition."
+    implements: [ECN-HYP-1]
+    source_ref: "The Economic Vision of Volt Europa, p. 2"
+
+  - id: ECN-POL-3
+    title: "Digitalise public administration while preserving human interaction"
+    action: "Digitalise public services and integrate technologies like AI for user-friendly, efficient bureaucracy without replacing human interaction, backed by full value-chain digital infrastructure investment."
+    implements: [ECN-HYP-1]
+    cross_refs: ["MoP Smart State: Digitalisation"]
+    source_ref: "The Economic Vision of Volt Europa, pp. 2-3"
+
+  - id: ECN-POL-4
+    title: "Provide free lifelong education, pre-school care, and cross-border recognition"
+    action: "Guarantee free, accessible public education and affordable pre-school childcare; align higher education with academia/industry; support adult reskilling; improve cross-border recognition of competencies and certifications."
+    targets: [ECN-GOAL-1, ECN-GOAL-2]
+    source_ref: "The Economic Vision of Volt Europa, p. 3"
+
+  - id: ECN-POL-5
+    title: "Strengthen anti-corruption, legal independence, and economic law harmonisation"
+    action: "Promote a fair, transparent, and efficient legal system, independent institutions, effective law enforcement, harmonised economic legislation, and international information-sharing to combat corruption."
+    implements: [ECN-HYP-1]
+    source_ref: "The Economic Vision of Volt Europa, p. 3"
+
+  - id: ECN-POL-6
+    title: "Implement progressive wealth, inheritance, gift, and Land Value taxes"
+    action: "Introduce progressive wealth, inheritance, and gift taxes to curb wealth inequality, deploy Land Value Tax for efficient land use and affordable housing, and ensure multinationals pay profit taxes while fighting global fiscal evasion."
+    implements: [ECN-HYP-2]
+    source_ref: "The Economic Vision of Volt Europa, p. 4"
+
+  - id: ECN-POL-7
+    title: "Strengthen collective bargaining and establish a European minimum wage"
+    action: "Support collective bargaining as the primary mechanism for living wages, and create a European minimum wage system where collective bargaining pillars are weak while actively strengthening bargaining capacity."
+    targets: [ECN-GOAL-2]
+    source_ref: "The Economic Vision of Volt Europa, p. 4"
+
+  - id: ECN-POL-8
+    title: "Advance inclusive employment, shared childcare, and self-sufficient pensions"
+    action: "Use affirmative action for marginalised groups, fiscal incentives for youth employment, equal-childcare incentives to close the gender pay gap, workplace inclusion for people with disabilities, and intergenerationally fair pensions supporting older workers who wish to work."
+    targets: [ECN-GOAL-2]
+    source_ref: "The Economic Vision of Volt Europa, p. 5"
+
+  - id: ECN-POL-9
+    title: "Deploy evidence-based welfare and universal public healthcare"
+    action: "Prioritise evidence-based welfare tools (such as no-strings-attached public benefits) to foster economic security and entrepreneurship; ensure universal public healthcare (including mental, preventive, and rural care) with fast adoption of medical technologies."
+    implements: [ECN-HYP-2, ECN-HYP-3]
+    source_ref: "The Economic Vision of Volt Europa, pp. 5-6"
+
+  - id: ECN-POL-10
+    title: "Adopt beyond-GDP social and planetary-boundary indicators"
+    action: "Coordinate EU-level collection and adoption of indicators beyond GDP measuring social foundations (housing, health, education, leisure) within planetary boundaries, including impacts on future generations and people outside Europe."
+    implements: [ECN-HYP-4]
+    source_ref: "The Economic Vision of Volt Europa, p. 7"
+
+  - id: ECN-POL-11
+    title: "Build clean/nuclear energy mix, smart EU grid, and sustainable transport"
+    action: "Direct industrial policy toward renewables and nuclear power, build an integrated European smart grid enabling individual energy prosumers, shield low-income citizens from price spikes, and invest in continent-wide rail, public transport, electric mobility, and cycling."
+    targets: [ECN-GOAL-3]
+    source_ref: "The Economic Vision of Volt Europa, pp. 7-8"
+
+  - id: ECN-POL-12
+    title: "Enforce economy-wide carbon pricing, carbon-negative practices, and corporate reporting"
+    action: "Apply a carbon tax or ETS across all sectors (including aviation, agriculture, imports); invest in forest protection, agroforestry, and bio-sourced materials; enforce sustainability/labour production standards on domestic and imported goods; mandate corporate environmental reporting, strict limits, and decarbonisation PPPs."
+    implements: [ECN-HYP-4]
+    source_ref: "The Economic Vision of Volt Europa, p. 8"
+
+  - id: ECN-POL-13
+    title: "Establish a European finance ministry, Eurobonds, and European corporate tax"
+    action: "Create a European finance ministry accountable to the European Parliament with spending/tax instruments; institutionalise Eurobonds; deploy external tariffs, financial transaction tax, ETS/import carbon tax, and a European corporate tax to prevent profit shifting."
+    implements: [ECN-HYP-5]
+    cross_refs: ["PORT-CONSTITUTION: Exclusive federal fiscal and taxation powers"]
+    tensions:
+      - status: inferred
+        target: VAL-2
+        severity: "Moderate"
+        resolution: "Short-term focus remains on pan-European instruments tackling cross-border issues (tariffs, ETS, corporate profit shifting)."
+    source_ref: "The Economic Vision of Volt Europa, p. 9"
+
+  - id: ECN-POL-14
+    title: "Reform Stability and Growth Pact for countercyclical fiscal policy"
+    action: "Reform the Stability and Growth Pact to allow countercyclical spending in downturns and require savings in booms, enforced by withholding EU funds during growth periods without destabilising Member States in downturns."
+    implements: [ECN-HYP-5]
+    source_ref: "The Economic Vision of Volt Europa, pp. 9-10"
+
+  - id: ECN-POL-15
+    title: "Federalise fair trade, unify labour market, and reform immigration"
+    action: "Federalise trade policy to enforce environmental and labour standards at EU borders while supporting developing countries to meet them; remove single labour market barriers and counter brain drain; establish a transparent, rights-based immigration and integration system."
+    implements: [ECN-HYP-4]
+    targets: [ECN-GOAL-4]
+    source_ref: "The Economic Vision of Volt Europa, p. 10"
+
+  - id: ECN-POL-16
+    title: "Complete Banking Union, universalise the Euro, and update ECB mandate"
+    action: "Finalise the Banking Union with common retail deposit insurance and centralised supervision; introduce the euro (and privacy/safety-vetted digital euro) across all Member States; give the ECB a dual mandate (low inflation + high employment) supporting sustainable investment."
+    implements: [ECN-HYP-5]
+    source_ref: "The Economic Vision of Volt Europa, pp. 10-11"
+
+  - id: ECN-POL-17
+    title: "Build European strategic autonomy in essential sectors and joint defence"
+    action: "Use European industrial policy to achieve open strategic autonomy and diversified internal supply in food (within planetary limits), raw materials, energy, electronics, pharmaceuticals, and a joint defence industry."
+    targets: [ECN-GOAL-4]
+    cross_refs: ["PORT-CONSTITUTION: European armed forces and Defence Minister"]
+    source_ref: "The Economic Vision of Volt Europa, p. 11"

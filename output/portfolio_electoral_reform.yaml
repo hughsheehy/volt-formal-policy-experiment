@@ -1,0 +1,172 @@
+challenge:
+  id: "PORT-ELECTORAL"
+  name: "Volt's Electoral Reform Policy: Making Europe More Democratic"
+  source_doc: "Volt Europa Policy: Electoral Reform Policy"
+  mutable_by_chapters: false
+
+values:
+  - { id: VAL-1, name: "Democracy" }
+  - { id: VAL-2, name: "Subsidiarity" }
+  - { id: VAL-3, name: "Efficiency" }
+  - { id: VAL-4, name: "Transparency" }
+  - { id: VAL-5, name: "Clarity" }
+  - { id: VAL-6, name: "Ease of citizen involvement" }
+
+goals:
+  - id: ELC-GOAL-1
+    title: "Establish uniform EU-wide election administration and timing"
+    description: "Replace 28 fragmented national election procedures with a federal European Electoral Commission, a common two-day voting window, and a unified candidate declaration deadline."
+    serves: [VAL-1, VAL-3, VAL-5]
+    source_ref: "Electoral Reform Policy, pp. 3, 5-6"
+
+  - id: ELC-GOAL-2
+    title: "Equalise and lower barriers for candidate, list, and voter participation"
+    description: "Harmonise low signature thresholds, mandate gender-balanced representation, provide single Commission-printed ballots, lower voting age to 16, and make voting both easy and a compulsory civic duty."
+    serves: [VAL-1, VAL-6, VAL-5]
+    source_ref: "Electoral Reform Policy, pp. 7-12"
+
+  - id: ELC-GOAL-3
+    title: "Harmonise pan-European campaign rules and fair financing"
+    description: "Enable cross-border EU campaign financing while banning non-EU donations, cap donations and spending, establish a European Democracy Bank and starter kits, and counter disinformation."
+    serves: [VAL-4, VAL-1, VAL-3]
+    source_ref: "Electoral Reform Policy, pp. 12-14"
+
+  - id: ELC-GOAL-4
+    title: "Enact equal representation via Improved Bundestag Method and reformed Council"
+    description: "End degressive proportionality in favour of one-person-one-vote using local Majority Judgement districts plus proportional EU party lists, directly elect a reformed Council, and set a low uniform entry threshold."
+    serves: [VAL-1, VAL-2, VAL-5]
+    source_ref: "Electoral Reform Policy, pp. 3-4, 14-18"
+
+hypotheses:
+  - id: ELC-HYP-1
+    status: explicit
+    claim: "Uniform EU electoral administration, common rules, and pan-European party branding transform European elections from 28 second-order national contests into a genuine European democracy with higher legitimacy and turnout."
+    assumptions:
+      - "EU Treaty revisions (Art. 14.2 TEU, Art. 223.1 TFEU) can be ratified to empower a European Electoral Commission and uniform electoral law."
+    effects:
+      - target: ELC-GOAL-1
+        direction: "+help"
+        falsified_if: "National political parties continue to dominate campaigns with purely domestic agendas despite European party logos and common dates."
+      - target: ELC-GOAL-3
+        direction: "+help"
+    source_ref: "Electoral Reform Policy, pp. 3-6, 14"
+
+  - id: ELC-HYP-2
+    status: explicit
+    claim: "Harmonising eligibility to a low common denominator (low signature thresholds, single Commission ballot, European Democracy Bank, and electoral starter kits) prevents financial or administrative barriers from excluding new grassroots actors."
+    assumptions:
+      - "Screening of starter-kit applications prevents abuse by frivolous or bad-faith lists."
+    effects:
+      - target: ELC-GOAL-2
+        direction: "+help"
+        falsified_if: "Starter kits subsidise fragmentation without producing viable competitive challengers."
+      - target: ELC-GOAL-3
+        direction: "+help"
+    source_ref: "Electoral Reform Policy, pp. 7-9, 13-14"
+
+  - id: ELC-HYP-3
+    status: explicit
+    claim: "Making voting compulsory (with blank-vote option and fair fines) alongside automatic registration, 2-day weekend voting, postal/proxy voting, and voting from abroad achieves near-universal turnout (90%+) as seen in Australia and Luxembourg."
+    assumptions:
+      - "Administrative fines are proportionate and enforced fairly without disproportionately penalising marginalised groups."
+    effects:
+      - target: ELC-GOAL-2
+        direction: "+help"
+        falsified_if: "Compulsory voting increases blank/protest ballots without improving substantive democratic engagement."
+      - target: VAL-6
+        direction: "+help"
+    source_ref: "Electoral Reform Policy, pp. 6, 10-12"
+
+  - id: ELC-HYP-4
+    status: explicit
+    claim: "The Improved Bundestag Method (combining local districts elected via Majority Judgement with Member-State-wide proportional European party lists) delivers both direct MEP accountability and strict proportional equality, while equal state representation in a reformed Council protects smaller Member States."
+    assumptions:
+      - "Voters understand and use the two-vote ballot and Majority Judgement grading without excessive invalid ballots."
+    effects:
+      - target: ELC-GOAL-4
+        direction: "+help"
+        falsified_if: "Smaller Member States block treaty reform due to seat reductions in the European Parliament despite equal representation in the reformed Council."
+      - target: VAL-1
+        direction: "+help"
+    source_ref: "Electoral Reform Policy, pp. 3-4, 14-17"
+
+policies:
+  - id: ELC-POL-1
+    title: "Create a federal European Electoral Commission"
+    action: "Establish a European Electoral Commission with national and local branches under its direct control (reviewed by the ECJ) to prepare, organise, and manage European elections and provide legal/administrative guidance."
+    implements: [ELC-HYP-1]
+    source_ref: "Electoral Reform Policy, p. 5"
+
+  - id: ELC-POL-2
+    title: "Set a 2-day EU-wide election weekend and 60-day candidate deadline"
+    action: "Hold European elections (and synchronised reformed Council elections) across Saturday and Sunday with no exit polls until close; require candidate/list submission with signatures and manifesto 60 days before election day."
+    implements: [ELC-HYP-1, ELC-HYP-3]
+    source_ref: "Electoral Reform Policy, p. 6"
+
+  - id: ELC-POL-3
+    title: "Harmonise low candidate and list signature eligibility criteria"
+    action: "Require 6-month district residency (exempting incumbent MEPs); require 100 signatures (party-endorsed) or 250 (independent) for local districts, and 0.01% (min 250) for European party lists or 0.06% (min 500 or 50 elected officials) for non-affiliated lists, using electronic signatures where secure."
+    implements: [ELC-HYP-2]
+    source_ref: "Electoral Reform Policy, pp. 7-8"
+
+  - id: ELC-POL-4
+    title: "Mandate gender-alternate lists, 60% cap in single-winner races, and lead candidates"
+    action: "Require strictly gender-alternate electoral lists, cap same-gender party endorsements in single-winner districts at 60% (unless chosen via local primary), require every European list to declare a lead candidate, allow flexible list sizes, and use a single Commission-provided ballot."
+    implements: [ELC-HYP-2]
+    source_ref: "Electoral Reform Policy, pp. 8-9"
+
+  - id: ELC-POL-5
+    title: "Set uniform EU voting age at 16 and make voting compulsory"
+    action: "Lower the European election voting age to 16 EU-wide; make voting compulsory with a legal blank-vote option, fair deterring fines overseen by the Electoral Commission, automatic registration, and accessible advance/postal/e-voting."
+    implements: [ELC-HYP-3]
+    contested_contradictions:
+      - status: inferred
+        claimed_conflict: "Compulsory voting infringes on citizens' individual freedom not to participate in elections."
+        argument: "Critics argue abstention is a protected form of political expression."
+        response_type: "Mitigate"
+        response: "Blank voting remains an explicit legal option on every ballot, preserving freedom of opinion while treating participation as a civic duty akin to taxation or jury duty."
+    source_ref: "Electoral Reform Policy, pp. 9-10"
+
+  - id: ELC-POL-6
+    title: "Guarantee mobile, abroad, postal, and proxy voting rights"
+    action: "Allow EU citizens residing in another Member State to choose to vote in their state of residence or citizenship (once only); enable citizens temporarily in another Member State or living/staying outside the EU to vote via embassies, EP offices, or EU Delegations (with no time-limit deprivation); provide free harmonised postal and regulated proxy voting."
+    implements: [ELC-HYP-3]
+    cross_refs: ["MoP CH-5: Universalize voting rights and election accessibility"]
+    source_ref: "Electoral Reform Policy, pp. 11-12"
+
+  - id: ELC-POL-7
+    title: "Allow cross-border EU financing, ban non-EU donations, and cap spending"
+    action: "Permit cross-border campaign financing and donations within the EU while banning non-EU donations; set a common donation ceiling with public donor disclosure above a threshold; cap total and per-Member-State campaign spending; enforce a fixed campaign calendar and equal media/advertising rules."
+    implements: [ELC-HYP-1]
+    source_ref: "Electoral Reform Policy, pp. 12-13"
+
+  - id: ELC-POL-8
+    title: "Create European Democracy Bank, electoral starter kits, and EU party branding"
+    action: "Establish a European Democracy Bank so registered lists are never excluded for lack of banking services; provide vetted eligible lists with an equal electoral starter kit (funds plus printing/mailing); require campaign materials to carry European party name and logo; empower the Commission to counter disinformation."
+    implements: [ELC-HYP-1, ELC-HYP-2]
+    source_ref: "Electoral Reform Policy, pp. 13-14"
+
+  - id: ELC-POL-9
+    title: "Adopt the Improved Bundestag Method for European Parliament elections"
+    action: "Replace degressive proportionality with population-based seat apportionment (initially 700 MEPs: 350 local districts of ~1.3M citizens + 350 Member-State-wide proportional seats); use a single two-vote ballot (Majority Judgement for local district MEP; proportional vote for semi-open gender-alternate European party lists, supported by Commission-backed e-voting)."
+    implements: [ELC-HYP-4]
+    cross_refs: ["PORT-CONSTITUTION: Bicameral legislature with Improved Bundestag Method"]
+    tensions:
+      - status: explicit
+        target: VAL-2
+        severity: "Moderate"
+        resolution: "Smaller Member States lose some EP seats under one-person-one-vote, balanced by equal state representation (2 seats each) in the reformed upper chamber."
+    source_ref: "Electoral Reform Policy, pp. 3-4, 14-16"
+
+  - id: ELC-POL-10
+    title: "Reform the Council into a directly elected upper chamber"
+    action: "Transform the Council of the European Union into a directly elected second legislative chamber with two representatives per Member State, elected by half every half-mandate (or single-candidate limit) using Majority Judgement."
+    implements: [ELC-HYP-4]
+    cross_refs: ["MoP CH-5+1: EU Reform", "PORT-CONSTITUTION: Upper house"]
+    source_ref: "Electoral Reform Policy, pp. 4, 17"
+
+  - id: ELC-POL-11
+    title: "Set low uniform 1-2% threshold and void national parliamentary access barriers"
+    action: "Establish a uniform 1-2% electoral threshold per electoral district for list-based elections; declare void any extra national requirements to sit in the EP or reformed Council (e.g., swearing allegiance to a national constitution); assign seat allocation exclusively to the European Electoral Commission."
+    implements: [ELC-HYP-4]
+    source_ref: "Electoral Reform Policy, pp. 17-18"

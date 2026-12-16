@@ -1,0 +1,465 @@
+challenge:
+  id: CH-3
+  name: "Social Equality"
+  source_doc: "Volt's Mapping of Policies, Edition 9.0 (Challenge 3)"
+  mutable_by_chapters: true
+
+values:
+  - { id: VAL-1, name: "Democracy" }
+  - { id: VAL-2, name: "Subsidiarity" }
+  - { id: VAL-3, name: "Efficiency" }
+  - { id: VAL-4, name: "Transparency" }
+  - { id: VAL-5, name: "Clarity" }
+  - { id: VAL-6, name: "Ease of citizen involvement" }
+
+goals:
+  - id: CH3-GOAL-1
+    title: "Advance gender equality and combat period poverty"
+    description: "Eliminate legal, political, workplace, and educational discrimination and violence against women, achieve gender parity in leadership, and ensure universal access to menstrual hygiene."
+    serves: [VAL-1, VAL-4, VAL-6]
+    source_ref: "MoP 9.0 CH-3, pp. 5-11"
+
+  - id: CH3-GOAL-2
+    title: "Guarantee full legal and social equality for LGBTIQ+ people"
+    description: "Secure equal marriage, adoption, transgender and intersex rights, non-binary legal recognition, hate-crime protection, workplace inclusion, and inclusive sex education across Europe."
+    serves: [VAL-1, VAL-5, VAL-6]
+    source_ref: "MoP 9.0 CH-3, pp. 11-16"
+
+  - id: CH3-GOAL-3
+    title: "Eliminate discrimination by ethnicity, origin, skin colour, and against Roma"
+    description: "End ethnic profiling and police violence, reform discriminatory legal terminology, close structural opportunity gaps, and guarantee equal rights and basic services for Roma people."
+    serves: [VAL-1, VAL-4, VAL-6]
+    source_ref: "MoP 9.0 CH-3, pp. 16-20"
+
+  - id: CH3-GOAL-4
+    title: "Protect freedom of religion or belief and combat antisemitism"
+    description: "Uphold secular state principles alongside religious freedom in law, public life, workplaces, and schools, and decisively combat antisemitism while supporting Jewish life in Europe."
+    serves: [VAL-1, VAL-5, VAL-6]
+    source_ref: "MoP 9.0 CH-3, pp. 20-23"
+
+  - id: CH3-GOAL-5
+    title: "Alleviate poverty, in-work poverty, and climate vulnerability"
+    description: "Provide transitory social benefits, universal healthcare, minimum income above absolute poverty, and equitable climate-resilience and solidarity mechanisms."
+    serves: [VAL-2, VAL-3, VAL-6]
+    source_ref: "MoP 9.0 CH-3, pp. 25-27"
+
+  - id: CH3-GOAL-6
+    title: "Guarantee affordable, fair, and inclusive housing and end homelessness"
+    description: "Expand social and community-led housing, regulate short-term rentals, digitalise and safeguard fair public housing access, and eradicate homelessness via a Housing First approach."
+    serves: [VAL-2, VAL-3, VAL-4]
+    source_ref: "MoP 9.0 CH-3, pp. 27-34"
+
+  - id: CH3-GOAL-7
+    title: "Empower youth and equalize educational opportunities"
+    description: "Guarantee youth access to connectivity, culture, affordable transit, healthcare, equal 18+ minimum wages, free school meals, free early childcare, and equitable education funding."
+    serves: [VAL-3, VAL-6]
+    source_ref: "MoP 9.0 CH-3, pp. 34-37"
+
+  - id: CH3-GOAL-8
+    title: "Include seniors, people with SEND, and children in care in society"
+    description: "Promote intergenerational living and accessible infrastructure for seniors, full educational/health/workplace inclusion for people with SEND, and deinstitutionalised care for children."
+    serves: [VAL-2, VAL-3, VAL-6]
+    source_ref: "MoP 9.0 CH-3, pp. 38-44"
+
+  - id: CH3-GOAL-9
+    title: "End human trafficking through victim-centred European cooperation"
+    description: "Implement a human-rights-based EU anti-trafficking strategy integrating local training, gender/child sensitivity, cybersecurity, and cross-border agency-CSO information sharing."
+    serves: [VAL-3, VAL-4]
+    source_ref: "MoP 9.0 CH-3, pp. 44-45"
+
+  - id: CH3-GOAL-10
+    title: "Guarantee bodily autonomy, reproductive rights, and dignity at end of life"
+    description: "Regulate and protect sex workers, legalise passive euthanasia and strictly safeguarded assisted suicide, ensure free accessible abortion and contraception, legalise altruistic surrogacy, and ban conversion therapy."
+    serves: [VAL-1, VAL-5, VAL-6]
+    source_ref: "MoP 9.0 CH-3, pp. 46-51"
+
+hypotheses:
+  - id: CH3-HYP-1
+    status: explicit
+    claim: "Mandatory gender pay-gap disclosure, equal-pay certification, and corporate board quotas increase accountability, accelerate female representation across companies, and improve firm performance."
+    assumptions:
+      - "Fines, remuneration suspension, and delisting threats are sufficient to overcome corporate resistance."
+    effects:
+      - target: CH3-GOAL-1
+        direction: "+help"
+        falsified_if: "Companies meet board quotas only with token non-executive roles while mid-level pay gaps persist."
+      - target: VAL-4
+        direction: "+help"
+    source_ref: "MoP 9.0 CH-3, pp. 7-8"
+
+  - id: CH3-HYP-2
+    status: explicit
+    claim: "Removing 'race' and 'racism' from statutory text in favour of ethnicity, national origin, descent, and skin colour undermines socially constructed racial hierarchies while preserving legal protection against discrimination."
+    assumptions:
+      - "Courts and enforcement bodies interpret the replacement categories broadly enough to cover all forms of racism."
+    effects:
+      - target: CH3-GOAL-3
+        direction: "+help"
+        falsified_if: "Deleting 'race' from statutes creates evidentiary gaps that weaken anti-discrimination or hate-crime prosecutions."
+    source_ref: "MoP 9.0 CH-3, pp. 17-18"
+
+  - id: CH3-HYP-3
+    status: explicit
+    claim: "Transitory social benefits and equipping people with tools (healthcare, childcare, skills, minimum income) alleviate poverty sustainably, whereas passive benefits alone do not."
+    assumptions:
+      - "Labour markets and public services can absorb beneficiaries transitioning out of welfare."
+    effects:
+      - target: CH3-GOAL-5
+        direction: "+help"
+        falsified_if: "Strict transitory framing cuts off support before structural barriers (health, care, regional jobs) are resolved."
+    source_ref: "MoP 9.0 CH-3, p. 25"
+
+  - id: CH3-HYP-4
+    status: explicit
+    claim: "Providing homeless people with stable social housing first—before requiring rehabilitation—combined with medicalised addiction care and social-enterprise work leads to lasting recovery and inclusion."
+    assumptions:
+      - "Adequate social housing stock and wrap-around mental-health/social services are funded concurrently."
+    effects:
+      - target: CH3-GOAL-6
+        direction: "+help"
+        falsified_if: "Housing First placements fail at high rates due to missing clinical, addiction, or community support."
+    source_ref: "MoP 9.0 CH-3, p. 33"
+
+  - id: CH3-HYP-5
+    status: inferred
+    claim: "Replacing youth institutional care with family-based and community care, supported by anti-poverty and inclusive adoption policies, improves child development and prevents social exclusion."
+    assumptions:
+      - "Sufficient trained foster/adoptive families and community support services exist to absorb deinstitutionalised children."
+    effects:
+      - target: CH3-GOAL-8
+        direction: "+help"
+        falsified_if: "Rapid orphanage closures outpace family placements, leaving children in unstable or under-monitored care."
+    source_ref: "MoP 9.0 CH-3, pp. 43-44"
+
+  - id: CH3-HYP-6
+    status: inferred
+    claim: "Legalising and heavily regulating sex work reduces violence and rape, improves health and insurance protections for sex workers, and strengthens anti-trafficking enforcement."
+    assumptions:
+      - "Regulation and policing distinguish effectively between consensual sex work and coerced trafficking."
+    effects:
+      - target: CH3-GOAL-10
+        direction: "+help"
+        falsified_if: "Legalisation expands demand faster than oversight capacity, increasing undetected trafficking."
+      - target: CH3-GOAL-9
+        direction: "+help"
+    source_ref: "MoP 9.0 CH-3, p. 46"
+
+policies:
+  # --- Section II.A: Women (pp. 5-11) ---
+  - id: CH3-POL-1
+    title: "Anti-discrimination law and Istanbul Convention ratification"
+    action: "Promote legislation against persistent discrimination against women and ratify/implement the Council of Europe Istanbul Convention on preventing and combating violence against women and domestic violence."
+    targets: [CH3-GOAL-1]
+    source_ref: "MoP 9.0 CH-3, pp. 5-6"
+
+  - id: CH3-POL-2
+    title: "Gender parity in politics, electoral lists, and public sector"
+    action: "Implement women-in-politics training/mentoring, require equal representation of men and women on electoral candidate lists, apply public-sector parity quotas/recruitment preference until achieved, and mandate public gender-representation reporting at all government levels."
+    targets: [CH3-GOAL-1]
+    tensions:
+      - status: inferred
+        target: VAL-2
+        severity: "Low"
+        resolution: "Electoral list parity sets a uniform floor while allowing national/local parties to manage candidate selection."
+    source_ref: "MoP 9.0 CH-3, pp. 6-7"
+
+  - id: CH3-POL-3
+    title: "Gender pay-gap disclosure, equal-pay certification, and non-discrimination"
+    action: "Require companies (>100 employees) to disclose male/female salaries and bonuses short-term and obtain government equal-pay certification medium-term (under fine), disclose gender balance in annual statements, mandate annual equal-pay/balance reports for all state-owned firms, and sanction unequal pay/promotion/training."
+    implements: [CH3-HYP-1]
+    source_ref: "MoP 9.0 CH-3, pp. 7-8"
+
+  - id: CH3-POL-4
+    title: "Corporate board gender quotas (40% listed / 50% state-owned)"
+    action: "Require 40% female board representation for all publicly traded companies by midterm (5-year grace for existing firms, immediate for new listings) enforced by fines, suspended board pay, and delisting; require 50% female board representation in state-owned companies."
+    implements: [CH3-HYP-1]
+    source_ref: "MoP 9.0 CH-3, p. 8"
+
+  - id: CH3-POL-5
+    title: "Workplace HeForShe initiatives and independent harassment hotlines"
+    action: "Incentivise workplace HeForShe male-allyship programmes and require mid-sized to large companies to maintain confidential harassment/discrimination hotlines managed externally or by a separate, women-inclusive HR team."
+    targets: [CH3-GOAL-1]
+    source_ref: "MoP 9.0 CH-3, pp. 8-9"
+
+  - id: CH3-POL-6
+    title: "Equal parental leave, workplace nurseries, and Family Working Time"
+    action: "Incentivise company nurseries and flexible work, establish equal paid maternity and paternity leave plus shared leave, pilot 'more-people-working-less' hours reductions, and introduce up to 3 years of post-leave Family Working Time (e.g., 80% hours) with digressive income compensation."
+    targets: [CH3-GOAL-1]
+    source_ref: "MoP 9.0 CH-3, pp. 9-10"
+
+  - id: CH3-POL-7
+    title: "Gender-inclusive education, STEM camps, and educator bias training"
+    action: "Educate students on the benefits of a discrimination-free workforce, run state-sponsored summer camps to attract girls/women into underrepresented sectors, and provide internal bias training for teachers and professors."
+    targets: [CH3-GOAL-1]
+    source_ref: "MoP 9.0 CH-3, p. 10"
+
+  - id: CH3-POL-8
+    title: "Free menstrual products, menstrual cups, and period education"
+    action: "Distribute free sanitary pads/tampons in schools, prisons, hospitals, food banks, shelters, and all public toilets (including male and disabled toilets), entitle every menstruating person to a free menstrual cup every 3 years, promote EU Ecolabel products, and teach healthy menstrual hygiene in schools."
+    targets: [CH3-GOAL-1]
+    source_ref: "MoP 9.0 CH-3, pp. 10-11"
+
+  # --- Section II.B: LGBTIQ+ (pp. 11-16) ---
+  - id: CH3-POL-9
+    title: "Legalise marriage and equal adoption for all across the EU"
+    action: "Legalise civil marriage for all couples regardless of gender across the EU, and guarantee equal adoption eligibility and procedures for same-sex couples and single adults without extra hurdles."
+    targets: [CH3-GOAL-2]
+    contested_contradictions:
+      - status: inferred
+        claimed_conflict: "Religious freedom regarding marriage definition"
+        argument: "Some religious groups view marriage as exclusively heterosexual."
+        response_type: "scope_separation"
+        response: "Explicitly specifies civil marriage and unions in the eyes of a secular state, not religious sacraments (fn. 23)."
+    source_ref: "MoP 9.0 CH-3, pp. 11-12"
+
+  - id: CH3-POL-10
+    title: "Guarantee transgender healthcare, self-ID, and facility access"
+    action: "Ensure public health insurance reimbursement for gender-affirming care (hormones, surgery, psychological support), repeal laws requiring medical procedures or mental-illness diagnosis for legal gender recognition, and guarantee access to gender-appropriate facilities."
+    targets: [CH3-GOAL-2]
+    source_ref: "MoP 9.0 CH-3, p. 12"
+
+  - id: CH3-POL-11
+    title: "Protect intersex bodily integrity and non-binary legal recognition"
+    action: "Ban medically unnecessary 'sex-normalising' surgery and sterilisation on intersex infants/children until they can give informed consent, remove administrative/ID barriers for intersex people, allow X/Q non-binary markers and singular 'they' on official documents, and consider making gender registration optional on birth certificates/IDs."
+    targets: [CH3-GOAL-2]
+    source_ref: "MoP 9.0 CH-3, pp. 12-13"
+
+  - id: CH3-POL-12
+    title: "LGBTIQ+ anti-discrimination penalties and police hate-crime training"
+    action: "Strengthen LGBTIQ+ anti-discrimination laws with effective fines and criminal penalties for hate crimes and discrimination, and train police officers on handling LGBTIQ+ hate crimes."
+    targets: [CH3-GOAL-2]
+    source_ref: "MoP 9.0 CH-3, p. 13"
+
+  - id: CH3-POL-13
+    title: "LGBTIQ+ political inclusion, judicial bias training, and workplace protections"
+    action: "Run minority political-inclusion programmes, train judges/magistrates/civil servants against implicit bias, sanction workplace discrimination based on sexual orientation/gender identity/sex characteristics, require confidential hotlines, and incentivise LGBTIQ+ staff training plus trans/intersex workplace inclusion policies (pronouns, bathrooms, dress codes)."
+    targets: [CH3-GOAL-2]
+    source_ref: "MoP 9.0 CH-3, pp. 14-15"
+
+  - id: CH3-POL-14
+    title: "Inclusive European sex education standard"
+    action: "Advocate a European sex-education standard covering all sexual orientations and gender identities (non-binary, cis, trans, intersex) as well as contraception, taught without shaming, falsehoods, or religious commentary, alongside diversity-in-workforce education."
+    targets: [CH3-GOAL-2]
+    source_ref: "MoP 9.0 CH-3, pp. 15-16"
+
+  # --- Section II.C: Ethnicity, national origin, descent, skin colour & Roma (pp. 16-20) ---
+  - id: CH3-POL-15
+    title: "End ethnic profiling, police violence, and racialised legal terms"
+    action: "Enforce criminal/fine deterrents and remove discrimination exceptions for ethnicity/origin/skin colour; end police ethnic profiling by requiring stop forms and individualised suspicion; curb police violence via training and monitoring; and replace 'race'/'racism' in legislation with ethnicity, national origin, descent, and skin colour."
+    implements: [CH3-HYP-2]
+    source_ref: "MoP 9.0 CH-3, pp. 16-18"
+
+  - id: CH3-POL-16
+    title: "Minority inclusion in politics, justice, workplaces, and schools"
+    action: "Support minority political participation and judicial/civil-servant bias training; promote workplace ethnic diversity, confidential hotlines, and temporary positive discrimination; and embed diverse authors, cross-cultural exchanges, and internal Erasmus programmes in schools."
+    targets: [CH3-GOAL-3]
+    source_ref: "MoP 9.0 CH-3, pp. 18-19"
+
+  - id: CH3-POL-17
+    title: "Close structural opportunity gaps and standardise climate-safe housing"
+    action: "Take positive action to close systematic gaps in health, housing, income, and environmental conditions between discriminated groups and the general population, ensuring uniform housing climate standards across social groups."
+    targets: [CH3-GOAL-3]
+    source_ref: "MoP 9.0 CH-3, p. 19"
+
+  - id: CH3-POL-18
+    title: "Protect Roma rights in education, housing, utilities, and employment"
+    action: "Ensure Roma equal access to education, housing, employment, and healthcare; ban winter evictions and back a school-year expulsion truce; run anti-stigma campaigns; remove school neighbourhood-residency hurdles; guarantee running water, electricity, and heating; and fund local language, job-training, and entitlement-guidance programmes."
+    targets: [CH3-GOAL-3]
+    source_ref: "MoP 9.0 CH-3, pp. 19-20"
+
+  # --- Section II.D: Religion or belief & Antisemitism (pp. 20-23) ---
+  - id: CH3-POL-19
+    title: "Religious anti-discrimination, secular balance, and workplace symbol rights"
+    action: "Enforce hate-crime/discrimination penalties, remove exceptions, and train police/judges/civil servants; balance freedom of expression/religion with strictly necessary security limits; protect employees' right to wear religious symbols/clothing (unless health/safety risk, countering CJEU ruling); and ban religious disclosure in recruitment."
+    targets: [CH3-GOAL-4]
+    tensions:
+      - status: explicit
+        target: "Employer neutrality & workplace safety"
+        severity: "Moderate"
+        resolution: "Explicitly allows restrictions only when strictly necessary for health and safety (excluding symbols usable as weapons)."
+    source_ref: "MoP 9.0 CH-3, pp. 21-22"
+
+  - id: CH3-POL-20
+    title: "Secular public school funding and religion-neutral, multi-faith civics"
+    action: "Advocate a European standard excluding public school funding for religious classes/activities, keep schools religion-neutral while allowing students to wear religious symbols of their own free will, cover all religions in civics classes, and foster cross-cultural site visits."
+    targets: [CH3-GOAL-4]
+    source_ref: "MoP 9.0 CH-3, pp. 22-23"
+
+  - id: CH3-POL-21
+    title: "Combat antisemitism and support Jewish life in Europe"
+    action: "Adopt the IHRA Working Definition of Antisemitism, fund anti-hate NGOs, teach European Jewish history, coordinate year-round security for Jewish institutions, establish EU and national Antisemitism Commissioners, expand incident reporting, extend Jewish pastoral care in future EU armed forces, and recognise Yiddish and Ladino as official EU minority languages."
+    targets: [CH3-GOAL-4]
+    source_ref: "MoP 9.0 CH-3, p. 23"
+
+  # --- Section III.A: Poverty & Climate Resilience (pp. 25-27) ---
+  - id: CH3-POL-22
+    title: "Transitory social benefits, newborn welcome boxes, and universal healthcare"
+    action: "Guarantee region-adjusted social benefits covering basic living standards as transitory support, introduce monthly child benefits and non-commercial Finnish-style newborn welcome boxes, and ensure universal European healthcare coverage."
+    implements: [CH3-HYP-3]
+    cross_refs: ["MoP Smart State: Make high quality healthcare available for everyone"]
+    source_ref: "MoP 9.0 CH-3, pp. 25-26"
+
+  - id: CH3-POL-23
+    title: "Minimum income above poverty and large-scale UBI experiments"
+    action: "Guarantee a minimum income above absolute poverty levels to end in-work poverty, and conduct large-scale Universal Basic Income (UBI) experiments to evaluate its merits."
+    implements: [CH3-HYP-3]
+    cross_refs: ["MoP Economic Renaissance: Social Policies"]
+    source_ref: "MoP 9.0 CH-3, p. 26"
+
+  - id: CH3-POL-24
+    title: "Equitable climate resilience, retrofitting, and climate solidarity transfers"
+    action: "Strengthen disaster/fire agencies, reward equitable local resilience, retrofit urban housing against heatwaves/floods with low-heat materials, expand publicly backed extreme-weather insurance, protect agricultural/construction workers and small farmers, and create a climate solidarity transfer mechanism from least-hit to worst-hit regions."
+    targets: [CH3-GOAL-5]
+    source_ref: "MoP 9.0 CH-3, pp. 26-27"
+
+  # --- Section III.B & C: Housing & Homelessness (pp. 27-34) ---
+  - id: CH3-POL-25
+    title: "Expand uniformly distributed social housing and urban re-densification"
+    action: "Invest public funds in new state-owned social dwellings, incentivise private landlords to lease below-market via state guarantee funds, reconvert abandoned urban buildings for re-densification, distribute social housing uniformly across city centres and peripheries, and develop rural/peripheral public services."
+    targets: [CH3-GOAL-6]
+    source_ref: "MoP 9.0 CH-3, pp. 28-29"
+
+  - id: CH3-POL-26
+    title: "Subsidise Community-Led Housing, shared living, and EU Cohesion housing funds"
+    action: "Promote and subsidise Community-Led Housing (co-housing, co-living, intergenerational, co-ops, community land trusts) via low-interest loans and transfer subsidies, offer tax/subsidy incentives for sharing homes with lonely elderly or disabled people, and allocate EU Cohesion Policy funds to sustainable social/shared housing."
+    targets: [CH3-GOAL-6]
+    source_ref: "MoP 9.0 CH-3, pp. 29-30"
+
+  - id: CH3-POL-27
+    title: "Regulate short-term rental platforms (Airbnb effect)"
+    action: "Cap the number of days per year apartments can be rented on short-term booking portals across Europe and tax platform rental revenues regardless of the portal's country of registration."
+    targets: [CH3-GOAL-6]
+    tensions:
+      - status: inferred
+        target: VAL-2
+        severity: "Low"
+        resolution: "EU-wide platform taxation and day-cap framework still permits local/municipal day-limit calibration."
+    source_ref: "MoP 9.0 CH-3, p. 30"
+
+  - id: CH3-POL-28
+    title: "Public Housing Regulatory Framework and digitalised allocation"
+    action: "Establish a Public Housing Regulatory Framework enforcing transparent administration, non-inheritable single-beneficiary access rights, disability-reserved stock, anti-abuse controls, inflation-capped rent/utility increases (Danish model), and subsidiary higher-level intervention; deploy inter-municipal digital queuing and point-based choice platforms (Swedish model)."
+    targets: [CH3-GOAL-6]
+    source_ref: "MoP 9.0 CH-3, pp. 30-32"
+
+  - id: CH3-POL-29
+    title: "Housing First, social enterprises, and anti-indebtedness"
+    action: "Adopt a Housing First approach backed by local social-housing investment targets, support civil-society social-enterprise/cooperative rehabilitation (Nightstop/Emmaus models), and combat vulnerable-household debt via anti-exploitation campaigns and community micro-finance."
+    implements: [CH3-HYP-4]
+    source_ref: "MoP 9.0 CH-3, p. 33"
+
+  - id: CH3-POL-30
+    title: "Medicalised addiction care, mental health, prevention, and employment pathways"
+    action: "Treat drug addiction as a medical condition rather than a crime (Portugal model); expand mental health, family mediation, respite care, and gender-based violence/homelessness prevention; push EU/national homelessness strategies and a social European Semester; shorten asylum decisions with day-1 work rights and Utrecht-style housing matching; and subsidise hiring of long-term unemployed/homeless people."
+    implements: [CH3-HYP-4]
+    cross_refs: ["MoP Global Balance: Asylum seekers and refugees"]
+    source_ref: "MoP 9.0 CH-3, pp. 33-34"
+
+  # --- Section III.D: Youth & Education (pp. 34-37) ---
+  - id: CH3-POL-31
+    title: "Free student internet, cultural access, and European Youth Card transit reform"
+    action: "Guarantee free internet for students and universal high-speed rural/marginalised connectivity; grant youth/students free entry to museums, monuments, concerts, theatres, and cinemas; reform the European Youth Card for EU-wide transit discounts (free for 0-30s in poverty); and make public transit free for job-seeking trainees and students."
+    targets: [CH3-GOAL-7]
+    cross_refs: ["MoP Smart State: Guarantee Digital Right and Freedom"]
+    source_ref: "MoP 9.0 CH-3, pp. 34-35"
+
+  - id: CH3-POL-32
+    title: "Free youth healthcare, equal 18+ minimum wage, and harmonised child benefits"
+    action: "Provide free youth healthcare with EU standards for fast specialised and preventive care, equalise minimum wages for all workers aged 18+ (abolishing 18-25 youth sub-minimums), and harmonise minimum universal child benefits across the EU."
+    targets: [CH3-GOAL-7]
+    cross_refs:
+      - "MoP Smart State: Make high quality healthcare available for everyone & Provide preventive healthcare programmes for minors"
+      - "MoP Economic Renaissance: Shape the future of work and tackle (youth) unemployment with innovative concepts"
+    source_ref: "MoP 9.0 CH-3, pp. 35-36"
+
+  - id: CH3-POL-33
+    title: "Free school meals, free early childcare (<6), skills, and equitable funding"
+    action: "Provide free daily school meals to all students, make quality childcare and early learning free for all children under 6, teach practical/vocational skills and career guidance in schools, apply temporary positive discrimination/merit tracks for disadvantaged students, subsidise low/no-interest student loans across tertiary/vocational levels, and run youth campaigns against homelessness stigma."
+    targets: [CH3-GOAL-7]
+    source_ref: "MoP 9.0 CH-3, pp. 36-37"
+
+  # --- Section IV: Include everyone in society (pp. 38-44) ---
+  - id: CH3-POL-34
+    title: "Intergenerational housing, mentoring, and accessible senior services"
+    action: "Co-fund multigenerational houses (German BMFSFJ model) and state-sponsored retiree-youth mentoring; ensure rural/remote service capillarity, geriatric care, lifelong learning, and digital literacy for seniors; and mandate reduced local transit fares, rail concessions (including private operators), and wheelchair-accessible buses, trams, and trains."
+    targets: [CH3-GOAL-8]
+    source_ref: "MoP 9.0 CH-3, pp. 38-39"
+
+  - id: CH3-POL-35
+    title: "Combat age discrimination and shift to preventive Employment Insurance"
+    action: "Incentivise continued voluntary work engagement for seniors, enforce bans on workplace/hiring age discrimination, and promote lifelong learning by shifting from Unemployment to preventive Employment Insurance."
+    targets: [CH3-GOAL-8]
+    cross_refs: ["MoP Economic Renaissance: Shape the future of work and tackle (youth) unemployment with innovative concepts"]
+    source_ref: "MoP 9.0 CH-3, p. 39"
+
+  - id: CH3-POL-36
+    title: "Inclusive SEND education, teacher training, childcare, and data collection"
+    action: "Include SEND training/placements in educator qualifications and anti-bullying campaigns; enforce school inclusion and reasonable-adjustment admission duties; fund affordable SEND childcare and mainstream inclusion (unless specialised schools benefit the child more); and collect holistic, rights-compliant SEND policy data."
+    targets: [CH3-GOAL-8]
+    source_ref: "MoP 9.0 CH-3, pp. 40-41"
+
+  - id: CH3-POL-37
+    title: "Mental health destigmatisation and SEND healthcare quality standards"
+    action: "Destigmatise mental health via easier care access and school/workplace support; educate SEND patients/carers on healthcare rights with quality assessment criteria; enforce minimum standards for psychiatric/rehab/long-term hospitals (patient involvement, communication training); and commission collaborative child-to-adult transitional care."
+    targets: [CH3-GOAL-8]
+    source_ref: "MoP 9.0 CH-3, pp. 41-42"
+
+  - id: CH3-POL-38
+    title: "SEND transport, employment quotas, supported employment, and social care"
+    action: "Ensure barrier-free transport co-planned with SEND people; set public/private SEND employment quotas (or mandatory vocational contributions) with hiring benefits and assistive-tech tax breaks; promote supported employment and inclusive work experience; include SEND people in political decisions with performance indicators; establish statutory parental 'adjustment leave' and diagnosis key workers; and fund inclusive leisure/after-school services with cross-agency coordination."
+    targets: [CH3-GOAL-8]
+    source_ref: "MoP 9.0 CH-3, pp. 42-43"
+
+  - id: CH3-POL-39
+    title: "Deinstitutionalisation, inclusive adoption, and multi-parent recognition"
+    action: "Guarantee equal adoption rights for all adults, allow children more than two legal parents when in their best interest (California SB-274 model), increase funding and staff training to improve existing care institutions and transition plans, and transition from orphanages to family and community care."
+    implements: [CH3-HYP-5]
+    source_ref: "MoP 9.0 CH-3, pp. 43-44"
+
+  # --- Section V: Ending Human Trafficking (pp. 44-45) ---
+  - id: CH3-POL-40
+    title: "Victim-centred European anti-trafficking strategy"
+    action: "Implement an EU anti-trafficking strategy centred on victims' human rights, local-authority recognition/protection training, gender and child sensitivity, cybersecurity against online exploitation, and multidirectional intelligence sharing linking Europol, Interpol, local authorities, CSOs, and NGOs."
+    targets: [CH3-GOAL-9]
+    source_ref: "MoP 9.0 CH-3, pp. 44-45"
+
+  # --- Section VI: Own your body (pp. 46-51) ---
+  - id: CH3-POL-41
+    title: "Legalise and heavily regulate sex work"
+    action: "Legalise sex work while heavily regulating the profession, ensuring safe workplaces (such as brothels), insurance, healthcare, standard labour protections, and access to legal services against violence and trafficking."
+    implements: [CH3-HYP-6]
+    source_ref: "MoP 9.0 CH-3, p. 46"
+
+  - id: CH3-POL-42
+    title: "Legalise passive euthanasia, living wills, and safeguarded assisted suicide"
+    action: "Expand palliative/hospice/family-care support; legalise passive euthanasia and living wills; legalise assisted suicide for competent adults (and exceptional minors with parental consent <16 or notification <18) experiencing constant, unbearable, unrelievable suffering—verified ex-ante by 2 independent doctors and 1 psychiatrist, self-administered by the patient, reviewed ex-post by a medical/ethics/legal committee, with voluntary public doctor lists; and oppose active euthanasia except when physical disability prevents self-administration."
+    targets: [CH3-GOAL-10]
+    tensions:
+      - status: explicit
+        target: "Prohibition of third-party life-taking (active euthanasia)"
+        severity: "High"
+        resolution: "Explicitly opposes active euthanasia on ethical/legal grounds, permitting a narrow exception only when a patient meeting all assisted-suicide criteria is physically unable to self-administer."
+    source_ref: "MoP 9.0 CH-3, pp. 46-48"
+
+  - id: CH3-POL-43
+    title: "Free accessible abortion, reimbursed contraception, and reproductive education"
+    action: "Make abortion legal, free, and practically accessible (no long waiting lists) at least through the first trimester and later if maternal health or fetal viability requires; remove cooling-off periods, spousal/parental consent (requiring only an adult present <16), and multi-day appointment hurdles; mandate OTC pharmacy sale and public reimbursement of the morning-after pill and prescribed contraceptives regardless of age; and mandate EU-standard reproductive health classes in schools and free hospital info."
+    targets: [CH3-GOAL-10]
+    source_ref: "MoP 9.0 CH-3, pp. 48-50"
+
+  - id: CH3-POL-44
+    title: "Legalise altruistic surrogacy and research commercial surrogacy"
+    action: "Legalise altruistic surrogacy agreements (allowing expense reimbursement without financial profit) and research pathways to legalise commercial surrogacy without strengthening black markets."
+    targets: [CH3-GOAL-10]
+    tensions:
+      - status: explicit
+        target: "Prevention of black-market exploitation"
+        severity: "Moderate"
+        resolution: "Limits immediate legalisation to altruistic surrogacy while gating commercial surrogacy on research ensuring black markets are not empowered."
+    source_ref: "MoP 9.0 CH-3, p. 50"
+
+  - id: CH3-POL-45
+    title: "Ban conversion therapy and trans pathologisation across Europe"
+    action: "Ban conversion therapy and the pathologisation of trans identities across Europe (prohibiting advertising, offering, forcing, or removing people abroad for it, while excluding voluntary gender-affirming care), and support sexual-orientation-neutral psychological support and social acceptance."
+    targets: [CH3-GOAL-10]
+    source_ref: "MoP 9.0 CH-3, pp. 50-51"

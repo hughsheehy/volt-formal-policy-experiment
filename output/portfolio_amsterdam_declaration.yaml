@@ -1,0 +1,714 @@
+challenge:
+  id: PORT-AMSTERDAM
+  name: "The Amsterdam Declaration (2019–2024 EP Programme & Supporting Document)"
+  source_doc: "Volt Europa: The Amsterdam Declaration (pp. 1-13) & Supporting Document (pp. 1-63)"
+  mutable_by_chapters: false
+
+values:
+  - { id: VAL-1, name: "Democracy" }
+  - { id: VAL-2, name: "Subsidiarity" }
+  - { id: VAL-3, name: "Efficiency" }
+  - { id: VAL-4, name: "Transparency" }
+  - { id: VAL-5, name: "Clarity" }
+  - { id: VAL-6, name: "Ease of citizen involvement" }
+
+goals:
+  - id: AMS-GOAL-1
+    title: "Create a strong, federal, democratic political Union"
+    description: "Reform EU institutions into a federal parliamentary democracy with an empowered European Parliament, majority Council voting, a Eurozone+ fiscal union, an expanded ECB mandate, and fair multinational corporate taxation."
+    serves: [VAL-1, VAL-2, VAL-3, VAL-4]
+    source_ref: "Amsterdam Declaration p. 4; Supporting Doc pp. 4-11"
+
+  - id: AMS-GOAL-2
+    title: "Empower European citizens in decision-making"
+    description: "Remove barriers to voting and public services, expand participatory and deliberative democracy beyond elections, and foster citizenship education and a European public sphere."
+    serves: [VAL-1, VAL-4, VAL-6]
+    source_ref: "Amsterdam Declaration p. 5; Supporting Doc pp. 12-19"
+
+  - id: AMS-GOAL-3
+    title: "Increase EU security, transparency, and anti-corruption accountability"
+    description: "Pool defence and cross-border policing, secure digital infrastructure via open-source software, enforce financial and lobbying transparency, protect whistleblowers, and sanction corruption."
+    serves: [VAL-1, VAL-3, VAL-4, VAL-5]
+    source_ref: "Amsterdam Declaration p. 6; Supporting Doc pp. 20-26"
+
+  - id: AMS-GOAL-4
+    title: "Boost economic growth, job creation, and living standards"
+    description: "Tackle unemployment and regional disparities through green infrastructure, vocational training, unified labour matching, streamlined entrepreneurship, and poverty-eradicating social safety nets."
+    serves: [VAL-2, VAL-3, VAL-6]
+    source_ref: "Amsterdam Declaration p. 7; Supporting Doc pp. 28-34"
+
+  - id: AMS-GOAL-5
+    title: "Lead in R&D, ethical AI, and fair future-of-work protections"
+    description: "Double R&D to 4% of EU GDP, build a European AI ecosystem grounded in human values, extend social protection to non-standard workers, and modernize work flexibility and skills forecasting."
+    serves: [VAL-1, VAL-3, VAL-5]
+    source_ref: "Amsterdam Declaration p. 8; Supporting Doc pp. 35-39"
+
+  - id: AMS-GOAL-6
+    title: "Put lifelong, inclusive, and pan-European education first"
+    description: "Expand Erasmus+ mobility, modernize schools and teaching, establish the Volta reskilling programme, recognize skills across borders, and universalize digital literacy."
+    serves: [VAL-1, VAL-3, VAL-6]
+    source_ref: "Amsterdam Declaration p. 9; Supporting Doc pp. 40-44"
+
+  - id: AMS-GOAL-7
+    title: "Lead the green economic transformation and circularity"
+    description: "Curb CO2 via carbon pricing and smart energy, transition to a circular zero-waste economy, and reform CAP toward ecological, pesticide-free agriculture."
+    serves: [VAL-2, VAL-3, VAL-5]
+    source_ref: "Amsterdam Declaration p. 10; Supporting Doc pp. 52-57"
+
+  - id: AMS-GOAL-8
+    title: "Manage asylum and labour migration humanely and responsibly"
+    description: "Replace the Dublin system with a Unified EU Refugee System, accelerate fair asylum and day-one labour integration, protect climate refugees, and build legal talent and worker pathways."
+    serves: [VAL-1, VAL-3, VAL-4]
+    source_ref: "Amsterdam Declaration p. 11; Supporting Doc pp. 45-51"
+
+  - id: AMS-GOAL-9
+    title: "Achieve equality, anti-discrimination, and social inclusion"
+    description: "Eliminate discrimination by gender, sexuality, ethnicity, or disability, reform policing and public-sector diversity, and tackle housing deprivation and child poverty."
+    serves: [VAL-1, VAL-4, VAL-6]
+    source_ref: "Amsterdam Declaration p. 12; Supporting Doc pp. 58-63"
+
+hypotheses:
+  - id: AMS-HYP-1
+    status: explicit
+    claim: "Member States continue to place national interests ahead of the general European interest; replacing existing treaties with a European Constitution establishing a federal parliamentary democracy based on subsidiarity is required for true European democracy."
+    assumptions:
+      - "Citizens across Member States will support a Convention (with >=50% non-politician citizen seats) and ratify a federal European Constitution."
+    effects:
+      - target: AMS-GOAL-1
+        direction: "+help"
+        falsified_if: "Constitutional reform stalls in Member State ratification or federal institutions replicate national gridlock."
+      - target: VAL-1
+        direction: "+help"
+    source_ref: "Supporting Doc pp. 4-5"
+
+  - id: AMS-HYP-2
+    status: explicit
+    claim: "Unanimity and consensus rules in the European Council and Council of the EU make it far easier to block than to act, producing 'too little, too late' crisis responses; abolishing unanimity in favor of majority voting enables decisive action."
+    assumptions:
+      - "Outvoted Member States accept qualified-majority decisions on sensitive areas like foreign policy and taxation as legitimate."
+    effects:
+      - target: AMS-GOAL-1
+        direction: "+help"
+        falsified_if: "Majority voting triggers national opt-outs, non-compliance, or political backlash."
+      - target: VAL-3
+        direction: "+help"
+    source_ref: "Supporting Doc p. 6"
+
+  - id: AMS-HYP-3
+    status: explicit
+    claim: "Deep economic integration without shared fiscal stabilization leaves the Eurozone as fragile as its weakest link while tax avoidance costs EU governments ~€1 trillion/year; a Eurozone+ budget under a European Finance Minister, completed Banking/Capital Markets Union, expanded ECB mandate, and a 15% minimum corporate tax prevent contagion and fiscal race-to-the-bottom."
+    assumptions:
+      - "Common European corporate tax revenues offset reduced national contributions and prevent profit shifting outside the EU."
+    effects:
+      - target: AMS-GOAL-1
+        direction: "+help"
+        falsified_if: "Multinationals shift profits to non-EU jurisdictions or Eurozone+ fiscal transfers fail to stabilize asymmetric shocks."
+      - target: VAL-3
+        direction: "+help"
+    source_ref: "Supporting Doc pp. 6-9"
+
+  - id: AMS-HYP-4
+    status: explicit
+    claim: "Low EP voter turnout (43%) and procedure-focused administrations alienate citizens; accessible e-voting (once security, verifiability, and anonymity are solved) and citizen-centred eID/digital platforms increase participation and responsiveness."
+    assumptions:
+      - "Technical e-voting safeguards can satisfy Council of Europe standards without undermining public trust in election integrity."
+    effects:
+      - target: AMS-GOAL-2
+        direction: "+help"
+        falsified_if: "E-voting security vulnerabilities or digital divides reduce trust or exclude less-connected voters."
+      - target: VAL-6
+        direction: "+help"
+    source_ref: "Supporting Doc pp. 12-15"
+
+  - id: AMS-HYP-5
+    status: explicit
+    claim: "Including randomly selected, non-stakeholder citizens in deliberation (Citizens' Jury, 1000-citizen Summit, participatory budgeting) makes policy-making argument-based rather than interest-based, increases transparency, and strengthens rather than replaces representative democracy."
+    assumptions:
+      - "Expert support and structured deliberation prevent capture by vocal minorities, and Parliament/Council give reasoned responses."
+    effects:
+      - target: AMS-GOAL-2
+        direction: "+help"
+        falsified_if: "Institutional actors ignore citizen recommendations, turning assemblies into symbolic exercises."
+      - target: VAL-1
+        direction: "+help"
+      - target: VAL-4
+        direction: "+help"
+    source_ref: "Supporting Doc pp. 15-17"
+
+  - id: AMS-HYP-6
+    status: explicit
+    claim: "Media literacy, citizenship education, and a common European Public Broadcasting Platform equip citizens to evaluate information from a European perspective, creating a shared European public sphere."
+    assumptions:
+      - "National curricula adopt EU civic incentives and citizens engage with cross-border public broadcasting."
+    effects:
+      - target: AMS-GOAL-2
+        direction: "+help"
+        falsified_if: "Cross-border broadcasting fails to attract audiences outside already pro-European demographics."
+      - target: VAL-1
+        direction: "+help"
+    source_ref: "Supporting Doc pp. 17-19"
+
+  - id: AMS-HYP-7
+    status: explicit
+    claim: "Separate national militaries duplicate procurement and lack scale (EU28 spent ~$243B vs. US $610B with far smaller deployable forces), while Schengen open borders without cross-border police powers aid transborder crime; pooling defence under a European Ministry of Defence and granting Europol executive powers boosts security while generating economies of scale."
+    assumptions:
+      - "Member States progressively transfer defence budgets and operational command to EU structures."
+    effects:
+      - target: AMS-GOAL-3
+        direction: "+help"
+        falsified_if: "Duplicative EU and national structures persist, increasing overhead without net capability gains."
+      - target: VAL-3
+        direction: "+help"
+    source_ref: "Supporting Doc pp. 20-22"
+
+  - id: AMS-HYP-8
+    status: explicit
+    claim: "Proprietary software creates vendor lock-in and security risks, while opaque spending, voluntary lobbying rules, and weak anti-corruption enforcement erode trust; mandating FLOSS, mandatory lobbying/wealth disclosure, whistleblower protection, and tying EU funds to anti-corruption performance restores accountability."
+    assumptions:
+      - "EU institutions and Member States can train civil servants to maintain FLOSS ecosystems and enforce bonus/malus fund rules."
+    effects:
+      - target: AMS-GOAL-3
+        direction: "+help"
+        falsified_if: "Malus fund reductions penalize citizens in corrupt regions without reforming local elites, or FLOSS migration stalls."
+      - target: VAL-4
+        direction: "+help"
+    source_ref: "Supporting Doc pp. 22-26"
+
+  - id: AMS-HYP-9
+    status: inferred
+    claim: "Combining targeted regional green infrastructure, modernized EURES algorithmic job-matching, digital-labour access, a 3-day Digital One Stop Shop, and a poverty-above minimum income (plus UBI pilots) addresses both labour-market friction and regional inequality."
+    assumptions:
+      - "Local public employment services have capacity to target digital tools and training to NEETs and long-term unemployed."
+    effects:
+      - target: AMS-GOAL-4
+        direction: "+help"
+        falsified_if: "Regional infrastructure and matching platforms fail to retain talent or UBI pilots prove fiscally unsustainable."
+      - target: VAL-3
+        direction: "+help"
+    source_ref: "Amsterdam Declaration p. 7; Supporting Doc pp. 28-34"
+
+  - id: AMS-HYP-10
+    status: explicit
+    claim: "No single Member State can match US or Chinese R&D and AI scale alone, while gig/platform work erodes traditional social-security coverage; pooling €160B Horizon Europe and €20B/yr AI R&I to reach 4% GDP and extending minimum social protection and Regulated Self-regulation to all workers sustains competitiveness and dignity."
+    assumptions:
+      - "Private R&D tax credits and VentureEU crowd in private capital rather than subsidizing incumbent firms."
+    effects:
+      - target: AMS-GOAL-5
+        direction: "+help"
+        falsified_if: "R&D spending falls short of 4% GDP or gig platforms evade social-protection obligations via misclassification."
+      - target: VAL-3
+        direction: "+help"
+    source_ref: "Supporting Doc pp. 35-38"
+
+  - id: AMS-HYP-11
+    status: explicit
+    claim: "Erasmus+ has historically favoured university students from international backgrounds; expanding mobility to secondary schools and apprentices, building the Volta lifelong-reskilling programme, recognizing informal skills, and teaching digital literacy early makes education an engine of social inclusion and adaptability."
+    assumptions:
+      - "Member States mutually recognize online coursework, informal learning validation, and professional e-cards."
+    effects:
+      - target: AMS-GOAL-6
+        direction: "+help"
+        falsified_if: "Disadvantaged students remain underrepresented in exchanges or employers disregard informal skill credentials."
+      - target: VAL-6
+        direction: "+help"
+    source_ref: "Supporting Doc pp. 40-44"
+
+  - id: AMS-HYP-12
+    status: explicit
+    claim: "Indirect CO2 incentives, linear throwaway consumption, and monoculture livestock/crop farming fail to keep warming below 1.5°C and drive pesticide and antibiotic resistance; direct carbon pricing (non-ETS carbon tax + €50 ETS floor), extended producer responsibility, and CAP redirection toward ecological farms align markets with planetary limits."
+    assumptions:
+      - "Carbon tax revenues and CAP green payments sufficiently offset transition costs for households and small farmers."
+    effects:
+      - target: AMS-GOAL-7
+        direction: "+help"
+        falsified_if: "Carbon pricing causes regressive energy poverty or industry relocates outside the EU ('carbon leakage')."
+      - target: VAL-3
+        direction: "+help"
+    source_ref: "Supporting Doc pp. 52-57"
+
+  - id: AMS-HYP-13
+    status: explicit
+    claim: "Leaving frontline states overwhelmed under Dublin, keeping asylum-seekers in prolonged 'pending' detention, and barring them from work harms both migrants and host economies; a Unified EU Refugee System with preference, objective resettlement, solidarity sanctions, day-one work rights, humanitarian corridors, and harmonised labour pathways turns migration into mutual benefit."
+    assumptions:
+      - "Sanctions (withdrawal of EU benefits) compel reluctant Member States to participate in fair resettlement."
+    effects:
+      - target: AMS-GOAL-8
+        direction: "+help"
+        falsified_if: "Member States refuse resettlement despite financial sanctions, or asylum processing backlogs persist."
+      - target: VAL-3
+        direction: "+help"
+    source_ref: "Supporting Doc pp. 45-51"
+
+  - id: AMS-HYP-14
+    status: explicit
+    claim: "Voluntary pledges and fragmented national protections leave persistent inequality (16.2% gender pay gap, 23% board representation, 5 states restricting abortion, 1/20 severe housing deprivation, 25M children at risk of poverty); binding quotas, harmonized anti-discrimination enforcement, justice/police bias reforms, and Cohesion/ESF+ funding for social housing and child benefits are necessary to achieve equality."
+    assumptions:
+      - "Member States implement directives and recommendations without watering down enforcement officers or sanctions."
+    effects:
+      - target: AMS-GOAL-9
+        direction: "+help"
+        falsified_if: "Quotas and directives are blocked in Council or lack enforcement mechanisms at national level."
+      - target: VAL-1
+        direction: "+help"
+    source_ref: "Supporting Doc pp. 58-63"
+
+policies:
+  # --- Pillar 1.1: Political Union (Governance, Economy & Finance, European Parliament) ---
+  - id: AMS-POL-1
+    title: "Grant European Parliament direct right of legislative initiative"
+    action: "Amend Article 225 TFEU via ordinary revision procedure to give any MEP (or low threshold) a direct right to propose bills."
+    implements: [AMS-HYP-1]
+    cross_refs: ["MoP 9.0 CH-5.1: EU Reform"]
+    source_ref: "Amsterdam Declaration p. 4; Supporting Doc p. 9"
+
+  - id: AMS-POL-2
+    title: "Nominal public EP vote recording and 72-hour bill review period"
+    action: "Amend EP Rules of Procedure (Rules 149, 169.3, 178.1, 181.2) so all plenary and committee votes are electronic, nominal, and public, with a mandatory 72-hour delay between online publication and voting."
+    targets: [AMS-GOAL-1]
+    cross_refs: ["MoP 9.0 CH-5.1: EU Reform"]
+    source_ref: "Amsterdam Declaration p. 4; Supporting Doc pp. 9-11"
+
+  - id: AMS-POL-3
+    title: "Uniform EP voting rules, local dual-vote, and gender-alternate lists"
+    action: "Propose under Art. 223.1 TFEU a uniform EU election procedure harmonising voting age, date, thresholds, and campaign rules, using a dual vote (local single-member constituencies + proportional national lists) with gender-alternate candidate lists."
+    targets: [AMS-GOAL-1]
+    source_ref: "Amsterdam Declaration p. 4; Supporting Doc p. 11"
+
+  - id: AMS-POL-4
+    title: "Establish a Federal Europe with a European Constitution"
+    action: "Use Art. 48 TEU to convene a Convention (reformed so >=50% of seats are elected non-politician citizens) to draft a European Constitution creating a parliamentary Cabinet led by an EP-elected Prime Minister, a directly elected ceremonial President, and abolishing the European Council."
+    implements: [AMS-HYP-1]
+    tensions:
+      - status: explicit
+        target: VAL-2
+        severity: "High"
+        resolution: "Federal powers are explicitly anchored in subsidiarity, shifting only common policies to the EU level."
+    source_ref: "Amsterdam Declaration p. 4; Supporting Doc pp. 4-5"
+
+  - id: AMS-POL-5
+    title: "Create real pan-European political parties"
+    action: "Amend Regulation 1141/2014 to recognize EU political parties as single legal entities able to establish national branches with joint financing and campaign exclusively under their European party name."
+    implements: [AMS-HYP-1]
+    cross_refs: ["PORT-CAMPAIGN24: CMP-POL-7"]
+    source_ref: "Amsterdam Declaration p. 4; Supporting Doc p. 5"
+
+  - id: AMS-POL-6
+    title: "Abolish unanimity and adopt majority voting in Councils"
+    action: "Amend Art. 15.4 and 16.3 TEU to move the European Council and Council of the EU to simple/qualified majority voting on all issues (including foreign policy and indirect tax harmonisation), using passerelle clauses in the interim."
+    implements: [AMS-HYP-2]
+    tensions:
+      - status: inferred
+        target: "National veto sovereignty"
+        severity: "High"
+        resolution: "Frames democracy as managing disagreement by majority rather than consensus paralysis."
+    source_ref: "Amsterdam Declaration p. 4; Supporting Doc p. 6"
+
+  - id: AMS-POL-7
+    title: "Eurozone+ budget, Banking Union, Sustainable CMU, and EU Finance Minister"
+    action: "Appoint a dedicated Economic & Finance Commissioner/Minister overseeing a Eurozone+ budget (funded by common EU taxes), complete the Banking Union (EDIS) and macroeconomic stabilisers, and build a Sustainable Capital Markets Union."
+    implements: [AMS-HYP-3]
+    source_ref: "Amsterdam Declaration p. 4; Supporting Doc pp. 6-7"
+
+  - id: AMS-POL-8
+    title: "Expand ECB mandate beyond inflation"
+    action: "Amend Article 2 of the ECB Statute (with ECB consultation under Art. 48.3 TFEU) to add promoting employment, sustainable growth, and financial crisis prevention/mitigation alongside price stability, without prejudice to ECB independence."
+    implements: [AMS-HYP-3]
+    source_ref: "Amsterdam Declaration p. 4; Supporting Doc pp. 7-8"
+
+  - id: AMS-POL-9
+    title: "15% minimum EU corporate tax and corporate tax harmonisation"
+    action: "Amend Own Resources Council Decision 2014/335 (Art. 311 TFEU) and Regulation 2016/804 to collect a minimum 15% effective corporate tax on multinationals and harmonise corporate tax bases across Member States."
+    implements: [AMS-HYP-3]
+    cross_refs: ["PORT-CAMPAIGN24: CMP-POL-4"]
+    source_ref: "Amsterdam Declaration p. 4; Supporting Doc pp. 8-9"
+
+  # --- Pillar 1.2: Empowering Citizens (Inclusion, Participation, Deliberation) ---
+  - id: AMS-POL-10
+    title: "Media literacy, citizenship education, and EU life-skills monitoring"
+    action: "Adopt Art. 165.4 TFEU incentive measures extending 'Learn EU at school', teacher exchanges, primary/secondary media-literacy and critical-thinking curricula, professional EU-impact workshops, and a PISA-style life-skills assessment."
+    implements: [AMS-HYP-6]
+    cross_refs: ["MoP 9.0 CH-5: CH5-POL-5"]
+    source_ref: "Amsterdam Declaration p. 5; Supporting Doc pp. 17-18"
+
+  - id: AMS-POL-11
+    title: "Establish a common European Public Broadcasting Platform"
+    action: "Under Art. 165/167 TFEU and Creative Europe, establish a European Broadcasting Platform translating national news, sharing pan-European reporting across TV/radio/internet, and showcasing European culture."
+    implements: [AMS-HYP-6]
+    cross_refs: ["MoP 9.0 CH-5: CH5-POL-11"]
+    source_ref: "Amsterdam Declaration p. 5; Supporting Doc pp. 18-19"
+
+  - id: AMS-POL-12
+    title: "Pilot and expand e-voting for European Parliament elections"
+    action: "Amend the 1976 Electoral Act (Art. 223.1 TFEU) following Council of Europe e-voting standards to pilot e-voting for reduced-mobility voters, elderly, disabled, and expats, expanding to all voters once security, verifiability, and anonymity are solved."
+    implements: [AMS-HYP-4]
+    cross_refs: ["MoP 9.0 CH-5: CH5-POL-15"]
+    contested_contradictions:
+      - status: explicit
+        claimed_conflict: "Election security & verifiability (VAL-4)"
+        argument: "Electronic voting introduces security, anonymity, and verifiability risks."
+        response_type: "condition_gate"
+        response: "Explicitly gated: pilot limited to reduced-mobility/expat groups and expanded to all voters only after security, verifiability, and anonymity concerns are remedied."
+    source_ref: "Amsterdam Declaration p. 5; Supporting Doc pp. 12-13"
+
+  - id: AMS-POL-13
+    title: "Introduce EU e-ID and user-centred digital administrations"
+    action: "Expand eIDAS Regulation 910/2014 to push Member States to deploy secure eID cards/apps, recommend citizen-centred digital participation platforms and policy innovation labs ('iteams'), and launch an annual EU public-sector innovation competition."
+    implements: [AMS-HYP-4]
+    source_ref: "Amsterdam Declaration p. 5; Supporting Doc pp. 13-15"
+
+  - id: AMS-POL-14
+    title: "Citizens' Jury, Citizens' Summit, digital deliberation platforms, and ECI reform"
+    action: "Modify EP Rule 59 to add a sortition-based Citizens' Jury before first reading; adopt Art. 114 TFEU mutual recognition for online deliberation platforms; reform ECI Reg. 211/2011 with mandatory EP debate/vote; and hold an annual 1000-citizen European Citizens' Summit."
+    implements: [AMS-HYP-5]
+    cross_refs: ["MoP 9.0 CH-5: CH5-POL-16, CH5-POL-17, CH5-POL-19"]
+    tensions:
+      - status: explicit
+        target: "Representative Parliamentary Supremacy (VAL-1)"
+        severity: "Moderate"
+        resolution: "Explicitly stated: participatory mechanisms complement rather than replace representative democracy."
+    source_ref: "Amsterdam Declaration p. 5; Supporting Doc pp. 15-16"
+
+  - id: AMS-POL-15
+    title: "Reserve >=1% of EU regional funds for participatory budgeting"
+    action: "Use EP MFF/budgetary powers (Art. 14.1 TEU, Art. 314 TFEU) to reserve at least 1% of Cohesion Fund and ERDF partnership agreements for local participatory budgeting with repeated public deliberation and accountability feedback."
+    implements: [AMS-HYP-5]
+    cross_refs: ["MoP 9.0 CH-5: CH5-POL-19"]
+    source_ref: "Amsterdam Declaration p. 5; Supporting Doc pp. 16-17"
+
+  # --- Pillar 1.3: Security & Accountability ---
+  - id: AMS-POL-16
+    title: "Tie EU project funding to national anti-corruption performance"
+    action: "Reform EU fund allocation with bonus/malus rules rewarding Member States that fight corruption and applying malus reductions plus strict expenditure supervision to high-corruption states, while expanding EU Consumer Centres to report day-to-day corruption."
+    implements: [AMS-HYP-8]
+    source_ref: "Amsterdam Declaration p. 6; Supporting Doc pp. 25-26"
+
+  - id: AMS-POL-17
+    title: "Strengthen OLAF, European Ombudsman, and mandatory EPPO"
+    action: "Replace OLAF Regulation 883/2013 to cover lobbying/illegal influence; amend Art. 228 TFEU so the European Ombudsman oversees Member States and leads national ombudsmen; make EPPO participation mandatory for all Member States covering misappropriation of EU funds."
+    implements: [AMS-HYP-8]
+    source_ref: "Amsterdam Declaration p. 6; Supporting Doc p. 26"
+
+  - id: AMS-POL-18
+    title: "Establish a European army under unified civilian command"
+    action: "Invoke Art. 42.2 TEU to place EDA and EU IntCen under a European Ministry of Defence, unify willing Member States' forces (e.g., Benelux, Baltics) toward EU-wide permanent forces, and establish operational HQ and an EU military academy."
+    implements: [AMS-HYP-7]
+    cross_refs: ["PORT-CAMPAIGN24: CMP-POL-2", "MoP 9.0 CH-4: Global Balance"]
+    source_ref: "Amsterdam Declaration p. 6; Supporting Doc pp. 20-21"
+
+  - id: AMS-POL-19
+    title: "Turn Europol into a federal police force and create EU Intelligence Agency"
+    action: "Amend Art. 88 TFEU and Europol Regulation 2016/794 to grant Europol executive and coercive powers (investigate and arrest in cross-border crime, terrorism, and cyber threats) and press the JHA Council to establish an EU Intelligence Agency."
+    implements: [AMS-HYP-7]
+    source_ref: "Amsterdam Declaration p. 6; Supporting Doc pp. 21-22"
+
+  - id: AMS-POL-20
+    title: "Mandate open-source (FLOSS) software for EU institutions"
+    action: "Introduce a directive mandating EU departments/institutions migrate to Free/Libre and Open Source Software unless proprietary use is justified, train public employees in basic software development, and nurture an open-gov IT vendor ecosystem."
+    implements: [AMS-HYP-8]
+    source_ref: "Amsterdam Declaration p. 6; Supporting Doc pp. 22-23"
+
+  - id: AMS-POL-21
+    title: "Mandate disclosure of EU officials' expenses, wealth, and tenders"
+    action: "Require paywall-free, broken-down publication of EU elected officials' office expenses and EU budget tenders/beneficiaries, mandatory entry/exit wealth disclosures for elected officials, and OLAF investigative oversight."
+    implements: [AMS-HYP-8]
+    source_ref: "Amsterdam Declaration p. 6; Supporting Doc p. 23"
+
+  - id: AMS-POL-22
+    title: "Protect press freedom and whistleblowers"
+    action: "Ensure rapid transposition of the EU Whistleblower Protection Directive, incorporate Transparency International's 30 Principles, and require all public, private, and third-sector organisations to maintain safe internal/external malpractice reporting channels."
+    implements: [AMS-HYP-8]
+    cross_refs: ["MoP 9.0 CH-5: CH5-POL-3"]
+    source_ref: "Amsterdam Declaration p. 6; Supporting Doc pp. 23-24"
+
+  - id: AMS-POL-23
+    title: "Mandatory EU Transparency Register and binding lobbying ethics rules"
+    action: "Make the EU Transparency Register mandatory across all institutions (including the Council), sanction officials meeting unregistered lobbyists, enforce a binding Code of Conduct (publish contacts, €50 gift cap), and create an EP Ethics Committee (AFCO) targeting revolving doors."
+    implements: [AMS-HYP-8]
+    source_ref: "Amsterdam Declaration p. 6; Supporting Doc pp. 24-25"
+
+  # --- Pillar 2.1: Economic Powerhouse - Growth & Standards of Living ---
+  - id: AMS-POL-24
+    title: "Adopt minimum income above poverty level and pilot UBI"
+    action: "Enforce the European Pillar of Social Rights minimum-income principle via the European Semester and ESF+/ERDF, and convene a High Level Group to run 5-year Universal Basic Income pilots in 5 diverse localities (>=10,000 participants)."
+    implements: [AMS-HYP-9]
+    cross_refs: ["PORT-CAMPAIGN24: CMP-POL-4", "MoP 9.0 CH-3: Social Equality"]
+    source_ref: "Amsterdam Declaration p. 7; Supporting Doc pp. 33-34"
+
+  - id: AMS-POL-25
+    title: "Double and flexibilise the European Globalisation Adjustment Fund"
+    action: "Double EGF funding, simplify application procedures, and integrate synergies with ESF+ and ERDF so displaced workers receive rapid crisis financial support and retraining."
+    targets: [AMS-GOAL-4]
+    source_ref: "Amsterdam Declaration p. 7; Supporting Doc pp. 33-34"
+
+  - id: AMS-POL-26
+    title: "Channel EU funds into challenged regions for green infrastructure"
+    action: "Use CEF, LIFE, Horizon Europe, and InvestEU to fund high-speed rail, rural connectivity, and clean local energy in challenged regions, while building local capacity to attract private eco-innovation investment."
+    implements: [AMS-HYP-9]
+    source_ref: "Amsterdam Declaration p. 7; Supporting Doc p. 28"
+
+  - id: AMS-POL-27
+    title: "Increase vocational spending, Youth Guarantee, and ErasmusPRO"
+    action: "Increase 2021-2027 EU budget allocations for the Youth Guarantee (4-month offer), scale up ErasmusPRO for cross-border apprenticeships, and expand European Solidarity Corps participation."
+    targets: [AMS-GOAL-4]
+    source_ref: "Amsterdam Declaration p. 7; Supporting Doc pp. 28-29"
+
+  - id: AMS-POL-28
+    title: "Create European Labour Platform and algorithmic EURES matching"
+    action: "Standardise EU-wide job vacancy formats on EURES, deploy data-analytics algorithms to forecast geographic/sectoral labour shortages, and use ESF+ to modernise lagging national employment services."
+    implements: [AMS-HYP-9]
+    source_ref: "Amsterdam Declaration p. 7; Supporting Doc pp. 29-30"
+
+  - id: AMS-POL-29
+    title: "Fund decentralised digital labour devices and remote-work training"
+    action: "Use ESF+ and Digital Europe to subsidise hardware devices and MOOC/coaching-based remote-work training for low-income, unemployed, and NEET individuals in high-unemployment regions."
+    implements: [AMS-HYP-9]
+    source_ref: "Amsterdam Declaration p. 7; Supporting Doc pp. 30-31"
+
+  - id: AMS-POL-30
+    title: "European Digital One Stop Shop and harmonised EU company law"
+    action: "Institutionalise European Investment Advisory Hubs as a Digital One Stop Shop enabling 3-day business registration, harmonise company/insolvency laws, promote Societas Europaea (SE) registration, and fund inclusive entrepreneurship education."
+    implements: [AMS-HYP-9]
+    source_ref: "Amsterdam Declaration p. 7; Supporting Doc pp. 31-32"
+
+  - id: AMS-POL-31
+    title: "Scale up strategic tech investments and SME/cooperative finance"
+    action: "Adopt risk-friendly EFSI direct-investment rules for blockchain, big data, AI, and cloud; support SMEs reinvesting surpluses in less-favoured regions; expand low-carbon SME loan guarantees/equity; and combat microfinance loan-sharking."
+    targets: [AMS-GOAL-4]
+    source_ref: "Amsterdam Declaration p. 7; Supporting Doc p. 32"
+
+  # --- Pillar 2.2: Investing in the Future (Innovation, Future of Work) ---
+  - id: AMS-POL-32
+    title: "Double R&D expenditure to 4% of EU GDP by 2025"
+    action: "Increase Horizon Europe to €160B, expand public-private Joint Undertakings/Flagships and Joint Research Centres, support regulatory experimentation in tech parks, and introduce startup-targeted R&D tax credits for university-industry collaboration."
+    implements: [AMS-HYP-10]
+    source_ref: "Amsterdam Declaration p. 8; Supporting Doc pp. 35-36"
+
+  - id: AMS-POL-33
+    title: "EU High Level AI Office and €20B/year European AI Initiative"
+    action: "Establish an EU High Level AI Coordination Office, back the European AI Initiative with a €20B/year R&D target, embed EU human-values ethics in AI, and prepare for AI-driven labour displacement."
+    implements: [AMS-HYP-10]
+    source_ref: "Amsterdam Declaration p. 8; Supporting Doc p. 36"
+
+  - id: AMS-POL-34
+    title: "AI-on-demand platform, €1B/yr EIB AI backing, and VentureEU"
+    action: "Build a publicly funded 'AI-on-demand-platform' atop 400+ Digital Innovation Hubs, raise EIB AI investment support to >=€1B/year, and roll out the €2.1B VentureEU fund-of-funds for scale-ups."
+    implements: [AMS-HYP-10]
+    source_ref: "Amsterdam Declaration p. 8; Supporting Doc p. 37"
+
+  - id: AMS-POL-35
+    title: "Extend comparable social protection to gig and non-standard workers"
+    action: "Use the European Semester and EU-wide social-partner schemes to close formal social-security gaps for gig, platform, freelance, and self-employed workers across unemployment, health, parental, disability, and pension coverage."
+    implements: [AMS-HYP-10]
+    source_ref: "Amsterdam Declaration p. 8; Supporting Doc pp. 37-38"
+
+  - id: AMS-POL-36
+    title: "Enact EU-wide Working Time Choice Act"
+    action: "Draft a European Working Time Choice Act via multi-sector social-partner consultation using 'Regulated Self-regulation'—setting baseline legal protections while empowering sectoral and company-level flexible work agreements."
+    implements: [AMS-HYP-10]
+    source_ref: "Amsterdam Declaration p. 8; Supporting Doc p. 38"
+
+  - id: AMS-POL-37
+    title: "Reform European Sector Skills Councils and launch Work 4.0 consultation"
+    action: "Strengthen EU Sector Skills Councils with national/European social partners to anticipate Fourth Industrial Revolution skill needs, advise education systems, and run an EU-wide Work 4.0 public consultation."
+    targets: [AMS-GOAL-5]
+    source_ref: "Amsterdam Declaration p. 8; Supporting Doc pp. 38-39"
+
+  # --- Pillar 2.3: Putting Education First ---
+  - id: AMS-POL-38
+    title: "Expand Erasmus+ to secondary schools, apprentices, and disadvantaged youth"
+    action: "Target Erasmus+ (2021-2027) outreach and funding toward secondary schools, apprentices, and disadvantaged groups, aiming for at least one week of cross-border school experience for every student by 2025."
+    implements: [AMS-HYP-11]
+    source_ref: "Amsterdam Declaration p. 9; Supporting Doc pp. 40-41"
+
+  - id: AMS-POL-39
+    title: "Extend lifelong learning via accredited free online courses"
+    action: "Invest in digital personalised learning capacity, establish EU-wide accreditation and mutual recognition standards for online coursework, and expand the Digital Education Action Plan to citizens of all ages."
+    implements: [AMS-HYP-11]
+    source_ref: "Amsterdam Declaration p. 9; Supporting Doc p. 41"
+
+  - id: AMS-POL-40
+    title: "Modernise schools, teaching methods, free meals, and English fluency"
+    action: "Fund school IT/libraries/sports in weak regions, back Horizon Europe pedagogical research and PISA alternatives covering socio-emotional skills, provide daily warm school lunches for low-income children by 2025, and fund universal secondary English fluency."
+    targets: [AMS-GOAL-6]
+    source_ref: "Amsterdam Declaration p. 9; Supporting Doc pp. 41-42"
+
+  - id: AMS-POL-41
+    title: "Establish the EU 'Volta Programme' for reskilling and upskilling"
+    action: "Adopt a Regulation creating the Volta Programme (bridged in the short term via Erasmus+/ESF+/Digital Europe) to fund anticipatory reskilling for workers in at-risk jobs, minimum annual paid training days, and algorithmic career counselling."
+    implements: [AMS-HYP-11]
+    source_ref: "Amsterdam Declaration p. 9; Supporting Doc pp. 42-43"
+
+  - id: AMS-POL-42
+    title: "Implement e-card for professions and informal-learning validation"
+    action: "Adopt and implement the services e-card for cross-border qualification recognition and build a shared EU scheme for validating informal and non-formal learning."
+    implements: [AMS-HYP-11]
+    source_ref: "Amsterdam Declaration p. 9; Supporting Doc pp. 43-44"
+
+  - id: AMS-POL-43
+    title: "Universalise early coding, digital literacy, and digital wellbeing"
+    action: "Integrate coding, logical thinking, and digital-environment mental health into early-age, vocational, and Volta curricula, expanding inclusive initiatives like Women in Science and Engineering."
+    implements: [AMS-HYP-11]
+    source_ref: "Amsterdam Declaration p. 9; Supporting Doc p. 44"
+
+  # --- Pillar 3.1: Green Opportunities / Make Europe Green ---
+  - id: AMS-POL-44
+    title: "Refocus CAP toward smaller ecological and diverse farms"
+    action: "Reform the Common Agricultural Policy (EAGF/EAFRD) to shift 'green' direct payments from large monocultures to smaller/ecological farms practising crop rotation, machinery sharing, and sustainable manure/water/waste management."
+    implements: [AMS-HYP-12]
+    source_ref: "Amsterdam Declaration p. 10; Supporting Doc p. 56"
+
+  - id: AMS-POL-45
+    title: "Protect biodiversity, ban non-organic pesticides, and raise animal welfare"
+    action: "Limit pesticides not approved by organic associations (including neonicotinoids), connect natural habitats, and tie farm income support to stricter livestock welfare rules (herd sizes, space, enrichment)."
+    implements: [AMS-HYP-12]
+    source_ref: "Amsterdam Declaration p. 10; Supporting Doc pp. 56-57"
+
+  - id: AMS-POL-46
+    title: "EU-wide carbon tax, €50 ETS price floor, and end fossil subsidies"
+    action: "Amend the Energy Taxation Directive for a minimum carbon tax on non-ETS sectors (transport/heating) and end fossil-fuel exemptions; amend the ETS Directive/Auctioning Reg. for a €50 allowance floor by 2025 and fewer free allowances."
+    implements: [AMS-HYP-12]
+    cross_refs: ["PORT-CAMPAIGN24: CMP-POL-3"]
+    contested_contradictions:
+      - status: explicit
+        claimed_conflict: "Industrial competitiveness (VAL-3)"
+        argument: "Direct carbon pricing and cutting free carbon-leakage allowances could raise costs for European industry."
+        response_type: "innovation_and_price_stability"
+        response: "Text argues EU-wide €50 price floor provides long-term stability for clean-tech investment without hindering international competitiveness, using revenues for green jobs."
+    source_ref: "Amsterdam Declaration p. 10; Supporting Doc p. 52"
+
+  - id: AMS-POL-47
+    title: "Smart grids, 55% 2030 emissions target, and clean transport network"
+    action: "Raise 2030 targets in the Energy Efficiency and Renewable Energy Directives (55% emissions cut, 40% efficiency, 45% renewables), deploy smart grids, shift cross-country freight off roads, redirect airport subsidies, and standardise EU electric/LNG/hydrogen stations."
+    implements: [AMS-HYP-12]
+    source_ref: "Amsterdam Declaration p. 10; Supporting Doc p. 53"
+
+  - id: AMS-POL-48
+    title: "Circular economy regulatory framework and reusable B2B packaging"
+    action: "Enact circularity legislation internalising environmental costs and extending producer responsibility (supported by a research committee), and amend Packaging Directive 94/62 to standardise non-consumer and last-mile reusable packaging."
+    implements: [AMS-HYP-12]
+    cross_refs: ["PORT-CAMPAIGN24: CMP-POL-6"]
+    source_ref: "Amsterdam Declaration p. 10; Supporting Doc p. 54"
+
+  - id: AMS-POL-49
+    title: "Tax plastics, hit 55% recycling by 2030, and ban waste exports"
+    action: "Tax single-use plastics and polluted recyclables, ban non-EU waste exports, strengthen Extended Producer Responsibility to hit 55% plastic recycling by 2030, and fund global ocean-cleanup R&D (e.g., Great Pacific Garbage Patch)."
+    implements: [AMS-HYP-12]
+    source_ref: "Amsterdam Declaration p. 10; Supporting Doc pp. 54-55"
+
+  - id: AMS-POL-50
+    title: "Circular Economy 'CCE' label, green procurement, and right-to-repair"
+    action: "Introduce a 'CCE' circularity product label alongside CE, adopt green public procurement standards, and set EU-wide minimum repairability and product-longevity standards beyond the 2-year warranty."
+    implements: [AMS-HYP-12]
+    source_ref: "Amsterdam Declaration p. 10; Supporting Doc p. 55"
+
+  # --- Pillar 3.2: Managing Migration Humanely and Responsibly ---
+  - id: AMS-POL-51
+    title: "Unified EU Refugee System replacing Dublin with resettlement & sanctions"
+    action: "Expand EASO's mandate for standardised asylum processing, amend Dublin Regulation 604/2013 to replace first-country-of-arrival with a preference principle + objective resettlement (population, wealth, age, growth) + benefit-withdrawal sanctions, and allow permanent residence after 5-7 years."
+    implements: [AMS-HYP-13]
+    cross_refs: ["PORT-CAMPAIGN24: CMP-POL-5", "MoP 9.0 CH-4: Global Balance"]
+    source_ref: "Amsterdam Declaration p. 11; Supporting Doc pp. 45-46"
+
+  - id: AMS-POL-52
+    title: "Fair, quick asylum procedures with psychological support and appeal"
+    action: "Amend the Asylum Procedures and Reception Conditions Directives to phase out exceptions, improve first-instance decisions (UNHCR standards), make safe-third-country presumptions rebuttable individually, guarantee psychological support, and create an external EU complaint system."
+    implements: [AMS-HYP-13]
+    source_ref: "Amsterdam Declaration p. 11; Supporting Doc pp. 46-47"
+
+  - id: AMS-POL-53
+    title: "Day-one labour market access, skill recognition, and language training"
+    action: "Adapt Regulation 2013/32 to grant asylum-seekers the right to work from day one with skill recognition, paired with an 'enable and expect' policy providing language training while requiring respect for the rule of law."
+    implements: [AMS-HYP-13]
+    source_ref: "Amsterdam Declaration p. 11; Supporting Doc p. 47"
+
+  - id: AMS-POL-54
+    title: "Monitor and sanction Member States breaching asylum rights and detention"
+    action: "Amend the Reception Conditions Directive to curb national discretion on detention and automatic house arrest, strengthen Migration Statistics Regulation reporting on detention, and reward compliant Member States via AMIF."
+    implements: [AMS-HYP-13]
+    source_ref: "Amsterdam Declaration p. 11; Supporting Doc p. 48"
+
+  - id: AMS-POL-55
+    title: "Recognise climate/famine migrants and establish humanitarian corridors"
+    action: "Lobby to amend the 1951 Refugee Convention to include famine and climate migrants; in the short term, suspend visas for top refugee-producing countries (Reg. 539/2001), introduce EU humanitarian visas, and systematically establish humanitarian corridors."
+    implements: [AMS-HYP-13]
+    cross_refs: ["PORT-CAMPAIGN24: CMP-POL-5"]
+    source_ref: "Amsterdam Declaration p. 11; Supporting Doc pp. 48-49"
+
+  - id: AMS-POL-56
+    title: "Harmonise economic-migrant protections and end golden visas"
+    action: "Adopt a directive specifying minimum social, legal, and medical rights for all categories of economic migrants (modeled on Seasonal Workers Directive 2014/36) and end 'golden visa' residency-by-investment schemes."
+    implements: [AMS-HYP-13]
+    source_ref: "Amsterdam Declaration p. 11; Supporting Doc pp. 49-50"
+
+  - id: AMS-POL-57
+    title: "Expand legal labour pathways and guardianship for minors"
+    action: "Expand 'Your Europe' for labour integration, broaden eligibility under the Single Permit and Long-Term Resident Directives, and establish a European guardianship network for unaccompanied minors."
+    targets: [AMS-GOAL-8]
+    source_ref: "Amsterdam Declaration p. 11; Supporting Doc p. 50"
+
+  - id: AMS-POL-58
+    title: "Simplify Blue Card renewal and intra-EU talent mobility"
+    action: "Amend the Blue Card and Single Permit Directives to streamline renewals, remove parallel applications, allow Schengen-wide mobility, standardise salary/family/insurance rules, and market an EU 'attracting the best talent' strategy abroad."
+    implements: [AMS-HYP-13]
+    cross_refs: ["PORT-CAMPAIGN24: CMP-POL-5"]
+    source_ref: "Amsterdam Declaration p. 11; Supporting Doc pp. 50-51"
+
+  - id: AMS-POL-59
+    title: "Location-specific temporary work permits for shortage sectors"
+    action: "Draft a legislative instrument for location-specific temporary residence/work permits in shortage sectors (e.g., healthcare, construction), co-designed with employers, trade unions, and origin-country interests."
+    targets: [AMS-GOAL-8]
+    source_ref: "Amsterdam Declaration p. 11; Supporting Doc p. 51"
+
+  # --- Pillar 3.3: Fairness and Equality ---
+  - id: AMS-POL-60
+    title: "Integrate affordable social and shared housing into EU Cohesion Policy"
+    action: "Direct ESF+, EFSI, and ERDF funds toward sustainable social and shared housing, and use the European Semester and Open Method of Coordination to urge Member States to subsidise shared social living."
+    implements: [AMS-HYP-14]
+    source_ref: "Amsterdam Declaration p. 12; Supporting Doc p. 62"
+
+  - id: AMS-POL-61
+    title: "Implement EU minimum standard for universal child benefits"
+    action: "Dedicate ESF+ and ERDF national operational programme resources to implement minimum standards for universal child benefits until adulthood, monitored by the European Parliament."
+    implements: [AMS-HYP-14]
+    source_ref: "Amsterdam Declaration p. 12; Supporting Doc pp. 62-63"
+
+  - id: AMS-POL-62
+    title: "Enforce 40% women on corporate boards and gender pay reporting"
+    action: "Replace the stalled Women on Boards Directive with binding quotas (30% by 2020, 40% by 2025) backed by fines/delisting, mandate gender pay and balance reporting for medium/large firms, and revive the Fifth Company Law Directive with equal gender-balanced worker board representation."
+    implements: [AMS-HYP-14]
+    source_ref: "Amsterdam Declaration p. 12; Supporting Doc pp. 58-59"
+
+  - id: AMS-POL-63
+    title: "Legalise free first-trimester abortion and free contraception EU-wide"
+    action: "Propose a recommendation for all Member States to legalise abortion on request up to >=12 weeks (longer for medical/viability reasons), ensure >=1 abortion-trained doctor per hospital/clinic with public registries, and provide free contraception."
+    implements: [AMS-HYP-14]
+    tensions:
+      - status: inferred
+        target: VAL-2
+        severity: "Moderate"
+        resolution: "Uses an EU recommendation to respect national healthcare competence while setting a common human-rights floor."
+    source_ref: "Amsterdam Declaration p. 12; Supporting Doc p. 59"
+
+  - id: AMS-POL-64
+    title: "Marriage for all, anti-discrimination enforcement, and disability access"
+    action: "Pass an EP recommendation for EU-wide same-sex marriage and joint adoption recognition; adopt an Enforcement Directive for Directives 2000/43/EC and 2000/78/EC mandating non-discrimination officers in schools/hospitals/courts/workplaces; and pass an Art. 153.1 workplace disability-access directive."
+    implements: [AMS-HYP-14]
+    source_ref: "Amsterdam Declaration p. 12; Supporting Doc pp. 59-60"
+
+  - id: AMS-POL-65
+    title: "End police violence and judicial bias against minorities"
+    action: "Task CEPOL with common anti-bias training limiting discretionary police stops, assess/strengthen fair-trial Directives (2012/13/EC, 2010/64/EU, 2013/48/EC), and adopt an inter-institutional declaration recognising all ECHR rights as general principles of EU law."
+    implements: [AMS-HYP-14]
+    source_ref: "Amsterdam Declaration p. 12; Supporting Doc pp. 60-61"
+
+  - id: AMS-POL-66
+    title: "Public-sector diversity reporting and tie-breaker hiring preference"
+    action: "Craft a directive requiring national, regional, and local public administrations to give preference to equally qualified underrepresented-minority finalists, publish diversity reports, and appoint anti-discrimination officers."
+    implements: [AMS-HYP-14]
+    source_ref: "Amsterdam Declaration p. 12; Supporting Doc p. 61"
+
+  - id: AMS-POL-67
+    title: "Gender-alternate electoral lists and EU body gender reporting"
+    action: "Pass a directive requiring all EU bodies to report gender balance and set concrete targets, alongside a recommendation for political parties to achieve parity and submit gender-alternate candidate lists in European elections."
+    implements: [AMS-HYP-14]
+    source_ref: "Amsterdam Declaration p. 12; Supporting Doc pp. 61-62"

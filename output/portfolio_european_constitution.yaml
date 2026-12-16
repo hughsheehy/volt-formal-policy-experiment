@@ -1,0 +1,140 @@
+challenge:
+  id: "PORT-CONSTITUTION"
+  name: "Provisions for a European Constitution"
+  source_doc: "Volt Europa Policy: Provisions for a European Constitution"
+  mutable_by_chapters: false
+
+values:
+  - { id: VAL-1, name: "Democracy" }
+  - { id: VAL-2, name: "Subsidiarity" }
+  - { id: VAL-3, name: "Efficiency" }
+  - { id: VAL-4, name: "Transparency" }
+  - { id: VAL-5, name: "Clarity" }
+  - { id: VAL-6, name: "Ease of citizen involvement" }
+
+goals:
+  - id: CON-GOAL-1
+    title: "Establish a federal republican parliamentary European Union"
+    description: "Ground the EU in republicanism, representative democracy, a parliamentary executive, federalism, subsidiarity, primacy of federal law, and majority rule."
+    serves: [VAL-1, VAL-2, VAL-3, VAL-5]
+    source_ref: "Provisions for a European Constitution, pp. 3-4"
+
+  - id: CON-GOAL-2
+    title: "Enshrine inviolable and justiciable fundamental human rights"
+    description: "Bind all federal and state institutions to international and European human rights instruments with fair, effective, and timely judicial redress."
+    serves: [VAL-1, VAL-4, VAL-5]
+    source_ref: "Provisions for a European Constitution, p. 4"
+
+  - id: CON-GOAL-3
+    title: "Create balanced bicameral legislature, accountable executive, and independent judiciary"
+    description: "Establish a directly elected European Parliament and a States-representing upper house without legislative blockage, a ceremonial President, a Parliament-elected Federal Prime Minister, and an independent Constitutional and Supreme Court."
+    serves: [VAL-1, VAL-3, VAL-4]
+    source_ref: "Provisions for a European Constitution, pp. 4-5"
+
+  - id: CON-GOAL-4
+    title: "Achieve sovereign European Federal Statehood with full competences"
+    description: "Vest the European Federal State with Kompetenz-Kompetenz, exclusive foreign/defence/fiscal powers, federal taxation, and a democratic constitutional founding process."
+    serves: [VAL-1, VAL-2, VAL-3, VAL-5]
+    source_ref: "Provisions for a European Constitution, pp. 6-10"
+
+hypotheses:
+  - id: CON-HYP-1
+    status: explicit
+    claim: "Replacing unanimity with majority rule and grounding the Executive in a European Parliament majority prevents legislative blockage and undue concentration of power while strengthening democratic legitimacy."
+    assumptions:
+      - "Constructive votes of no-confidence and conciliation mechanisms prevent chronic governmental instability."
+    effects:
+      - target: CON-GOAL-1
+        direction: "+help"
+        falsified_if: "Frequent parliamentary deadlocks or fragmented coalitions paralyse executive governance."
+      - target: CON-GOAL-3
+        direction: "+help"
+        falsified_if: "The upper house or conciliation committee routinely stalls legislation despite qualified-majority override."
+    source_ref: "Provisions for a European Constitution, pp. 3-5"
+
+  - id: CON-HYP-2
+    status: explicit
+    claim: "Today's EU lacks sovereign statehood because it depends on Member States for Kompetenz-Kompetenz, budget (MFF/Own Resources unanimity), and defence; only a constitution adopted by a unified European people can establish a sovereign European Federal State."
+    assumptions:
+      - "National peoples are willing to shift democratic sovereignty to a single European people via referenda (either in two steps or simultaneously)."
+    effects:
+      - target: CON-GOAL-4
+        direction: "+help"
+        falsified_if: "Member State electorates reject constitutional referenda or Member States retain unilateral secession/veto powers."
+    source_ref: "Provisions for a European Constitution, pp. 6-10"
+
+  - id: CON-HYP-3
+    status: inferred
+    claim: "Combining federal primacy and Kompetenz-Kompetenz with constitutionalised subsidiarity and local/regional devolution balances effective EU-wide action with Europe's regional diversity."
+    assumptions:
+      - "An independent Constitutional Court impartially arbitrates competence disputes between federal and state levels."
+    effects:
+      - target: CON-GOAL-1
+        direction: "+help"
+        falsified_if: "Federal authorities centralise powers beyond what is best handled at the federal level."
+      - target: VAL-2
+        direction: "+help"
+        falsified_if: "Regional and cross-border local authorities are bypassed in competence and funding allocation."
+    source_ref: "Provisions for a European Constitution, pp. 3, 6"
+
+policies:
+  - id: CON-POL-1
+    title: "Enshrine republicanism, representative democracy, and parliamentary system"
+    action: "Establish a republican EU where the European people are sovereign under equal rule of law (without forcing republicanism on democratic Member States), governed by representative democracy and a parliamentary executive deriving legitimacy from a European Parliament majority."
+    implements: [CON-HYP-1]
+    source_ref: "Provisions for a European Constitution, p. 3"
+
+  - id: CON-POL-2
+    title: "Establish federalism, subsidiarity, federal law primacy, and majority rule"
+    action: "Structure the EU as a federation sharing competences with federated states (and devolving powers/funds to regional, local, and cross-border levels where appropriate), establish primacy of federal law, and replace unanimity with majority rule (reserving qualified majorities for exceptional cases like constitutional amendments)."
+    implements: [CON-HYP-1, CON-HYP-3]
+    tensions:
+      - status: explicit
+        target: VAL-2
+        severity: "Moderate"
+        resolution: "Competences are distributed to the level best able to carry them out, while the federal level holds Kompetenz-Kompetenz to avoid deadlock."
+    source_ref: "Provisions for a European Constitution, pp. 3-4, 6"
+
+  - id: CON-POL-3
+    title: "Bind federal and state institutions to fundamental human rights"
+    action: "Recognise UDHR, EU Charter of Fundamental Rights, ECHR, ICCPR, and ICESCR as inviolable and inalienable, binding federal and state institutions; allow limitations only by law in the public interest under proportionality, with fair, effective, and timely court redress."
+    targets: [CON-GOAL-2]
+    source_ref: "Provisions for a European Constitution, p. 4"
+
+  - id: CON-POL-4
+    title: "Establish bicameral legislature with Improved Bundestag Method"
+    action: "Elect the lower house (European Parliament) via Volt's Improved Bundestag Method; create an upper house representing States (elected by citizens or state lower houses, equal or mildly population-proportional), both with legislative initiative; resolve deadlocks via a conciliation committee and final qualified-majority adoption by Parliament."
+    implements: [CON-HYP-1]
+    cross_refs: ["PORT-ELECTORAL: Improved Bundestag Method and reformed Council"]
+    source_ref: "Provisions for a European Constitution, pp. 4-5"
+
+  - id: CON-POL-5
+    title: "Create ceremonial EU President and Parliament-elected Federal Prime Minister"
+    action: "Establish an elected, predominantly ceremonial EU President (who may refuse to sign acts on clear constitutionality grounds and refer to legislature or Constitutional Court) and a Federal Prime Minister elected from Parliament by its members, removable only via a constructive vote of no-confidence."
+    implements: [CON-HYP-1]
+    source_ref: "Provisions for a European Constitution, p. 5"
+
+  - id: CON-POL-6
+    title: "Establish independent federal judiciary and Constitutional Court"
+    action: "Vest judicial power in a Constitutional Court, Supreme Court, and lower courts; protect judges from political interference via an independent, non-political judicial council (judicial and non-judicial members); empower the Constitutional Court to invalidate unconstitutional federal and prescribed state laws."
+    targets: [CON-GOAL-3]
+    source_ref: "Provisions for a European Constitution, p. 5"
+
+  - id: CON-POL-7
+    title: "Assign exclusive federal competences, armed forces, and taxation powers"
+    action: "Reserve exclusive federal competence for foreign, defence, and fiscal policy (placing European armed forces under a European Minister of Defence and parliamentary control); empower the federal legislature to levy direct/indirect federal taxes and customs duties; require both houses' qualified majority for constitutional amendments."
+    implements: [CON-HYP-2]
+    cross_refs: ["PORT-ECON: European finance ministry and federal taxes"]
+    source_ref: "Provisions for a European Constitution, pp. 6, 9"
+
+  - id: CON-POL-8
+    title: "Execute democratic constitutional process to European Federal State"
+    action: "Shift democratic sovereignty from Member State peoples to one European People (via national referenda) and adopt a European Constitution—either sequentially or simultaneously via national referenda on a pre-drafted Constitution—converting Member States into non-sovereign federated states."
+    implements: [CON-HYP-2]
+    contested_contradictions:
+      - status: inferred
+        claimed_conflict: "Transforming Member States into non-sovereign federated states removes national self-determination and unilateral withdrawal rights (Art. 50 TEU)."
+        argument: "Critics argue Member State peoples lose ultimate constitutional sovereignty."
+        response_type: "Reframe"
+        response: "Sovereignty is voluntarily pooled by a conscious democratic act (referenda) of each national people into a shared European sovereign, analogous to Art. 146 of the German Basic Law."
+    source_ref: "Provisions for a European Constitution, pp. 9-10"

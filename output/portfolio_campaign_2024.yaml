@@ -1,0 +1,157 @@
+challenge:
+  id: PORT-CAMPAIGN24
+  name: "2024 European Election Campaign Narrative (Future: Made in Europe)"
+  source_doc: "Volt Europa Campaign Narrative - 2024 European Election (pp. 1-2)"
+  mutable_by_chapters: false
+
+values:
+  - { id: VAL-1, name: "Democracy" }
+  - { id: VAL-2, name: "Subsidiarity" }
+  - { id: VAL-3, name: "Efficiency" }
+  - { id: VAL-4, name: "Transparency" }
+  - { id: VAL-5, name: "Clarity" }
+  - { id: VAL-6, name: "Ease of citizen involvement" }
+
+goals:
+  - id: CMP-GOAL-1
+    title: "Build a united, federal, and democratic Europe"
+    description: "Overcome national paralysis, division, extremism, and populist politics through a united, federal, truly democratic Europe marked by dignity, solidarity, fairness, transparency, and citizen empowerment."
+    serves: [VAL-1, VAL-2, VAL-4, VAL-6]
+    source_ref: "Campaign Narrative 2024, pp. 1-2"
+
+  - id: CMP-GOAL-2
+    title: "Safeguard European defense and peace"
+    description: "Build a Europe capable of defending itself against external aggression (such as Russian missiles in Ukraine) and safeguarding peace in the world."
+    serves: [VAL-1, VAL-3]
+    source_ref: "Campaign Narrative 2024, p. 1"
+
+  - id: CMP-GOAL-3
+    title: "Accelerate renewable energy transition and ensure affordability"
+    description: "Transition decisively towards renewable energy to confront climate extremes (droughts and floods) and high energy prices while ensuring basic necessities remain affordable for everyone."
+    serves: [VAL-2, VAL-3]
+    source_ref: "Campaign Narrative 2024, p. 1"
+
+  - id: CMP-GOAL-4
+    title: "Deliver shared prosperity, tax fairness, and planetary protection"
+    description: "Create an economy that delivers prosperity while protecting the planet, eliminates poverty and homelessness, and ensures huge corporations pay their fair share of taxes."
+    serves: [VAL-3, VAL-4, VAL-5]
+    source_ref: "Campaign Narrative 2024, pp. 1-2"
+
+  - id: CMP-GOAL-5
+    title: "Provide humane refuge and attract global talent"
+    description: "Offer safe, humane refuge to people fleeing war and oppression while attracting talented people to help Europe achieve what Member States cannot achieve alone."
+    serves: [VAL-1, VAL-3, VAL-6]
+    source_ref: "Campaign Narrative 2024, pp. 1-2"
+
+  - id: CMP-GOAL-6
+    title: "Establish Volt as an independent pan-European political force"
+    description: "Win 23 seats in the 2024 European Parliament to serve as an independent, evidence-based, value-driven political force for all Europeans."
+    serves: [VAL-1, VAL-4, VAL-6]
+    source_ref: "Campaign Narrative 2024, p. 2"
+
+hypotheses:
+  - id: CMP-HYP-1
+    status: explicit
+    claim: "Cross-border crises—wars, refugees, social injustice, and climate change—cannot be solved by national governments acting alone, whose half-hearted efforts often harm fellow Europeans and breed division, extremism, and paralysis; tackling them together in a united, federal, democratic Europe enables effective solutions."
+    assumptions:
+      - "European citizens and Member States can pool sovereignty into effective federal democratic institutions rather than retreating into nationalism."
+    effects:
+      - target: CMP-GOAL-1
+        direction: "+help"
+        falsified_if: "Federalized European decision-making remains deadlocked or fails to outperform national responses on security, climate, or migration."
+      - target: CMP-GOAL-2
+        direction: "+help"
+      - target: CMP-GOAL-3
+        direction: "+help"
+      - target: CMP-GOAL-5
+        direction: "+help"
+    source_ref: "Campaign Narrative 2024, p. 1"
+
+  - id: CMP-HYP-2
+    status: explicit
+    claim: "Bringing together thousands of people across Europe (from Ireland to Romania and Finland to Malta) to co-create and fight for the same evidence-based policies everywhere will win 23 EP seats and prove that value-driven, pan-European democracy is the future."
+    assumptions:
+      - "Voters across diverse Member States respond to a unified pan-European platform rather than purely national party agendas."
+    effects:
+      - target: CMP-GOAL-6
+        direction: "+help"
+        falsified_if: "Volt fails to cross electoral thresholds or fragments into divergent national messaging across Member States."
+      - target: VAL-1
+        direction: "+help"
+      - target: VAL-6
+        direction: "+help"
+    source_ref: "Campaign Narrative 2024, p. 2"
+
+  - id: CMP-HYP-3
+    status: inferred
+    claim: "A decisive transition to renewable energy combined with ending corporate tax dodging lowers structural energy costs driving away industry and secures revenue to keep basic goods affordable."
+    assumptions:
+      - "Renewable energy deployment scales rapidly enough to stabilize industrial energy prices, and EU-wide tax enforcement prevents corporate profit shifting."
+    effects:
+      - target: CMP-GOAL-3
+        direction: "+help"
+        falsified_if: "Energy transition costs raise short-term prices for households/industry without offsetting tax or subsidy relief."
+      - target: CMP-GOAL-4
+        direction: "+help"
+    source_ref: "Campaign Narrative 2024, pp. 1-2"
+
+policies:
+  - id: CMP-POL-1
+    title: "United, federal, and citizen-empowered Europe"
+    action: "Replace fragmented, half-hearted national crisis responses with a united, federal, truly democratic Europe marked by dignity, solidarity, fairness, transparency, and citizen empowerment."
+    implements: [CMP-HYP-1]
+    cross_refs: ["PORT-AMSTERDAM: Federal Europe", "MoP 9.0 CH-5.1: EU Reform"]
+    tensions:
+      - status: inferred
+        target: VAL-2
+        severity: "Moderate"
+        resolution: "Federalize only cross-border challenges (war, climate, migration, tax) that national governments cannot solve alone."
+    source_ref: "Campaign Narrative 2024, pp. 1-2"
+
+  - id: CMP-POL-2
+    title: "European self-defense and peace safeguarding"
+    action: "Build a Europe that can defend itself against military aggression (as seen in Ukraine) and actively safeguard peace in the world."
+    implements: [CMP-HYP-1]
+    cross_refs: ["PORT-AMSTERDAM: European army", "MoP 9.0 CH-4: Global Balance"]
+    source_ref: "Campaign Narrative 2024, p. 1"
+
+  - id: CMP-POL-3
+    title: "Decisive renewable energy transition"
+    action: "Transition decisively towards renewable energy to confront droughts and floods and curb high energy prices driving manufacturing industries out of Europe."
+    implements: [CMP-HYP-3]
+    cross_refs: ["PORT-AMSTERDAM: Smart energy & climate", "MoP 9.0 CH-2: Economic Renaissance"]
+    source_ref: "Campaign Narrative 2024, p. 1"
+
+  - id: CMP-POL-4
+    title: "Affordable basic necessities and corporate tax fairness"
+    action: "Ensure basic necessities are affordable for everyone, address homelessness and poverty, and stop huge corporations from dodging their fair share of taxes."
+    implements: [CMP-HYP-3]
+    cross_refs: ["PORT-AMSTERDAM: Minimum corporate tax & minimum income", "MoP 9.0 CH-3: Social Equality"]
+    source_ref: "Campaign Narrative 2024, pp. 1-2"
+
+  - id: CMP-POL-5
+    title: "Humane refugee protection and talent attraction"
+    action: "Provide safe refuge to people fleeing war and oppression—ending deadly boat capsizings before European shores—while attracting talented people to help Europe achieve shared goals."
+    implements: [CMP-HYP-1]
+    cross_refs: ["PORT-AMSTERDAM: Unified EU Refugee System & talent hub", "MoP 9.0 CH-4: Global Balance"]
+    contested_contradictions:
+      - status: inferred
+        claimed_conflict: "Border security vs. humanitarian refuge"
+        argument: "Populist narratives frame refugee reception and talent attraction as incompatible with national control and social cohesion."
+        response_type: "common_european_management"
+        response: "Joint European management replaces chaotic national responses, combining safe legal pathways with shared responsibility."
+    source_ref: "Campaign Narrative 2024, pp. 1-2"
+
+  - id: CMP-POL-6
+    title: "Planet-protecting prosperity economy"
+    action: "Build a European economy that delivers shared prosperity while protecting the planet."
+    targets: [CMP-GOAL-4]
+    cross_refs: ["PORT-AMSTERDAM: Circular & green economy"]
+    source_ref: "Campaign Narrative 2024, p. 2"
+
+  - id: CMP-POL-7
+    title: "Pan-European evidence-based platform and 23 EP seats"
+    action: "Unite thousands of members across Europe (from Ireland to Romania, Finland to Malta) to develop and campaign on identical evidence-based policies everywhere, targeting 23 seats in the European Parliament."
+    implements: [CMP-HYP-2]
+    cross_refs: ["PORT-AMSTERDAM: Real EU political parties"]
+    source_ref: "Campaign Narrative 2024, p. 2"

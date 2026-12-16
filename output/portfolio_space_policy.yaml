@@ -1,0 +1,534 @@
+challenge:
+  id: "PORT-SPACE"
+  name: "Space Policy"
+  source_doc: "Volt's Space Policy: A Collaborative and Exploratory Space Strategy for Europe"
+  mutable_by_chapters: false
+
+values:
+  - { id: VAL-1, name: "Democracy" }
+  - { id: VAL-2, name: "Subsidiarity" }
+  - { id: VAL-3, name: "Efficiency" }
+  - { id: VAL-4, name: "Transparency" }
+  - { id: VAL-5, name: "Clarity" }
+  - { id: VAL-6, name: "Ease of citizen involvement" }
+
+goals:
+  - id: SPC-GOAL-1
+    title: "Lead global space science, discovery, and solar system exploration"
+    description: "Increase EU space science funding, advance astrophysics, astrobiology, and SETI, and establish Europe as an equal partner in human and robotic Moon, Mars, ocean-world, ice-giant, and interstellar exploration."
+    serves: [VAL-3, VAL-4, VAL-6]
+    source_ref: "Space Policy, pp. 12, 15-19, 29-36"
+
+  - id: SPC-GOAL-2
+    title: "Ensure orbital sustainability and minimize space environmental impact"
+    description: "Prevent Kessler syndrome through binding international space traffic management, debris mitigation, active removal, dark-sky assessments, and Life Cycle Assessments across the space sector."
+    serves: [VAL-3, VAL-4]
+    source_ref: "Space Policy, pp. 12, 20-24"
+
+  - id: SPC-GOAL-3
+    title: "Secure autonomous, sustainable, and cost-effective European space transportation"
+    description: "Develop reusable launchers, continental European spaceports, autonomous crewed launch systems, and advanced in-space propulsion and nuclear/solar power technologies."
+    serves: [VAL-2, VAL-3]
+    source_ref: "Space Policy, pp. 12, 25-28"
+
+  - id: SPC-GOAL-4
+    title: "Deliver space-based public goods, innovation, and equitable commercialisation"
+    description: "Leverage Galileo, Copernicus, telecommunications, and space health systems to fight climate change and pandemics, while fostering technology spin-offs and balanced public-private commercialisation."
+    serves: [VAL-3, VAL-4, VAL-6]
+    source_ref: "Space Policy, pp. 13-14, 37-45"
+
+  - id: SPC-GOAL-5
+    title: "Protect European space infrastructure, uphold peaceful outer space, and establish planetary defence"
+    description: "Strengthen EU space situational awareness and C4ISR, oppose space weaponisation via international treaties, and build an active global asteroid warning and deflection system."
+    serves: [VAL-1, VAL-2, VAL-3]
+    source_ref: "Space Policy, pp. 46-48"
+
+  - id: SPC-GOAL-6
+    title: "Enable sustainable advanced space exploitation for energy and material needs"
+    description: "Develop space mining, In-Situ Resource Utilisation (ISRU), Space-Based Solar Power (SBSP), and Helium-3 fusion under an egalitarian international legal regime."
+    serves: [VAL-3, VAL-4]
+    source_ref: "Space Policy, pp. 10, 49-54"
+
+  - id: SPC-GOAL-7
+    title: "Integrate European space governance and establish international regulatory frameworks"
+    description: "Consolidate ESA and EUSPA into an EU-led Space Agency, reform geo-return, boost space funding to 1/10th of defence spending, and champion UN-level ISA and IRA bodies."
+    serves: [VAL-1, VAL-2, VAL-3, VAL-4]
+    source_ref: "Space Policy, pp. 12, 55-61"
+
+  - id: SPC-GOAL-8
+    title: "Expand space education, STEM diversity, and citizen outreach"
+    description: "Embed space studies across all educational levels, close the gender gap in STEM, and connect citizens with European space achievements via cultural outreach and an ESA Museum."
+    serves: [VAL-5, VAL-6]
+    source_ref: "Space Policy, pp. 13, 15, 62-63"
+
+hypotheses:
+  - id: SPC-HYP-1
+    status: explicit
+    claim: "Increasing EU-level space science funding and empowering ESA as a direct funding agency overcomes national budget limits, risk aversion, and political volatility, keeping Europe at the forefront of scientific discovery."
+    assumptions:
+      - "EU-level coordination avoids duplicating national research programmes and sustains multi-decade mission timelines."
+    effects:
+      - target: SPC-GOAL-1
+        direction: "+help"
+        falsified_if: "Centralised ESA/EU funding becomes overly bureaucratic or crowds out agile national research teams."
+      - target: VAL-3
+        direction: "+help"
+    source_ref: "Space Policy, p. 16"
+
+  - id: SPC-HYP-2
+    status: explicit
+    claim: "Without binding international traffic management, mandatory decommissioning, and active debris removal, exponential spacecraft growth will trigger a cascading Kessler syndrome that destroys critical orbital infrastructure."
+    assumptions:
+      - "Voluntary guidelines alone fail to alter commercial and military launch/disposal behaviour."
+    effects:
+      - target: SPC-GOAL-2
+        direction: "+help"
+        falsified_if: "Voluntary industry ratings and national licensing alone stabilize orbital debris growth without binding treaties."
+      - target: SPC-GOAL-4
+        direction: "+help"
+    source_ref: "Space Policy, pp. 6, 20-21"
+
+  - id: SPC-HYP-3
+    status: explicit
+    claim: "Developing reusable launchers, continental spaceports, and crewed systems via public-private partnerships and X Prize-style competitions will cut launch costs, attract venture capital, and secure European strategic autonomy."
+    assumptions:
+      - "European private actors can scale competitively if anchored by government demand and shared R&D."
+    effects:
+      - target: SPC-GOAL-3
+        direction: "+help"
+        falsified_if: "Non-equatorial continental spaceports or fragmented PPP procurement fail to achieve cost parity with US/Chinese launchers."
+      - target: VAL-3
+        direction: "+help"
+    source_ref: "Space Policy, pp. 25-26"
+
+  - id: SPC-HYP-4
+    status: explicit
+    claim: "Moon and Mars exploration, terraforming research, and microgravity habitats generate dual-use technological spillovers—such as CO2 scrubbing, desert agriculture, and biomedical breakthroughs—that help solve Earth's climate and health crises."
+    assumptions:
+      - "Non-space industries actively partner with space agencies to commercialise and adapt space-derived technologies."
+    effects:
+      - target: SPC-GOAL-1
+        direction: "+help"
+      - target: SPC-GOAL-4
+        direction: "+help"
+        falsified_if: "Space exploration technologies remain too costly or specialized to transfer to terrestrial climate and health sectors."
+    source_ref: "Space Policy, pp. 5-6, 10, 31-32"
+
+  - id: SPC-HYP-5
+    status: explicit
+    claim: "Government leadership in high-risk space infrastructure (Copernicus, Galileo, public health warning systems) combined with targeted commercialisation yields a 3-4x economic return and broad societal benefits."
+    assumptions:
+      - "Open-access data platforms and business incubators enable SMEs to build viable downstream services."
+    effects:
+      - target: SPC-GOAL-4
+        direction: "+help"
+        falsified_if: "Downstream SMEs fail to monetise open Copernicus/Galileo data or public agencies fail to adopt space-derived tools."
+      - target: VAL-4
+        direction: "+help"
+    source_ref: "Space Policy, pp. 4, 14, 37, 42-43"
+
+  - id: SPC-HYP-6
+    status: inferred
+    claim: "Relaxing Outer Space Treaty nuclear restrictions solely for peaceful pulsed propulsion and asteroid deflection will accelerate planetary defence and deep-space transit without triggering orbital weaponisation."
+    assumptions:
+      - "International verification regimes can credibly distinguish peaceful nuclear propulsion/deflection systems from space weapons."
+    effects:
+      - target: SPC-GOAL-5
+        direction: "+help"
+      - target: SPC-GOAL-3
+        direction: "+help"
+      - target: VAL-4
+        direction: "-hurt"
+        falsified_if: "Dual-use nuclear propulsion programmes are perceived as covert space weapons, undermining PAROS and OST compliance."
+    source_ref: "Space Policy, pp. 47-48"
+
+  - id: SPC-HYP-7
+    status: explicit
+    claim: "Asteroid mining, In-Situ Resource Utilisation (ISRU), Space-Based Solar Power (SBSP), and lunar/outer-planet Helium-3 fusion can supply clean energy and rare-earth materials with a lower ecological footprint than terrestrial extraction."
+    assumptions:
+      - "Launch costs drop sufficiently and international law provides investment certainty without creating corporate monopolies."
+    effects:
+      - target: SPC-GOAL-6
+        direction: "+help"
+        falsified_if: "High launch/orbital-assembly energy costs or unresolved legal disputes render SBSP and asteroid mining economically or ecologically unviable."
+    source_ref: "Space Policy, pp. 10, 49-53"
+
+  - id: SPC-HYP-8
+    status: explicit
+    claim: "Consolidating ESA and EUSPA into an EU-led Space Agency, reforming ESA's geo-return Industrial Return Coefficient, and tying space funding to at least 1/10th of defence spending will eliminate inefficiencies and match NASA/CNSA ambition."
+    assumptions:
+      - "Staggered geo-return reform preserves political buy-in from smaller Member States, and special agreements retain non-EU ESA partners."
+    effects:
+      - target: SPC-GOAL-7
+        direction: "+help"
+      - target: VAL-3
+        direction: "+help"
+        falsified_if: "EU political oversight exposes multi-decade missions to short-term electoral cycles or alienates UK/Norway/Switzerland/Canada."
+      - target: VAL-1
+        direction: "+help"
+    source_ref: "Space Policy, pp. 55-58, 60"
+
+  - id: SPC-HYP-9
+    status: inferred
+    claim: "Integrating space studies into school curricula, addressing female underrepresentation in STEM, and establishing an ESA Museum will overcome low public awareness and build durable democratic support for space budgets."
+    assumptions:
+      - "Interactive cultural and educational outreach translates abstract space missions into tangible civic value."
+    effects:
+      - target: SPC-GOAL-8
+        direction: "+help"
+        falsified_if: "Outreach initiatives fail to measurably increase public awareness of ESA/EU space programmes or female STEM enrolment."
+      - target: VAL-6
+        direction: "+help"
+    source_ref: "Space Policy, pp. 15, 62-63"
+
+policies:
+  - id: SPC-POL-1
+    title: "Boost astrophysics, exoplanet, and sample-return missions"
+    action: "Increase EU funding for astrophysics, exoplanet research, and sample-return missions, and empower ESA as a direct funding agency for Member States' space research and cultural projects."
+    implements: [SPC-HYP-1]
+    source_ref: "Space Policy, pp. 16, 19"
+
+  - id: SPC-POL-2
+    title: "Create an ESA SETI division and long-term search plan"
+    action: "Establish a dedicated ESA division for Search for Extraterrestrial Intelligence (SETI) research and develop a long-term comprehensive plan with partner space agencies and the scientific community."
+    targets: [SPC-GOAL-1]
+    source_ref: "Space Policy, pp. 18-19"
+
+  - id: SPC-POL-3
+    title: "Embed astrophysics, astrobiology, and SETI in EU school curricula"
+    action: "Include astrophysics and astrobiology sciences, including SETI research, in school curricula across all EU Member States."
+    implements: [SPC-HYP-9]
+    cross_refs: ["MoP Smart State: Curriculum reform"]
+    source_ref: "Space Policy, pp. 18-19"
+
+  - id: SPC-POL-4
+    title: "Spearhead an international space traffic and debris-removal body"
+    action: "Lead the creation of an independent international body with 'Space tugs' and an analytics centre for object tracking/cataloguing, sustainable orbit allocation, a Space Code of Conduct, and mandatory collision-avoidance/de-orbiting design."
+    implements: [SPC-HYP-2]
+    source_ref: "Space Policy, pp. 20-21, 23"
+
+  - id: SPC-POL-5
+    title: "Fund Clean Space & operational large-debris removal by 2030"
+    action: "Increase financial support for the ESA Clean Space initiative and debris-mitigation projects aiming to deploy an operational direct removal system for large space debris before 2030."
+    implements: [SPC-HYP-2]
+    source_ref: "Space Policy, pp. 21, 23"
+
+  - id: SPC-POL-6
+    title: "Mandate public/private decommissioning, ETS-style penalties & UN Space Treaty"
+    action: "Require debris mitigation and mandatory decommissioning in all public space activities and EU/national laws, penalise non-conforming private operators via fines/grant conditions, explore ETS-style monetary penalties, use trade sanctions, set ICAO/EASA collision-avoidance rules, and push for a binding UN Space Treaty."
+    implements: [SPC-HYP-2]
+    cross_refs: ["MoP Global Balance: Emission Trading System & trade sanctions"]
+    source_ref: "Space Policy, pp. 21, 23-24"
+
+  - id: SPC-POL-7
+    title: "Raise public and political awareness of space debris risks"
+    action: "Run awareness campaigns on the space debris threat to empower European citizens and political and economic leaders."
+    targets: [SPC-GOAL-2, SPC-GOAL-8]
+    cross_refs: ["MoP Citizen Empowerment: Civic awareness"]
+    source_ref: "Space Policy, pp. 21-22, 24"
+
+  - id: SPC-POL-8
+    title: "Enforce satellite luminosity contamination assessments"
+    action: "Perform luminosity contamination assessments for European space missions and enforce dark-sky regulations in EU and national law following astronomy community recommendations."
+    targets: [SPC-GOAL-2]
+    tensions:
+      - status: explicit
+        target: "Mega-constellation connectivity & global internet"
+        severity: "Moderate"
+        resolution: "Balance mega-constellation deployment with mandatory dark-sky assessments and regulatory compliance."
+    source_ref: "Space Policy, pp. 22, 24"
+
+  - id: SPC-POL-9
+    title: "Mandate operator liability and Life Cycle Assessments (LCA)"
+    action: "Enact EU and national legislation modelled on the French Space Operations Act making operators responsible for preventing risks to humans and the environment, backed by Life Cycle Assessments (LCA)."
+    targets: [SPC-GOAL-2]
+    cross_refs: ["MoP Global Balance: Eco-design & environmental accountability"]
+    source_ref: "Space Policy, pp. 22, 24"
+
+  - id: SPC-POL-10
+    title: "European roadmap for reusable launchers via PPPs"
+    action: "Implement a coordinated European roadmap to develop fully reusable and sustainable launchers across all payload segments (heavy and small dedicated) via public-private partnerships that hand operations to private companies."
+    implements: [SPC-HYP-3]
+    cross_refs: ["MoP Economic Renaissance: Industrial competitiveness"]
+    source_ref: "Space Policy, pp. 25-28"
+
+  - id: SPC-POL-11
+    title: "Develop an autonomous European crewed launch system"
+    action: "Develop a European crewed launch system to guarantee strategic autonomy, support human spaceflight, and enable participation in future intercontinental suborbital travel."
+    implements: [SPC-HYP-3]
+    source_ref: "Space Policy, pp. 26, 28"
+
+  - id: SPC-POL-12
+    title: "Launch European X Prize-style space competitions"
+    action: "Introduce European competitions with milestone-based rewards for innovative launch and exploration technologies to attract venture capital and spur spillover innovation."
+    implements: [SPC-HYP-3]
+    cross_refs: ["MoP Economic Renaissance: Venture capital & innovation"]
+    source_ref: "Space Policy, pp. 26, 28, 44"
+
+  - id: SPC-POL-13
+    title: "Research and price space transportation environmental impacts"
+    action: "Support research on the environmental impact of space transportation (ozone depletion, mesospheric/stratospheric clouds, global warming, toxicity, upper-stage debris) and include space transportation in carbon pricing aligned with 1.5°C goals."
+    targets: [SPC-GOAL-2, SPC-GOAL-3]
+    cross_refs: ["MoP Global Balance: Carbon pricing & 1.5°C target"]
+    tensions:
+      - status: inferred
+        target: "Rapid launch & suborbital travel market growth"
+        severity: "Moderate"
+        resolution: "Require lifecycle assessments and carbon pricing before suborbital and launch markets fully mature."
+    source_ref: "Space Policy, pp. 25, 28"
+
+  - id: SPC-POL-14
+    title: "Invest in unconventional launch concepts & continental spaceports"
+    action: "Invest with international partners in unconventional launch concepts (skyhooks, orbital airships, magnetically assisted launches, space elevators) and construct spaceports in continental Europe for all launcher sectors."
+    implements: [SPC-HYP-3]
+    source_ref: "Space Policy, pp. 25-26, 28"
+
+  - id: SPC-POL-15
+    title: "Advance electric propulsion, solar sailing, RTGs & novel propulsion directorate"
+    action: "Devise a flagship mission using electric propulsion and solar sailing, deploy Americium-241 RTGs for deep-space missions, and establish a European advanced propulsion concepts directorate for feasibility studies on fusion propulsion, spaceborne nuclear reactors, Mach effect thrusters, and Alcubierre drives."
+    targets: [SPC-GOAL-3]
+    tensions:
+      - status: explicit
+        target: "Nuclear safety & Outer Space Treaty restrictions"
+        severity: "High"
+        resolution: "Reuse reprocessed nuclear waste (Americium-241) for RTGs and restrict novel nuclear concepts to feasibility studies and peaceful deep-space exploration."
+    source_ref: "Space Policy, pp. 26-28"
+
+  - id: SPC-POL-16
+    title: "Equal partnership in Moon/Mars exploration & 2040 Mars outpost"
+    action: "Support ambitious Moon and Mars exploration concepts with the EU as an equal international partner, pushing for an international Mars programme culminating in a permanent research outpost by 2040 and placing European astronauts on the Moon and Mars."
+    implements: [SPC-HYP-4]
+    source_ref: "Space Policy, pp. 30-34"
+
+  - id: SPC-POL-17
+    title: "Bridge non-space industries to build orbital production modules"
+    action: "Connect non-space industries (pharmaceuticals, fluids, energy, manufacturing, telecoms) with the space sector to build in-orbit large-scale production modules for Earth and space benefits, transitioning beyond European ISS activities."
+    implements: [SPC-HYP-4]
+    cross_refs: ["MoP Economic Renaissance: Industrial spillover"]
+    source_ref: "Space Policy, pp. 29, 34-35"
+
+  - id: SPC-POL-18
+    title: "Evolve Orion ESM and EL3 into independent cislunar/lunar access"
+    action: "Evolve the Orion European Service Module (ESM) and European Large Logistic Lander (EL3) plans into an independent European capability for cislunar space and lunar surface access, supporting surface industries."
+    targets: [SPC-GOAL-1, SPC-GOAL-3]
+    source_ref: "Space Policy, pp. 29, 35"
+
+  - id: SPC-POL-19
+    title: "Balance human spaceflight strategic autonomy, commercialisation & global openness"
+    action: "Guarantee European strategic autonomy in crew access and robotic Moon/Mars exploration while ensuring compatibility with Artemis/LEO commercialisation, opening non-critical-path elements to developing countries, and ensuring fair global distribution of commercial space station returns."
+    targets: [SPC-GOAL-1, SPC-GOAL-4]
+    contested_contradictions:
+      - status: inferred
+        claimed_conflict: "European strategic autonomy vs. US-led Artemis interdependence"
+        argument: "Building independent European crewed launchers and cislunar access duplicates US Artemis capabilities, whereas relying on US systems undermines European sovereignty."
+        response_type: "scope_split"
+        response: "Maintain European ownership on critical-path infrastructure (ESM, EL3, crewed launcher) with technical compatibility for safety redundancy, while opening non-critical elements to global partners."
+    source_ref: "Space Policy, pp. 29-30, 35"
+
+  - id: SPC-POL-20
+    title: "Research radiation protection and microgravity health on the Moon"
+    action: "Increase European research into effective radiation protection and survival in microgravity (bone decalcification, muscle atrophy), using the lunar surface as a close-to-Earth testbed."
+    implements: [SPC-HYP-4]
+    source_ref: "Space Policy, p. 35"
+
+  - id: SPC-POL-21
+    title: "Explore ocean worlds, Uranus/Neptune ice giants & interstellar roadmap"
+    action: "Implement an ambitious agenda for robotic exploration of solar system ocean worlds' interior oceans, conduct a European flagship mission to Uranus and Neptune, and plan a technological roadmap for robotic interstellar probes to Proxima Centauri."
+    targets: [SPC-GOAL-1]
+    source_ref: "Space Policy, pp. 33, 35"
+
+  - id: SPC-POL-22
+    title: "Commercialise LEO stations, build Lunar Gateway & study large space settlements"
+    action: "Support commercialisation of low Earth orbit space stations, step up European development/manufacturing/operation of the Lunar Gateway, and fund a technology roadmap and demonstrators for future large space settlements (O'Neill cylinders)."
+    targets: [SPC-GOAL-1, SPC-GOAL-4]
+    source_ref: "Space Policy, pp. 33-36"
+
+  - id: SPC-POL-23
+    title: "Protect ITU radio frequencies for astronomy/SETI & expand GNSS navigation"
+    action: "Push the International Telecommunication Union (ITU) to guarantee temporary and permanent frequency allocations for radio astronomy and SETI, explore LEO augmentation for European GNSS (Galileo), and promote European lunar and Martian navigation systems."
+    targets: [SPC-GOAL-1, SPC-GOAL-4]
+    source_ref: "Space Policy, pp. 37-38, 43"
+
+  - id: SPC-POL-24
+    title: "Strengthen Copernicus Earth observation & accelerate GHG verification"
+    action: "Support EU Earth observation and Copernicus leadership in monitoring atmosphere, oceans, and environment, and accelerate an observation-based greenhouse gas monitoring and verification system (e.g. CO2M) for the energy transition and stricter ETS."
+    implements: [SPC-HYP-5]
+    cross_refs: ["MoP Global Balance: Paris Agreement & ETS verification"]
+    source_ref: "Space Policy, pp. 38-39, 43-44"
+
+  - id: SPC-POL-25
+    title: "Expand space incubators, Copernicus public apps & privacy safeguards"
+    action: "Increase European space business incubators aligned with long-term roadmaps, incentivise Copernicus data use by developing public-sector applications, and embed strong citizen privacy and data protection safeguards in downstream Earth observation services."
+    implements: [SPC-HYP-5]
+    cross_refs: ["MoP Smart State: Open data & privacy protection"]
+    tensions:
+      - status: explicit
+        target: "Citizen Privacy & Data Protection"
+        severity: "High"
+        resolution: "Explicitly noted in text (p. 40): pair commercial downstream EO/Copernicus expansion with clear EU privacy and data-protection safeguards."
+    source_ref: "Space Policy, pp. 40, 44"
+
+  - id: SPC-POL-26
+    title: "Deploy space-based public health and pandemic warning systems"
+    action: "Expand Earth observation, GIS, GNSS, 5G, and zero-emission unmanned aviation to link space data with public health institutions globally for disease outbreak tracking, supply-chain routing, and pandemic prevention."
+    implements: [SPC-HYP-4, SPC-HYP-5]
+    cross_refs: ["MoP Social Equality: Public health resilience"]
+    source_ref: "Space Policy, pp. 40-41, 44"
+
+  - id: SPC-POL-27
+    title: "Ensure exploration-led public investment & balanced commercialisation"
+    action: "Ensure government space investment is justified by exploration and R&D rather than short-term financial return alone, promote public-private balance with active competition, prevent perpetual monopolies, run non-space industry outreach, and foster responsible international commercialisation partnerships."
+    implements: [SPC-HYP-5]
+    cross_refs: ["MoP Economic Renaissance: Competition & anti-monopoly"]
+    source_ref: "Space Policy, pp. 42-45"
+
+  - id: SPC-POL-28
+    title: "Enhance EU Space Situational Awareness (SSA) and C4ISR"
+    action: "Enhance EU Space Situational Awareness (SSA) and C4ISR capabilities using optical, radar, and space-deployable analysis infrastructure to protect critical EU assets in space and on Earth."
+    targets: [SPC-GOAL-5]
+    cross_refs: ["MoP EU Reform: Security & defence"]
+    source_ref: "Space Policy, pp. 46, 48"
+
+  - id: SPC-POL-29
+    title: "Deploy common EU space defence systems toward CSDP"
+    action: "Develop and deploy common European space defence systems as a milestone toward a Common Security and Defence Policy (CSDP) that fosters internal military cooperation and strengthens the EU globally."
+    targets: [SPC-GOAL-5]
+    cross_refs: ["MoP EU Reform: Common Security and Defence Policy"]
+    tensions:
+      - status: explicit
+        target: "Demilitarisation of Outer Space (PAROS)"
+        severity: "High"
+        resolution: "Confine EU space defence to infrastructure protection and situational awareness while banning debris-creating weapons tests and advocating demilitarisation treaties."
+    source_ref: "Space Policy, pp. 46-48"
+
+  - id: SPC-POL-30
+    title: "Oppose space weaponisation, back PAROS & sanction weapons testers"
+    action: "Strongly oppose the weaponisation of space, urge EU/UN adoption of demilitarisation treaties (PAROS, Space Preservation Treaty), ban debris-generating weapons tests, and sanction foreign nations that test or deploy space weapons."
+    targets: [SPC-GOAL-5, SPC-GOAL-2]
+    cross_refs: ["MoP Global Balance: Peace & international law"]
+    source_ref: "Space Policy, pp. 46-48"
+
+  - id: SPC-POL-31
+    title: "Reassess Outer Space Treaty for peaceful nuclear propulsion & asteroid defence"
+    action: "Push for a reassessment of the 1967 Outer Space Treaty to permit nuclear technologies in space strictly for peaceful advanced propulsion concepts and asteroid deflection systems."
+    implements: [SPC-HYP-6]
+    contested_contradictions:
+      - status: inferred
+        claimed_conflict: "Nuclear-powered propulsion/deflection vs. non-militarisation of space"
+        argument: "Relaxing Outer Space Treaty restrictions on nuclear technologies in space risks normalising dual-use military nuclear capabilities in orbit."
+        response_type: "condition_gate"
+        response: "Restrict OST reassessment strictly to peaceful deep-space propulsion and planetary defence, paired with binding bans on orbital weapons testing and PAROS ratification."
+    source_ref: "Space Policy, pp. 47-48"
+
+  - id: SPC-POL-32
+    title: "Build a European active asteroid defence & global warning network"
+    action: "Implement a European concept for an active asteroid defence system and push for a global agreement on an international asteroid early-warning network and deflection strategy."
+    targets: [SPC-GOAL-5]
+    source_ref: "Space Policy, p. 48"
+
+  - id: SPC-POL-33
+    title: "Incentivise space mining, ISRU & asteroid-capture demonstrators"
+    action: "Incentivise technologies for space mining and asteroid capture for economic and planetary defence purposes, and encourage Member States and start-ups to launch Moon and asteroid demonstrator missions for ISRU."
+    implements: [SPC-HYP-7]
+    source_ref: "Space Policy, pp. 49-51, 53"
+
+  - id: SPC-POL-34
+    title: "Establish UN space-resources regime, harmonise EU ISRU law & interim trade pacts"
+    action: "Set up an EU working group for a UN space-resources regime with fair redistribution to lower-income countries and monopoly prevention, harmonise EU Member State ISRU laws, advocate a UNCLOS-style UN adjudicative register, and use interim trade agreements to guarantee commercial patent certainty."
+    implements: [SPC-HYP-7]
+    tensions:
+      - status: explicit
+        target: "Multilateral UN space governance"
+        severity: "Moderate"
+        resolution: "Use bilateral trade agreements only as an interim bridge in the absence of a UN treaty while actively building the UN adjudicative body."
+    contested_contradictions:
+      - status: explicit
+        claimed_conflict: "Commercial resource extraction vs. OST non-appropriation principle"
+        argument: "Granting private companies exclusive mining patents or Artemis-style safety zones risks creating de facto property rights and corporate monopolies over celestial bodies."
+        response_type: "condition_gate"
+        response: "Distinguish resource utilisation from national territorial appropriation, prohibit perpetual monopolies, and pair commercial certainty with a UN redistribution mechanism for developing nations."
+    source_ref: "Space Policy, pp. 49-51, 53"
+
+  - id: SPC-POL-35
+    title: "Create a Space-Based Solar Power (SBSP) roadmap and start-up fund"
+    action: "Promote Space-Based Solar Power (SBSP) via a European technology roadmap and targeted investments in European space-energy start-ups."
+    implements: [SPC-HYP-7]
+    cross_refs: ["MoP Global Balance: Clean energy & SDGs", "MoP Social Equality: Energy access"]
+    source_ref: "Space Policy, pp. 52, 54"
+
+  - id: SPC-POL-36
+    title: "Advance Helium-3 aneutronic nuclear fusion for energy and propulsion"
+    action: "Push the development of nuclear fusion—especially Helium-3 aneutronic fusion—to supply clean terrestrial energy and enable advanced fusion propulsion across the solar system."
+    implements: [SPC-HYP-7]
+    source_ref: "Space Policy, pp. 52-54"
+
+  - id: SPC-POL-37
+    title: "Use EU trade agreements to enforce space sustainability"
+    action: "Use Europe's trade agreements with third countries to ensure the implementation and enforcement of sustainable policies, practices, and debris-mitigation incentives for space access, exploration, and exploitation."
+    implements: [SPC-HYP-2]
+    cross_refs: ["MoP Global Balance: Trade sustainability clauses"]
+    source_ref: "Space Policy, p. 60"
+
+  - id: SPC-POL-38
+    title: "Benchmark European space spending to at least 1/10th of defence expenditure"
+    action: "Increase expenditure on European space programmes and organisations to at least one tenth of EU Member States' defence expenditure (~0.14% EU GDP / EUR 22.34B) to match NASA and CNSA ambition."
+    implements: [SPC-HYP-8]
+    contested_contradictions:
+      - status: inferred
+        claimed_conflict: "Defence-linked space budgeting vs. peaceful civilian space identity"
+        argument: "Benchmarking space budgets to 10% of military spending could blur the boundary between civilian science and military space programmes."
+        response_type: "principle_priority"
+        response: "Uses defence expenditure solely as a fiscal benchmark to close the 4x funding gap with NASA while keeping civilian exploration distinct and opposing space weaponisation."
+    source_ref: "Space Policy, pp. 55, 60"
+
+  - id: SPC-POL-39
+    title: "Create an EU-led Space Agency encompassing ESA and EUSPA"
+    action: "Push for a European Union-led Space Agency encompassing current ESA and EUSPA activities under wider EU oversight and long-term policy objectives, guaranteeing special partnership agreements for non-EU ESA members (Norway, Canada, Switzerland, UK) and local/national subsidiarity."
+    implements: [SPC-HYP-8]
+    cross_refs: ["MoP EU Reform: Institutional integration"]
+    tensions:
+      - status: explicit
+        target: "Non-EU ESA partners & mission insulation from electoral cycles (VAL-2)"
+        severity: "Moderate"
+        resolution: "Explicitly addressed in text (pp. 56-57): retain non-EU ESA members via special partnership agreements and preserve local/national subsidiarity."
+    source_ref: "Space Policy, pp. 56-57, 60"
+
+  - id: SPC-POL-40
+    title: "Progressively reform ESA's Industrial Return Coefficient (geo-return)"
+    action: "Progressively revise the Industrial Return Coefficient (geo-return) through staggered reform to increase market competitiveness and innovation in commercial sub-sectors while giving Member States' industries time to adapt."
+    implements: [SPC-HYP-8]
+    tensions:
+      - status: explicit
+        target: "Smaller Member States' high-tech industrial fairness"
+        severity: "Moderate"
+        resolution: "Explicitly addressed in text (p. 58): stagger reform in commercial sub-sectors while preserving geo-return principles for science, exploration, and human spaceflight."
+    source_ref: "Space Policy, pp. 57-58, 60-61"
+
+  - id: SPC-POL-41
+    title: "Champion an International Regulatory Agency (IRA) and International Space Agency (ISA)"
+    action: "Push for an International Regulatory Agency (IRA, ICAO/ITLOS-style) for on-orbit servicing, rendezvous, debris de-orbiting, traffic management, suborbital safety, and technical standards, alongside an operational UN-linked International Space Agency (ISA) to democratise space for non-spacefaring nations."
+    implements: [SPC-HYP-2]
+    targets: [SPC-GOAL-7]
+    cross_refs: ["MoP Global Balance: Multilateral governance"]
+    source_ref: "Space Policy, pp. 58-61"
+
+  - id: SPC-POL-42
+    title: "Embed affordable space studies across all educational levels"
+    action: "Include affordable space studies (space science, engineering, applications, and interdisciplinary synergies) across all educational levels and non-space curricula in Member States."
+    implements: [SPC-HYP-9]
+    cross_refs: ["MoP Smart State: Education", "MoP Citizen Empowerment: Civic outreach"]
+    source_ref: "Space Policy, pp. 62-63"
+
+  - id: SPC-POL-43
+    title: "Close the gender gap in space studies and STEM"
+    action: "Address the lack of female students in space-related studies and STEM subjects and raise female students' awareness of space professions to motivate participation."
+    implements: [SPC-HYP-9]
+    cross_refs: ["MoP Social Equality: Gender equality in STEM"]
+    source_ref: "Space Policy, pp. 14, 63"
+
+  - id: SPC-POL-44
+    title: "Foster ESA-arts/film cooperation and establish an official ESA Museum"
+    action: "Promote cooperation and filming incentives between ESA and European artists/film industry, and establish an official ESA Museum dedicated to European space history housing ESA's archives (Fiesole, Italy)."
+    implements: [SPC-HYP-9]
+    cross_refs: ["MoP Citizen Empowerment: European cultural sphere"]
+    source_ref: "Space Policy, pp. 62-63"

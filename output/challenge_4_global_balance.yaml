@@ -1,0 +1,614 @@
+challenge:
+  id: CH-4
+  name: "Global Balance"
+  source_doc: "Volt's Mapping of Policies, Edition 9.0 (Challenge 4)"
+  mutable_by_chapters: true
+
+values:
+  - { id: VAL-1, name: "Democracy" }
+  - { id: VAL-2, name: "Subsidiarity" }
+  - { id: VAL-3, name: "Efficiency" }
+  - { id: VAL-4, name: "Transparency" }
+  - { id: VAL-5, name: "Clarity" }
+  - { id: VAL-6, name: "Ease of citizen involvement" }
+
+goals:
+  - id: CH4-GOAL-1
+    title: "Transition Europe to a circular, low-plastic economy"
+    description: "Replace the linear exploit-create-waste model with longevity, renewability, dematerialisation, harmonised recycling and EPR, and reduced plastic dependence."
+    serves: [VAL-3, VAL-4, VAL-6]
+    source_ref: "MoP 9.0 CH-4, pp. 4-6"
+
+  - id: CH4-GOAL-2
+    title: "Establish sustainable farming and eliminate food waste"
+    description: "Reform agricultural subsidies toward sustainability, close nutrient cycles, adopt precision and low-pesticide techniques, improve livestock welfare, and ban distribution-sector food waste."
+    serves: [VAL-3, VAL-4]
+    source_ref: "MoP 9.0 CH-4, pp. 7-9"
+
+  - id: CH4-GOAL-3
+    title: "Implement a holistic, participatory EU Common Food Policy"
+    description: "Break Commission policy silos via a FOOD Directorate, support farmer livelihoods, guarantee healthy food access for all, cut food-system emissions, harmonise food labelling, and scale citizen-led food initiatives."
+    serves: [VAL-3, VAL-4, VAL-6, VAL-2]
+    source_ref: "MoP 9.0 CH-4, pp. 9-15"
+
+  - id: CH4-GOAL-4
+    title: "Uphold animal welfare and the Five Freedoms"
+    description: "Recognise animals as sentient beings, enforce ethical pet breeding and traceability, curb routine veterinary antibiotics, mandate stunning at slaughter, end bullfighting and wild-animal entertainment, and regulate live transport and hunting."
+    serves: [VAL-4, VAL-3]
+    source_ref: "MoP 9.0 CH-4, pp. 15-19"
+
+  - id: CH4-GOAL-5
+    title: "Prevent pollution and halt biodiversity loss"
+    description: "Reduce air, water, and soil contaminants through material reuse, sustainable transport and road policies, agricultural habitat corridors, and urban biodiversity measures."
+    serves: [VAL-3, VAL-6]
+    source_ref: "MoP 9.0 CH-4, pp. 19-20"
+
+  - id: CH4-GOAL-6
+    title: "Build a humane, unified EU asylum and refugee system"
+    description: "Reform the Dublin Regulation with fair EU-wide distribution, speed up asylum procedures with day-one labour market access and integration support, end inhumane detention, recognise climate refugees, end statelessness, and establish international humanitarian corridors and hubs."
+    serves: [VAL-1, VAL-3, VAL-4]
+    source_ref: "MoP 9.0 CH-4, pp. 21-27, 30-32"
+
+  - id: CH4-GOAL-7
+    title: "Enable fair, mutually beneficial economic migration"
+    description: "Facilitate circular temporary labour mobility and transparent permanent pathways that balance Sending and Receiving State labour needs, protect migrant rights, and uphold irregular migrants' fundamental rights."
+    serves: [VAL-3, VAL-4, VAL-5]
+    source_ref: "MoP 9.0 CH-4, pp. 27-30"
+
+  - id: CH4-GOAL-8
+    title: "Align EU development cooperation with the 2030 SDGs"
+    description: "Synchronise EU and Member State aid programming, leverage blended and results-based finance, strengthen partner domestic tax systems, and support climate adaptation."
+    serves: [VAL-3, VAL-4, VAL-2]
+    source_ref: "MoP 9.0 CH-4, pp. 33-35"
+
+  - id: CH4-GOAL-9
+    title: "Promote rules-based, fair, and sustainable international trade"
+    description: "Support multilateral WTO-led trade, enforce supply-chain human rights and environmental due diligence, reform investor courts, eliminate agricultural export subsidies, and advance a Trade-and-Aid agenda."
+    serves: [VAL-1, VAL-3, VAL-4]
+    source_ref: "MoP 9.0 CH-4, pp. 35-39"
+
+hypotheses:
+  - id: CH4-HYP-1
+    status: explicit
+    claim: "Systemic adjustments to the economic framework and empowering citizens to make day-to-day sustainable choices resolve the inherent tension between socio-economic development and ecological sustainability."
+    assumptions:
+      - "Regulatory and tax incentives shift corporate and consumer behaviour without stalling socio-economic progress."
+    effects:
+      - target: CH4-GOAL-1
+        direction: "+help"
+        falsified_if: "Circular economy incentives create excessive compliance costs or fail to reduce aggregate resource extraction."
+      - target: VAL-3
+        direction: "+help"
+    source_ref: "MoP 9.0 CH-4, p. 3"
+
+  - id: CH4-HYP-2
+    status: explicit
+    claim: "Consumer awareness of circular economy principles and supply chains, supported by circular eco-labels and sharing economies, enables conscientious consumerism against corruption, inhumane working conditions, and environmental destruction."
+    assumptions:
+      - "Eco-labels remain trusted, verifiable, and free from corporate greenwashing."
+    effects:
+      - target: CH4-GOAL-1
+        direction: "+help"
+        falsified_if: "Consumers ignore eco-labels due to price sensitivity or label proliferation."
+      - target: VAL-4
+        direction: "+help"
+    source_ref: "MoP 9.0 CH-4, p. 5"
+
+  - id: CH4-HYP-3
+    status: explicit
+    claim: "Closing the agricultural nutrient cycle and minimising mineral fertilisers reduces agricultural greenhouse gas emissions (such as nitrogen oxides) while preventing groundwater nitrate pollution and phosphorus depletion."
+    assumptions:
+      - "Recovered phosphorus from sewage sludge and precision/hydroponic techniques can match conventional agricultural yields."
+    effects:
+      - target: CH4-GOAL-2
+        direction: "+help"
+        falsified_if: "Recycled nutrient inputs carry heavy-metal/microplastic contaminants or fail to scale cost-effectively."
+      - target: VAL-3
+        direction: "+help"
+    source_ref: "MoP 9.0 CH-4, p. 7"
+
+  - id: CH4-HYP-4
+    status: explicit
+    claim: "Creating a dedicated FOOD Directorate in DG AGRI or DG SANTE breaks siloed Commission policy-making and enables coherent, systemic EU food policy across biophysical and social dimensions."
+    assumptions:
+      - "A cross-cutting FOOD Directorate receives sufficient mandate and coordination authority over existing DGs."
+    effects:
+      - target: CH4-GOAL-3
+        direction: "+help"
+        falsified_if: "DG silos persist and the new directorate becomes an extra administrative layer without binding authority."
+      - target: VAL-3
+        direction: "+help"
+    source_ref: "MoP 9.0 CH-4, p. 10"
+
+  - id: CH4-HYP-5
+    status: explicit
+    claim: "Mandatory EU environmental, vegan, and vegetarian food labels plus corporate disclosure of unsustainable practices enable informed consumer choices to drive food-system sustainability."
+    assumptions:
+      - "Standardised, science-based labelling (such as NutriScore or SENS) is understood by consumers and not gamed by producers."
+    effects:
+      - target: CH4-GOAL-3
+        direction: "+help"
+        falsified_if: "Mandatory labels fail to shift purchasing habits or impose disproportionate burdens on small local producers."
+      - target: VAL-4
+        direction: "+help"
+    source_ref: "MoP 9.0 CH-4, p. 13"
+
+  - id: CH4-HYP-6
+    status: explicit
+    claim: "Allowing asylum seekers to enter the job market from day one reduces state fiscal burdens, prevents destitution, and accelerates social integration."
+    assumptions:
+      - "Language training, credential recognition, and labour-law enforcement accompany immediate job-market access."
+    effects:
+      - target: CH4-GOAL-6
+        direction: "+help"
+        falsified_if: "Day-one work access leads to informal exploitation or fuels political backlash without integration support."
+      - target: VAL-3
+        direction: "+help"
+    source_ref: "MoP 9.0 CH-4, p. 23"
+
+  - id: CH4-HYP-7
+    status: explicit
+    claim: "Establishing internationally managed migration hubs and European humanitarian corridors near conflict zones and along main routes intercepts dangerous irregular journeys, undermines human smuggling, and ensures safe, orderly asylum processing."
+    assumptions:
+      - "International organisations (not host-country governments) can maintain secure, rights-compliant hubs without becoming closed detention camps."
+    effects:
+      - target: CH4-GOAL-6
+        direction: "+help"
+        falsified_if: "Hubs become overcrowded, underfunded, or fail to deter irregular maritime crossings."
+      - target: VAL-3
+        direction: "+help"
+    source_ref: "MoP 9.0 CH-4, pp. 24-25, 30-31"
+
+  - id: CH4-HYP-8
+    status: explicit
+    claim: "Liberalising circular temporary labour mobility from developing countries generates remittances that spur Sending State development, reduces poverty-driven irregular migration, and fills Receiving State demographic and service-sector shortages."
+    assumptions:
+      - "Separate temporary visa regimes and Emergency Safeguard Mechanisms prevent brain drain and domestic wage depression."
+    effects:
+      - target: CH4-GOAL-7
+        direction: "+help"
+        falsified_if: "Temporary workers overstay visas in large numbers or face structural exploitation due to lack of residency rights."
+      - target: VAL-3
+        direction: "+help"
+    source_ref: "MoP 9.0 CH-4, p. 27"
+
+  - id: CH4-HYP-9
+    status: inferred
+    claim: "Synchronising EU and Member State aid via Joint Programming, Results-Based Financing, and domestic tax-capacity support reduces aid dependency and aligns external action with partner countries' development priorities."
+    assumptions:
+      - "Partner governments possess sufficient institutional capacity to manage results-based delivery and prevent elite capture of domestic revenues."
+    effects:
+      - target: CH4-GOAL-8
+        direction: "+help"
+        falsified_if: "Results-Based Financing penalises fragile states with weak baseline capacity, widening poverty gaps."
+      - target: VAL-3
+        direction: "+help"
+      - target: VAL-4
+        direction: "+help"
+    source_ref: "MoP 9.0 CH-4, pp. 34-35"
+
+  - id: CH4-HYP-10
+    status: inferred
+    claim: "Reforming WTO governance, enforcing binding human-rights and environmental due diligence, and shifting developing partners from Aid to Trade embeds sustainable development in global markets without sacrificing democratic public-interest regulation."
+    assumptions:
+      - "Multilateral consensus and enforceable dispute settlement can be maintained alongside binding due-diligence rules."
+    effects:
+      - target: CH4-GOAL-9
+        direction: "+help"
+        falsified_if: "Multilateral WTO paralysis prevents reform or compliance costs exclude least-developed producers from EU markets."
+      - target: VAL-1
+        direction: "+help"
+    source_ref: "MoP 9.0 CH-4, pp. 36-38"
+
+policies:
+  - id: CH4-POL-1
+    title: "Deliver on the 2030 Agenda and Sustainable Development Goals"
+    action: "Support EU legislation and initiatives that deliver on the UN 2030 Agenda and SDGs to achieve global balance."
+    implements: [CH4-HYP-1]
+    tensions:
+      - status: explicit
+        target: "Socio-economic development vs. ecological sustainability"
+        severity: "Moderate"
+        resolution: "Explicitly acknowledged in text: addressed through systemic adjustments to the economic framework and empowering citizens to make daily sustainable choices."
+    source_ref: "MoP 9.0 CH-4, p. 3"
+
+  - id: CH4-POL-2
+    title: "Circular economy incentives for SMEs and compliance rules for corporations"
+    action: "Provide SMEs developing circular goods/services with simpler uniform tax incentives and faster regulatory processes; require large corporations to adopt close-the-loop systems via ambitious regulation, enhanced IT, and digitalisation/design funds."
+    implements: [CH4-HYP-1]
+    source_ref: "MoP 9.0 CH-4, p. 4"
+
+  - id: CH4-POL-3
+    title: "Green Public Procurement for public authorities"
+    action: "Move public authorities toward sustainable consumption via Green Public Procurement, including new concepts for governmental car fleets and public-sector employee car sharing."
+    targets: [CH4-GOAL-1]
+    source_ref: "MoP 9.0 CH-4, p. 5"
+
+  - id: CH4-POL-4
+    title: "Circular economy eco-label, sharing economies, and research"
+    action: "Introduce an eco-label strictly tied to circular industrial processes, promote sharing economies, and fund scientific research on circular economy solutions."
+    implements: [CH4-HYP-2]
+    source_ref: "MoP 9.0 CH-4, p. 5"
+
+  - id: CH4-POL-5
+    title: "Fair-trade and recycling of critical raw materials"
+    action: "Ensure fair trade and foster efficient use and recycling of critical raw materials in line with the European Commission's critical raw materials list."
+    targets: [CH4-GOAL-1]
+    source_ref: "MoP 9.0 CH-4, p. 5"
+
+  - id: CH4-POL-6
+    title: "Harmonised EU recycling, waste management, and Extended Producer Responsibility"
+    action: "Implement a unified European bottle recycling system, standardised household waste regulations, best-practice integrated waste centres (e.g., West Macedonia), Extended Producer Responsibility (EPR) take-back systems, and coherent secondary raw material rules."
+    targets: [CH4-GOAL-1]
+    source_ref: "MoP 9.0 CH-4, pp. 5-6"
+
+  - id: CH4-POL-7
+    title: "EU Plastics Strategy: single-use bans, reusable mandates, and plastics tax"
+    action: "Implement the EU Plastics Strategy by funding lifecycle research and ocean/river plastic recovery, banning single-use plastic cutlery/trays/cups EU-wide and disposable packaging in public buildings, mandating reusable items at large events, and examining a plastics and packaging tax."
+    targets: [CH4-GOAL-1]
+    source_ref: "MoP 9.0 CH-4, p. 6"
+
+  - id: CH4-POL-8
+    title: "Reform agricultural subsidies toward sustainability and quality"
+    action: "Discontinue production-only agricultural subsidies favouring large producers and establish a new support system rewarding farms committed to sustainability and product quality."
+    targets: [CH4-GOAL-2]
+    contested_contradictions:
+      - status: inferred
+        claimed_conflict: "Farm income stability and food price affordability (VAL-3)"
+        argument: "Cutting production-based subsidies may reduce output or raise food prices for consumers."
+        response_type: "principle_priority"
+        response: "Redirects existing subsidy budgets toward quality, soil longevity, and small/sustainable farms rather than eliminating farm support."
+    source_ref: "MoP 9.0 CH-4, p. 7"
+
+  - id: CH4-POL-9
+    title: "Ongoing testing and evaluation of agricultural land"
+    action: "Support ongoing testing and evaluation of agricultural land to ensure farming does not deplete soils or devastate surrounding waterways."
+    targets: [CH4-GOAL-2]
+    source_ref: "MoP 9.0 CH-4, p. 7"
+
+  - id: CH4-POL-10
+    title: "Close the agricultural nutrient cycle"
+    action: "Minimise mineral fertilisers by recovering phosphorus from sewage sludge, using plant-oriented fertilisation, catch crops, and green manure, storing liquid manure surpluses as fertiliser pellets, supporting pesticide-free closed-cycle hydroponics, and replacing peat with coconut fibres and compost."
+    implements: [CH4-HYP-3]
+    source_ref: "MoP 9.0 CH-4, pp. 7-8"
+
+  - id: CH4-POL-11
+    title: "Species-appropriate livestock farming and antibiotic restrictions"
+    action: "Promote species-appropriate herd sizes, space, and playthings; ban preventive antibiotic use in livestock and restrict disease-related treatment to non-reserve human antibiotics; develop European soy and duckweed protein alternatives to imported soy."
+    targets: [CH4-GOAL-2, CH4-GOAL-4]
+    source_ref: "MoP 9.0 CH-4, p. 8"
+
+  - id: CH4-POL-12
+    title: "Precision agriculture, plant sensors, and sustainable food-tech research"
+    action: "Promote Sustainable Land Management using precision agriculture, GPS contour-elevation fields, hedges, and flower strips; incentivise individual plant-oriented fertiliser sensors; and examine risks and opportunities of cisgene gene editing and artificial meat."
+    targets: [CH4-GOAL-2]
+    contested_contradictions:
+      - status: inferred
+        claimed_conflict: "Precautionary principle and traditional agriculture"
+        argument: "Cisgene gene editing and artificial meat may raise consumer safety or traditional farming concerns."
+        response_type: "condition_gate"
+        response: "Policy explicitly frames these as research/examination items ('examine the chances and risks') to assess their contribution to sustainable agrarian reform."
+    source_ref: "MoP 9.0 CH-4, p. 8"
+
+  - id: CH4-POL-13
+    title: "Organic crop protection and robotic weed control"
+    action: "Integrate organic crop-protection knowledge into conventional cultivation and promote herbicide alternatives such as robotic mechanical weed destruction."
+    targets: [CH4-GOAL-2]
+    source_ref: "MoP 9.0 CH-4, p. 8"
+
+  - id: CH4-POL-14
+    title: "Ban distribution-sector food waste and harmonise EU anti-waste law"
+    action: "Ban food waste by supermarkets and wholesale suppliers (French/Italian/Danish/Dutch models), enact consistent EU-wide anti-waste legislation, and coordinate with local and international food-waste NGOs."
+    targets: [CH4-GOAL-2, CH4-GOAL-3]
+    source_ref: "MoP 9.0 CH-4, pp. 8-9, 11"
+
+  - id: CH4-POL-15
+    title: "Create an EU FOOD Directorate in DG AGRI or DG SANTE"
+    action: "Establish a FOOD Directorate within DG AGRI or DG SANTE to coordinate EU food policy, advance Member State actions, monitor achievements, run awareness campaigns, and stimulate research and innovation."
+    implements: [CH4-HYP-4]
+    source_ref: "MoP 9.0 CH-4, p. 10"
+
+  - id: CH4-POL-16
+    title: "Support farmer livelihoods, fair farmland access, and rural broadband"
+    action: "Prioritise land access for beginning/organic/social farmers, cut land taxes for peri-urban organic 'green belts', pass an EU directive on farmland access/succession/land registry, support regional food networks and urban farms, back the Unfair Trading Practices (UTPs) blacklist, halt biodiversity loss, and deploy rural broadband."
+    targets: [CH4-GOAL-3]
+    source_ref: "MoP 9.0 CH-4, pp. 10-11"
+
+  - id: CH4-POL-17
+    title: "Guarantee healthy food access and eliminate food deserts"
+    action: "Incentivise community fridges and neighbourhood redistribution, deploy mobile fresh-product markets to reduce food deserts, introduce Solidarity Purchase Groups for affordable fresh food, organise food donation days, and launch budget healthy-eating campaigns."
+    targets: [CH4-GOAL-3]
+    source_ref: "MoP 9.0 CH-4, pp. 11-12"
+
+  - id: CH4-POL-18
+    title: "Reduce food-system environmental impact and enable novel proteins"
+    action: "Strengthen IUU fishing enforcement, incentivise short supply chains in public procurement, research city-waste nutrient recovery, curb meat consumption, tax production/packaging/transport carbon footprints plus water and chemical usage, mitigate industrial ruminant methane, and update rules for insect-derived proteins and lab-grown 'clean meat'."
+    targets: [CH4-GOAL-3]
+    source_ref: "MoP 9.0 CH-4, pp. 12-13"
+
+  - id: CH4-POL-19
+    title: "Harmonise EU food labelling, mandatory sustainability labels, and school breakfasts"
+    action: "Harmonise food labels EU-wide while blocking simplistic traffic-light systems; research NutriScore and SENS; introduce mandatory EU vegan, vegetarian, and environmental labels with corporate disclosure of unsustainable practices; run Art. 7 Reg 1169/2011 consumer campaigns; and fund municipal school breakfasts."
+    implements: [CH4-HYP-5]
+    source_ref: "MoP 9.0 CH-4, p. 13"
+
+  - id: CH4-POL-20
+    title: "Promote healthier diets, WHO collaboration, and a sugar tax"
+    action: "Promote balanced, diversified, vegetarian, and suitable vegan options in schools, hospitals, and public facilities; collaborate with the WHO on eating-habit awareness; and introduce a sugar tax on soft drinks and sweets."
+    targets: [CH4-GOAL-3]
+    source_ref: "MoP 9.0 CH-4, p. 14"
+
+  - id: CH4-POL-21
+    title: "Advance the EU Food 2030 research and innovation agenda"
+    action: "Collaborate with experts and stakeholders on the EU Food 2030 agenda to align food science and technology with SDG 2 (Zero Hunger) and SDG 12 (Responsible Production and Consumption)."
+    targets: [CH4-GOAL-3]
+    source_ref: "MoP 9.0 CH-4, p. 14"
+
+  - id: CH4-POL-22
+    title: "Establish EU Food Lab, local food labs, and EU FOOD HUB"
+    action: "Adapt EU rules to distinguish citizen-led initiatives and start-ups from large firms; create an EU Food Lab, encourage national/local food labs (Copenhagen model) and city food councils, and launch an EU FOOD HUB (Rotterdam Food Cluster model) connecting citizens, enterprises, and investors."
+    targets: [CH4-GOAL-3]
+    source_ref: "MoP 9.0 CH-4, pp. 14-15"
+
+  - id: CH4-POL-23
+    title: "Traceable pet acquisition, shelter adoption, and compulsory microchipping"
+    action: "Promote ethical-charter online breeder platforms and regulated shelter adoption, revoke animal-keeping licences upon abuse, and support compulsory microchipping for pets."
+    targets: [CH4-GOAL-4]
+    source_ref: "MoP 9.0 CH-4, pp. 15-16"
+
+  - id: CH4-POL-24
+    title: "Ban routine veterinary antibiotics, steroids, and unprescribed medication"
+    action: "Make routine feeding of antibiotics, steroids, or other medication illegal unless strictly necessary and vet-prescribed, backing and tightening EU Regulation 2014/0257 (COD) to curb antimicrobial resistance."
+    targets: [CH4-GOAL-4]
+    source_ref: "MoP 9.0 CH-4, p. 16"
+
+  - id: CH4-POL-25
+    title: "Mandate stunning at slaughter and ban electro-immobilisation"
+    action: "Condemn any animal slaughter without stunning and unconsciousness, enforce strict controls on Council Regulation (EC) No 1099/2009, and prohibit electro-immobilisation or injury-based restraint."
+    targets: [CH4-GOAL-4]
+    contested_contradictions:
+      - status: inferred
+        claimed_conflict: "Religious freedom in ritual slaughter"
+        argument: "Universal mandatory stunning conflicts with traditional religious slaughter practices that prohibit pre-stunning."
+        response_type: "principle_priority"
+        response: "Prioritises the Five Freedoms and preventing animal suffering at slaughter without exemptions."
+    source_ref: "MoP 9.0 CH-4, p. 16"
+
+  - id: CH4-POL-26
+    title: "Regulate sport hunting, combat poaching, and enforce wildlife trade rules"
+    action: "Monitor and control sport hunting based on wild population and ecosystem health, take strict action against poaching, and support Council Regulation (EC) No 338/97 on wild fauna and flora trade."
+    targets: [CH4-GOAL-4]
+    source_ref: "MoP 9.0 CH-4, pp. 16-17"
+
+  - id: CH4-POL-27
+    title: "Enforce EU Directive 2010/16/EU and the Three R's in animal research"
+    action: "Enforce Directive 2010/16/EU protecting animals used for scientific or educational purposes, upholding reduction, refinement, and replacement with non-animal techniques."
+    targets: [CH4-GOAL-4]
+    source_ref: "MoP 9.0 CH-4, p. 17"
+
+  - id: CH4-POL-28
+    title: "Uphold farming animal welfare convention and FAO best practices"
+    action: "Uphold the European Convention for the Protection of Animals kept for Farming Purposes and the Five Freedoms, integrating FAO best practices into animal husbandry and commercial fisheries."
+    targets: [CH4-GOAL-4]
+    source_ref: "MoP 9.0 CH-4, p. 17"
+
+  - id: CH4-POL-29
+    title: "Ban cetacean imports for parks and prohibit wild animals in circuses"
+    action: "Ban purchasing cetaceans for aquariums, dolphinariums, and aquatic parks, and push all EU Member States to prohibit wild animals in circuses."
+    targets: [CH4-GOAL-4]
+    source_ref: "MoP 9.0 CH-4, pp. 17-18"
+
+  - id: CH4-POL-30
+    title: "Abolish bullfighting and end all public/CAP financial support"
+    action: "Prohibit European, national, regional, or local subsidies and tax benefits for bullfighting; phase out CAP aid; block UNESCO heritage status; ban minors from bullfighting events; recognise animal sentience in national civil codes; reject diplomatic export; and ensure transparent funding tracking."
+    targets: [CH4-GOAL-4]
+    tensions:
+      - status: inferred
+        target: VAL-2
+        severity: "Moderate"
+        resolution: "EU-wide CAP phase-out and awareness campaigns paired with national civil-code reforms in Spain, Portugal, and southern France."
+    source_ref: "MoP 9.0 CH-4, p. 18"
+
+  - id: CH4-POL-31
+    title: "Conserve wild species, update Habitats Directive, and build pollinator corridors"
+    action: "Support the European Bird Species Action Plan, update Council Directive 92/43/EEC, and establish urban corridors for pollinators (e.g., bees) and other key species."
+    targets: [CH4-GOAL-4, CH4-GOAL-5]
+    source_ref: "MoP 9.0 CH-4, p. 19"
+
+  - id: CH4-POL-32
+    title: "Regulate live animal transport and ban long-term livestock exports"
+    action: "Strongly regulate live animal transport within the EU and ban long-term exports of livestock animals outside the EU."
+    targets: [CH4-GOAL-4]
+    cross_refs: ["Volt Policy Portfolio: Regulations of Live Animal Transportation"]
+    source_ref: "MoP 9.0 CH-4, p. 19"
+
+  - id: CH4-POL-33
+    title: "Prevent pollution via material reuse, sustainable transport, and pollution tax research"
+    action: "Promote reuse, refurbishment, and recycling to curb contaminants; invest in sustainable road materials, urban road pricing (Oslo/London models), and electrified communal transport; and research a pollution tax."
+    targets: [CH4-GOAL-5, CH4-GOAL-1]
+    source_ref: "MoP 9.0 CH-4, pp. 19-20"
+
+  - id: CH4-POL-34
+    title: "Advance UN Biodiversity Targets, farm habitat strips, and urban biodiversity"
+    action: "Commit to the UN Strategic Plan for Biodiversity and Aichi Targets; install agricultural flower strips and hedges while stopping fertiliser eutrophication; strengthen urban biodiversity impact assessments, insect-friendly street lawns, urban gardening, and all-generation biodiversity education."
+    targets: [CH4-GOAL-5]
+    source_ref: "MoP 9.0 CH-4, p. 20"
+
+  - id: CH4-POL-35
+    title: "Unified EU Refugee Policy, Dublin reform, and non-compliance penalties"
+    action: "Reform the Dublin Regulation with a fair EU settlement and distribution system (based on population, density, wealth, age, and growth) or better compensation for primary host states, backed by penalties for non-complying Member States."
+    targets: [CH4-GOAL-6]
+    tensions:
+      - status: inferred
+        target: VAL-2
+        severity: "High"
+        resolution: "Overrides unilateral national opt-outs via binding EU quotas and financial penalties to prevent frontline Member States from being overburdened."
+    source_ref: "MoP 9.0 CH-4, p. 22"
+
+  - id: CH4-POL-36
+    title: "Expand legal pathways, duration-of-risk protection, and 5-7 year permanent residency"
+    action: "Increase legal pathways and relocation beyond Dublin, protect refugees for the duration of risk, offer permanent residence after 5-7 years if risk persists and integration criteria are met, and grant immediate permanent integration to unaccompanied minors."
+    targets: [CH4-GOAL-6]
+    source_ref: "MoP 9.0 CH-4, p. 22"
+
+  - id: CH4-POL-37
+    title: "Detect human trafficking victims among refugees and asylum seekers"
+    action: "Establish detection mechanisms to identify human trafficking victims among refugees/asylum seekers and distinguish trafficking from migrant smuggling so human-rights protections activate."
+    targets: [CH4-GOAL-6]
+    source_ref: "MoP 9.0 CH-4, p. 22"
+
+  - id: CH4-POL-38
+    title: "Fast, fair asylum procedures with day-one work rights and specialised support"
+    action: "Shorten asylum decision timelines, always provide specialised social, legal, and psychological support, and grant asylum seekers access to the job market from day one."
+    implements: [CH4-HYP-6]
+    source_ref: "MoP 9.0 CH-4, p. 23"
+
+  - id: CH4-POL-39
+    title: "End inhumane asylum detention and enforce EU reception standards"
+    action: "Stop unjustified, undue, and inhumane detention of asylum seekers and ensure all European countries comply with Directive 2013/33/EU reception standards."
+    targets: [CH4-GOAL-6]
+    source_ref: "MoP 9.0 CH-4, p. 23"
+
+  - id: CH4-POL-40
+    title: "Private-sector skill accreditation and decentralised social housing integration"
+    action: "Involve private firms and schools in accrediting undocumented skills, providing training/language classes, early job matching, and rights/duties platforms; ensure decent decentralised housing and integrate shared social housing into EU cohesion policy."
+    targets: [CH4-GOAL-6]
+    cross_refs: ["MoP Social Equality: Alleviate poverty, Social and community housing"]
+    source_ref: "MoP 9.0 CH-4, pp. 23-24"
+
+  - id: CH4-POL-41
+    title: "International refugee administration with financial and human sharing quotas"
+    action: "Establish an international administration with predetermined financial burden-sharing and human responsibility-sharing quotas, allowing differentiated protection roles without trade-offs between financial and human contributions."
+    targets: [CH4-GOAL-6]
+    source_ref: "MoP 9.0 CH-4, pp. 24-25"
+
+  - id: CH4-POL-42
+    title: "Recognise climate refugees in EU/international law and issue humanitarian visas"
+    action: "Amend EU law to recognise a legally binding definition of climate refugees, advocate its adoption under International Law, and issue humanitarian visas to provide safe legal pathways."
+    targets: [CH4-GOAL-6, CH4-GOAL-8]
+    source_ref: "MoP 9.0 CH-4, pp. 25, 27, 35"
+
+  - id: CH4-POL-43
+    title: "Transform protracted refugee camps and address root causes via diplomacy and aid"
+    action: "Transform protracted refugee camps so residents can contribute to society; strengthen global migration governance; use joint economic, financial, and military resources to diplomatically resolve conflicts; protect IDPs; fund regional humanitarian centres; and reward rights-compliant states while using sanctions as a last resort."
+    targets: [CH4-GOAL-6]
+    source_ref: "MoP 9.0 CH-4, p. 25"
+
+  - id: CH4-POL-44
+    title: "End statelessness in Europe via UN conventions and harmonised procedures"
+    action: "Push all European states to ratify and implement the 1954 and 1961 Statelessness Conventions; implement the UNHCR 2024 Action Plan; harmonise determination procedures; grant nationality access to stateless-born and en-route children; guarantee labour, education, and social-service access; and protect unaccompanied stateless minors."
+    targets: [CH4-GOAL-6]
+    source_ref: "MoP 9.0 CH-4, pp. 26-27"
+
+  - id: CH4-POL-45
+    title: "European humanitarian corridors and internationally managed migration hubs"
+    action: "Establish EU-financed humanitarian corridors and temporary/permanent migration hubs (free zones) in unstable neighbouring states and along main routes, managed by international organisations—not host-state staff—to process asylum, prevent radicalisation and camp abuse, match hospitality/family networks, and resettle refugees into regionally spread housing."
+    implements: [CH4-HYP-7]
+    tensions:
+      - status: inferred
+        target: "Refugee safety and non-neglect in external hubs"
+        severity: "High"
+        resolution: "Entrusts hub management strictly to international organisations (avoiding abuses like Libyan camps) and mandates contingency funding to prevent overcrowding."
+    source_ref: "MoP 9.0 CH-4, pp. 25, 30-32"
+
+  - id: CH4-POL-46
+    title: "Facilitate circular temporary labour mobility with balanced impact assessments"
+    action: "Liberalise temporary economic migration by assessing labour-market impacts in both Sending and Receiving States, involving employers and trade unions, leveraging IOM expertise to balance domestic and foreign worker interests, and strengthening anti-trafficking prosecution."
+    implements: [CH4-HYP-8]
+    source_ref: "MoP 9.0 CH-4, pp. 28-29"
+
+  - id: CH4-POL-47
+    title: "Dedicated temporary foreign worker visa with protected labour rights"
+    action: "Create a separate temporary foreign worker visa regime that excludes permanent residency and social-security entitlements in the Receiving State while guaranteeing medical services, insurance, legal services, equal access to justice, and local labour-law compliance."
+    implements: [CH4-HYP-8]
+    tensions:
+      - status: inferred
+        target: "Equal social rights for long-term workers"
+        severity: "Moderate"
+        resolution: "Guarantees full labour, medical, insurance, and legal protections while keeping residency/social-security separate to preserve circularity."
+    source_ref: "MoP 9.0 CH-4, pp. 28-29"
+
+  - id: CH4-POL-48
+    title: "Liberalise WTO GATS Mode 4 services commitments and safeguard mechanisms"
+    action: "Expand GATS service-supplier definitions to include agricultural and fishery workers, negotiate commitments supporting voluntary return and anti-exploitation, and utilise Emergency Safeguard Mechanisms against sudden labour-market surges."
+    implements: [CH4-HYP-8]
+    source_ref: "MoP 9.0 CH-4, p. 29"
+
+  - id: CH4-POL-49
+    title: "Separate permanent economic migration procedure and EU Blue Card expansion"
+    action: "Establish a transparent, separate administrative procedure for permanent economic migrants (with safeguards against Sending State brain drain) and expand skilled pathways such as the EU Blue Card."
+    targets: [CH4-GOAL-7]
+    source_ref: "MoP 9.0 CH-4, pp. 27-29"
+
+  - id: CH4-POL-50
+    title: "Protect irregular migrants' rights and enable conditional regularisation"
+    action: "Uphold fundamental rights and non-refoulement in detention/deportation of undocumented migrants, strictly respect UNCRC rights of minors, and create an EU-wide administrative system for conditional change of status from irregular to regular economic migrant."
+    targets: [CH4-GOAL-7]
+    source_ref: "MoP 9.0 CH-4, p. 30"
+
+  - id: CH4-POL-51
+    title: "Synchronise EU and Member State development aid via Joint Programming"
+    action: "Align Member State and EU aid planning cycles and replicate the Joint Programming Exercise globally so external action speaks with one voice aligned to partner national development plans."
+    implements: [CH4-HYP-9]
+    source_ref: "MoP 9.0 CH-4, p. 34"
+
+  - id: CH4-POL-52
+    title: "Leverage blended finance and Results-Based Financing in development aid"
+    action: "Combine public aid with private investment via blended finance and the European External Investment Plan, and introduce Results-Based Financing rewarding agreed development outcomes."
+    implements: [CH4-HYP-9]
+    source_ref: "MoP 9.0 CH-4, pp. 34-35"
+
+  - id: CH4-POL-53
+    title: "Good-governance aid eligibility and EU-level common foreign policy coordination"
+    action: "Coordinate development cooperation at EU level as part of common foreign policy, grounding aid eligibility in transparent, foreseeable good-governance and sustainability criteria while promoting financial inclusion and green technologies."
+    implements: [CH4-HYP-9]
+    source_ref: "MoP 9.0 CH-4, p. 34"
+
+  - id: CH4-POL-54
+    title: "Strengthen partner domestic fiscal systems, anti-tax-evasion, and local bonds"
+    action: "Help partner countries reduce aid dependency by improving tax collection and tax policy, punishing individual and corporate tax evasion, and developing public/private bonds to keep domestic savings invested locally."
+    implements: [CH4-HYP-9]
+    source_ref: "MoP 9.0 CH-4, p. 35"
+
+  - id: CH4-POL-55
+    title: "Promote sustainable local trade chains and climate adaptation finance"
+    action: "Stimulate local jobs via sustainable production/trade chains and provide sufficient grant and conditional climate-adaptation finance to countries most vulnerable to displacement."
+    targets: [CH4-GOAL-8]
+    source_ref: "MoP 9.0 CH-4, p. 35"
+
+  - id: CH4-POL-56
+    title: "Champion multilateral trade and reform WTO, IMF, World Bank, OECD, and ILO"
+    action: "Prefer multilateral trade agreements over unilateral/limited deals and actively reform WTO, IMF, World Bank, UNCTAD, OECD, and ILO mandates to prioritise sustainable development within planetary resource limits."
+    implements: [CH4-HYP-10]
+    source_ref: "MoP 9.0 CH-4, p. 36"
+
+  - id: CH4-POL-57
+    title: "Enforce supply-chain due diligence, UNGPs, and end agricultural export subsidies"
+    action: "Require OECD supply-chain due diligence, implement UNGPs and OECD Multinational Guidelines, maintain anti-dumping and anti-subsidy tools, and hold developed states to ending agricultural export subsidies."
+    implements: [CH4-HYP-10]
+    source_ref: "MoP 9.0 CH-4, pp. 36-37"
+
+  - id: CH4-POL-58
+    title: "Reform investor courts and create binding human-rights/environmental arbitration"
+    action: "Monitor and dismantle separate dispute-settlement mechanisms that harm citizens/environment or favour private investors; structure transparent, equitable investor courts that cannot override democratic public-interest decisions; and introduce binding human-rights and environmental oversight/arbitration with open civil-society participation."
+    implements: [CH4-HYP-10]
+    source_ref: "MoP 9.0 CH-4, pp. 36-37"
+
+  - id: CH4-POL-59
+    title: "Expand Everything but Arms, lower tariffs, and reform WTO governance and TRIPS"
+    action: "Expand 'Everything but Arms' and remove intra-EU export barriers for LDCs; gradually lower external tariffs and non-tariff barriers; conclude the Doha Development Agenda; counter tariff escalation/peaks; balance TRIPS IP rules for public health and plant varieties; liberalise LDC-relevant services; deploy WTO technical assistance; and strengthen Dispute Settlement Body enforcement and judicial legitimacy."
+    implements: [CH4-HYP-10]
+    source_ref: "MoP 9.0 CH-4, pp. 37-38"
+
+  - id: CH4-POL-60
+    title: "Advance EU 'Trade and Aid' agenda and adapt WTO special/differential provisions"
+    action: "Transition partner countries from Aid to Trade as development progresses, prioritising equitable global-economy integration, people-oriented governance, timely cooperation reviews, and adapted WTO special and differential provisions."
+    implements: [CH4-HYP-10, CH4-HYP-9]
+    source_ref: "MoP 9.0 CH-4, p. 38"
+
+  - id: CH4-POL-61
+    title: "Cross-reference Energy Transition and Climate Change for Energy Systems"
+    action: "Refer to Volt's separate Energy Transition and Climate Change policy document for detailed energy generation and use proposals."
+    targets: [CH4-GOAL-9, CH4-GOAL-5]
+    cross_refs: ["Volt Policy Portfolio: Energy Transition and Climate Change"]
+    source_ref: "MoP 9.0 CH-4, p. 39"

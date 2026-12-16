@@ -1,0 +1,668 @@
+challenge:
+  id: CH-1
+  name: "Smart State"
+  source_doc: "Volt's Mapping of Policies, Edition 9.0 (Challenge 1)"
+  mutable_by_chapters: true
+
+values:
+  - { id: VAL-1, name: "Democracy" }
+  - { id: VAL-2, name: "Subsidiarity" }
+  - { id: VAL-3, name: "Efficiency" }
+  - { id: VAL-4, name: "Transparency" }
+  - { id: VAL-5, name: "Clarity" }
+  - { id: VAL-6, name: "Ease of citizen involvement" }
+
+goals:
+  - id: CH1-GOAL-1
+    title: "Modernize and digitize public administration for efficiency and transparency"
+    description: "Transform public institutions into user-centric, paperless, transparent, and merit-driven administrations with clear competence allocation and accountable public procurement."
+    serves: [VAL-3, VAL-4, VAL-2, VAL-6]
+    source_ref: "MoP 9.0 CH-1, pp. 4-10"
+
+  - id: CH1-GOAL-2
+    title: "Build an enabling, inclusive education system for the future"
+    description: "Provide equal access to high-quality pre-primary, primary, secondary, vocational, and higher education that fosters social mobility, civic engagement, creativity, and lifelong learning."
+    serves: [VAL-6, VAL-1, VAL-3]
+    source_ref: "MoP 9.0 CH-1, pp. 11-17"
+
+  - id: CH1-GOAL-3
+    title: "Ensure universal access to high-quality, patient-centered healthcare"
+    description: "Guarantee timely, affordable, cross-border healthcare and mental health services across Europe through independent, well-supported providers, e-health tools, and sustainable financing."
+    serves: [VAL-3, VAL-6, VAL-2]
+    source_ref: "MoP 9.0 CH-1, pp. 18-20, 25-27, 29-31"
+
+  - id: CH1-GOAL-4
+    title: "Shift healthcare toward prevention and healthy living environments"
+    description: "Reduce chronic disease burden and downstream costs by tackling lifestyle risks, expanding youth preventive care, reducing environmental pollution, and using data-driven screening."
+    serves: [VAL-3, VAL-4, VAL-6]
+    source_ref: "MoP 9.0 CH-1, pp. 20-25"
+
+  - id: CH1-GOAL-5
+    title: "Advance sexual, reproductive, and childbirth rights alongside medical innovation"
+    description: "Guarantee accessible sexual and reproductive healthcare, humanize childbirth in line with WHO standards, and drive public biomedical research and standardized evidence-based medicine."
+    serves: [VAL-1, VAL-3, VAL-4]
+    source_ref: "MoP 9.0 CH-1, pp. 27-29, 31-33"
+
+  - id: CH1-GOAL-6
+    title: "Ensure a fair legal system and rights-respecting law enforcement and prisons"
+    description: "Deliver frictionless access to justice, eliminate discriminatory policing and excessive force, regulate states of emergency, and reform prisons toward dignity and reintegration."
+    serves: [VAL-1, VAL-3, VAL-4]
+    source_ref: "MoP 9.0 CH-1, pp. 35, 38-40"
+
+  - id: CH1-GOAL-7
+    title: "Eradicate corruption, tax avoidance, and corporate impunity"
+    description: "Enforce zero tolerance for state capture, white-collar crime, and corporate tax avoidance through independent EU/national oversight, fiscal transparency, and supply-chain accountability."
+    serves: [VAL-4, VAL-1, VAL-3]
+    source_ref: "MoP 9.0 CH-1, pp. 36-38"
+
+  - id: CH1-GOAL-8
+    title: "Guarantee universal internet access, digital rights, and cybersecurity"
+    description: "Ensure equitable high-speed connectivity, lifelong digital literacy, binding online rights (privacy, encryption, net neutrality), and ethical, resilient cybersecurity."
+    serves: [VAL-1, VAL-4, VAL-6]
+    source_ref: "MoP 9.0 CH-1, pp. 41-44"
+
+  - id: CH1-GOAL-9
+    title: "Transition public administration to interoperable open-source software (FLOSS)"
+    description: "Replace proprietary public-sector software with Free/Libre and Open Source Software to eliminate vendor lock-in, reduce data breaches, and enable cross-border interoperability."
+    serves: [VAL-4, VAL-3, VAL-5]
+    source_ref: "MoP 9.0 CH-1, pp. 45-46"
+
+  - id: CH1-GOAL-10
+    title: "Build a globally competitive, well-funded European research ecosystem"
+    description: "Elevate EU R&D investment and foster diverse funding, university-industry collaboration, European research institutes, and global talent attraction."
+    serves: [VAL-3, VAL-4, VAL-1]
+    source_ref: "MoP 9.0 CH-1, pp. 47-49"
+
+hypotheses:
+  - id: CH1-HYP-1
+    status: explicit
+    claim: "Digitizing public administration (paperless workflows, e-ID, e-procurement, and blockchain ledgers) cuts waste, prevents bureaucratic corruption, and strengthens citizen-state trust when designed around user needs."
+    assumptions:
+      - "Internal public processes are re-engineered rather than merely digitizing broken paper workflows."
+      - "Data protection, two-factor authentication, and privacy safeguards are enforced."
+    effects:
+      - target: CH1-GOAL-1
+        direction: "+help"
+        falsified_if: "Digitization creates fragmented, incompatible platforms or excludes non-digital citizens."
+      - target: VAL-4
+        direction: "+help"
+    source_ref: "MoP 9.0 CH-1, pp. 5-8, 36-37"
+
+  - id: CH1-HYP-2
+    status: explicit
+    claim: "Combining innovation teams ('i-teams'), position-based open recruitment, management-by-objectives, and public-private exchanges revives civil-service motivation and service responsiveness."
+    assumptions:
+      - "Outcome-based performance metrics can be defined fairly without inducing short-term gaming."
+    effects:
+      - target: CH1-GOAL-1
+        direction: "+help"
+        falsified_if: "Pay and performance reforms fail to attract skilled talent or create politicized evaluation."
+      - target: VAL-3
+        direction: "+help"
+    source_ref: "MoP 9.0 CH-1, pp. 8-9"
+
+  - id: CH1-HYP-3
+    status: explicit
+    claim: "Emulating the Finnish education model—free pre-primary care, free daily school meals, well-compensated teachers, phenomenon-based learning, and light homework—closes social inequality gaps and fosters active democratic citizens."
+    assumptions:
+      - "National and regional school systems can adapt Finnish practices with adequate public funding."
+    effects:
+      - target: CH1-GOAL-2
+        direction: "+help"
+        falsified_if: "Expanded school funding and curricular reforms fail to narrow socio-economic achievement gaps."
+      - target: VAL-6
+        direction: "+help"
+    source_ref: "MoP 9.0 CH-1, pp. 11-15"
+
+  - id: CH1-HYP-4
+    status: explicit
+    claim: "Organizationally independent healthcare and insurance providers under Bismarck-style regulation, paired with self-managed community care teams (Buurtzorg model), deliver higher quality and lower costs than centralized bureaucratic management."
+    assumptions:
+      - "Regulatory frameworks prevent cream-skimming and preserve universal, affordable access."
+    effects:
+      - target: CH1-GOAL-3
+        direction: "+help"
+        falsified_if: "Provider independence fragments care coordination or increases administrative overhead."
+      - target: VAL-3
+        direction: "+help"
+    source_ref: "MoP 9.0 CH-1, pp. 18-19, 26, 30-31"
+
+  - id: CH1-HYP-5
+    status: explicit
+    claim: "Shifting healthcare resources toward prevention—via tobacco/alcohol taxes, healthy-food VAT reform, youth screenings, environmental monitoring, and opt-in data-driven screening—improves health outcomes and reduces downstream expenditure."
+    assumptions:
+      - "Fiscal disincentives on tobacco, alcohol, and unhealthy foods change consumption without triggering large informal markets."
+    effects:
+      - target: CH1-GOAL-4
+        direction: "+help"
+        falsified_if: "Preventive programmes fail to reduce chronic disease incidence or increase regressive financial burdens."
+      - target: VAL-3
+        direction: "+help"
+    source_ref: "MoP 9.0 CH-1, pp. 18, 20-25, 31"
+
+  - id: CH1-HYP-6
+    status: explicit
+    claim: "Decriminalizing personal drug possession below a threshold (Portuguese model) treats addiction more effectively as a medical issue while freeing police resources to target large-scale smuggling."
+    assumptions:
+      - "Adequate medical and addiction-treatment infrastructure is funded alongside decriminalization."
+    effects:
+      - target: CH1-GOAL-4
+        direction: "+help"
+        falsified_if: "Decriminalization without treatment capacity increases public-health harms or drug-related disorder."
+      - target: CH1-GOAL-6
+        direction: "+help"
+    source_ref: "MoP 9.0 CH-1, p. 22"
+
+  - id: CH1-HYP-7
+    status: explicit
+    claim: "Replacing categorical blood-donor exclusions (e.g., LGBTIQ+ and sex workers) with unbiased Individual Risk Assessments (Italian model) eliminates discrimination and improves donor compliance without increasing HIV transmission."
+    assumptions:
+      - "Structured questionnaires and medical interviews accurately screen recent risky behaviour within a max 3-month deferral."
+    effects:
+      - target: CH1-GOAL-3
+        direction: "+help"
+        falsified_if: "Individual Risk Assessments measurably increase transfusion-transmitted infections."
+      - target: VAL-1
+        direction: "+help"
+    source_ref: "MoP 9.0 CH-1, pp. 25-26"
+
+  - id: CH1-HYP-8
+    status: inferred
+    claim: "Conditioning extra EU funding on EPPO membership, strengthening OLAF, enforcing lobbying/revolving-door rules, and creating an EU tax authority with CCCTB will curb state capture and cross-border corporate tax avoidance."
+    assumptions:
+      - "EU institutions and Member States have the political will to enforce sanctions and close national tax loopholes."
+    effects:
+      - target: CH1-GOAL-7
+        direction: "+help"
+        falsified_if: "Corporations shift profits outside EU jurisdiction or Member States block harmonization via veto."
+      - target: VAL-4
+        direction: "+help"
+    source_ref: "MoP 9.0 CH-1, pp. 36-38"
+
+  - id: CH1-HYP-9
+    status: explicit
+    claim: "Mandating EU public administrations to migrate to Free/Libre and Open Source Software (FLOSS) reduces data breaches, lowers licensing costs, eliminates proprietary vendor lock-in, and drives interoperability."
+    assumptions:
+      - "Public-sector staff receive basic development training and a central FLOSS platform provides vetted, accessible solutions."
+    effects:
+      - target: CH1-GOAL-9
+        direction: "+help"
+        falsified_if: "Transition costs, usability gaps, or lack of maintenance capacity outweigh licensing savings."
+      - target: VAL-3
+        direction: "+help"
+    source_ref: "MoP 9.0 CH-1, pp. 45-46"
+
+  - id: CH1-HYP-10
+    status: explicit
+    claim: "Raising EU-wide R&D spending to 4% of GDP by 2025 through diverse public and private funding, European research institutes, and university-industry platforms will boost productivity and keep Europe globally competitive."
+    assumptions:
+      - "Member States and private actors co-invest rather than crowding out existing research budgets."
+    effects:
+      - target: CH1-GOAL-10
+        direction: "+help"
+        falsified_if: "Increased R&D expenditure fails to translate into higher-impact publications, patents, or productivity growth."
+      - target: VAL-3
+        direction: "+help"
+    source_ref: "MoP 9.0 CH-1, pp. 47-49"
+
+policies:
+  - id: CH1-POL-1
+    title: "Paperless public administration and harmonized ICT standards"
+    action: "Create infrastructure for completely paperless administrative processes, re-engineer internal workflows, and adopt harmonized ICT standards for cross-device usability and database interoperability."
+    implements: [CH1-HYP-1]
+    source_ref: "MoP 9.0 CH-1, p. 5"
+
+  - id: CH1-POL-2
+    title: "Digital infrastructure, fibre networks, and Proof-of-Concept vetting"
+    action: "Accelerate fibre-optic network rollout, deploy city sensors, community WiFi, and shared administrative/cloud platforms, and vet all new technologies via a Proof of Concept model before deployment."
+    implements: [CH1-HYP-1]
+    cross_refs: ["MoP Smart State: Guarantee Digital Rights and Freedom, Internet Access"]
+    source_ref: "MoP 9.0 CH-1, pp. 5-6"
+
+  - id: CH1-POL-3
+    title: "Electronic ID, trust services, and Estonian e-Residency"
+    action: "Foster electronic identification and digital signatures (using blockchain pilots with mandatory two-factor authentication and data-protection certification) and disseminate the Estonian e-Residency model for non-EU businesses."
+    implements: [CH1-HYP-1]
+    tensions:
+      - status: explicit
+        target: "Data protection and authentication security"
+        severity: "Moderate"
+        resolution: "Require at least two-factor authentication (PIN1/PIN2) and strict data-protection certification on all pilots."
+    source_ref: "MoP 9.0 CH-1, p. 6"
+
+  - id: CH1-POL-4
+    title: "Big data and predictive analytics for policy tailoring"
+    action: "Use big data and predictive analytics during the policy process to tailor government services to citizens' needs while upholding strict privacy, data protection, and fundamental rights."
+    implements: [CH1-HYP-1]
+    tensions:
+      - status: explicit
+        target: "Citizen privacy and fundamental rights"
+        severity: "High"
+        resolution: "Mandate highest standards of privacy, data protection, and fundamental-rights safeguards."
+    source_ref: "MoP 9.0 CH-1, p. 6"
+
+  - id: CH1-POL-5
+    title: "Open public data formats and civic hackathons"
+    action: "Provide open data access to boost transparency, accountability, and research, and organize hackathons where developers use public data to improve IT infrastructure and cybersecurity."
+    implements: [CH1-HYP-1]
+    source_ref: "MoP 9.0 CH-1, p. 7"
+
+  - id: CH1-POL-6
+    title: "National e-health records, EU e-prescriptions, and specialist e-booking"
+    action: "Ensure patient records and clinical histories are securely shared between hospitals and GPs, implement Europe-wide e-prescriptions, and build a public e-booking system for specialists to cut waiting lists."
+    implements: [CH1-HYP-1]
+    targets: [CH1-GOAL-3]
+    source_ref: "MoP 9.0 CH-1, p. 7"
+
+  - id: CH1-POL-7
+    title: "Accessible, tamper-evident legal proceedings and document access"
+    action: "Use emerging technologies to securely store and share legal proceeding documents with stakeholders, guaranteeing citizens' right of access to public-administration information."
+    implements: [CH1-HYP-1]
+    targets: [CH1-GOAL-6]
+    source_ref: "MoP 9.0 CH-1, p. 7"
+
+  - id: CH1-POL-8
+    title: "KSI blockchain ledgers for transparent public donations"
+    action: "Pursue Keyless Signature Infrastructure (KSI) blockchain ledgers to prevent data manipulation and make donations to public actors transparent and traceable."
+    implements: [CH1-HYP-1]
+    targets: [CH1-GOAL-7]
+    source_ref: "MoP 9.0 CH-1, p. 8"
+
+  - id: CH1-POL-9
+    title: "Public-sector innovation teams ('i-teams') and skill certification"
+    action: "Establish local and central 'i-teams' combining digital and service-design skills, provide certified IT and project-management training, and run public-private sector exchanges."
+    implements: [CH1-HYP-2]
+    source_ref: "MoP 9.0 CH-1, p. 8"
+
+  - id: CH1-POL-10
+    title: "Open position-based recruitment, MBO, and competitive remuneration"
+    action: "Open position-based recruitment across Europe with challenge-based youth entry points, introduce outcome-based management-by-objectives (MBO) incentives, and offer fair remuneration and advancement."
+    implements: [CH1-HYP-2]
+    source_ref: "MoP 9.0 CH-1, pp. 8-9"
+
+  - id: CH1-POL-11
+    title: "Apply subsidiarity to eliminate duplicated competences"
+    action: "Apply the subsidiarity principle to clearly demarcate administrative and legal competences across local, regional, national, and EU levels, eliminating inefficient duplication."
+    targets: [CH1-GOAL-1]
+    source_ref: "MoP 9.0 CH-1, p. 9"
+
+  - id: CH1-POL-12
+    title: "Strengthen ECA and National Audit Offices with harmonized accounting"
+    action: "Expand European Court of Auditors (ECA) governance over National Audit Offices, homogenize public accounting (EPSAS / Whole of Government Accounts), and conduct periodic independent assessments of public assets and programmes."
+    targets: [CH1-GOAL-1]
+    tensions:
+      - status: inferred
+        target: VAL-2
+        severity: "Moderate"
+        resolution: "ECA sets harmonized accounting standards and best practices while national audit offices conduct domestic reviews."
+    source_ref: "MoP 9.0 CH-1, pp. 9-10"
+
+  - id: CH1-POL-13
+    title: "Centralized e-procurement (TED integration) and market knowledge"
+    action: "Centralize procurement via framework agreements, integrate TED with national e-procurement platforms for cross-border bids, and use pre-commercial procurement to improve multi-annual planning."
+    targets: [CH1-GOAL-1]
+    source_ref: "MoP 9.0 CH-1, p. 10"
+
+  - id: CH1-POL-14
+    title: "Impact-assessed PPPs and expanded public-service cooperatives"
+    action: "Use PPPs and results-based outsourcing only when rigorous impact assessments show clear citizen benefit after accounting for externalities, and expand cooperatives and mutuals in public-service delivery."
+    targets: [CH1-GOAL-1]
+    tensions:
+      - status: explicit
+        target: "Market externalities and perverse outsourcing incentives"
+        severity: "Moderate"
+        resolution: "Mandate thorough welfare, environmental, and societal impact assessments for both PPPs and public provision."
+    source_ref: "MoP 9.0 CH-1, p. 10"
+
+  - id: CH1-POL-15
+    title: "Free, playful pre-primary education and early-childhood support"
+    action: "Make preschools and kindergartens free for all children, adopt playful Finnish/forest-school mentoring models, form multi-sector special-needs rehabilitation groups, and ensure under-6 speech and psychological support."
+    implements: [CH1-HYP-3]
+    cross_refs: ["MoP Social Equality: Alleviate Poverty, Youth"]
+    source_ref: "MoP 9.0 CH-1, pp. 11-12"
+
+  - id: CH1-POL-16
+    title: "Free daily school meals, rural connectivity, and migrant integration"
+    action: "Provide free healthy daily school meals to all students, bring high-speed mobile/WiFi connectivity to rural and marginalized schools, expand public-school funding, and create migrant-child integration programmes."
+    implements: [CH1-HYP-3]
+    cross_refs: ["MoP Smart State: Guarantee Digital Rights and Freedom, Digital rights"]
+    source_ref: "MoP 9.0 CH-1, pp. 12-13"
+
+  - id: CH1-POL-17
+    title: "Innovative pedagogy, holistic school metrics, and neuroscience-informed schedules"
+    action: "Invest in phenomenon-based, peer-to-peer, and competence-based learning; measure schools via retention, staff development, and community satisfaction; incentivize coding; expand online courses; and align schedules with biological-clock research."
+    implements: [CH1-HYP-3]
+    source_ref: "MoP 9.0 CH-1, p. 13"
+
+  - id: CH1-POL-18
+    title: "Comprehensive secondary curriculum reform"
+    action: "Ensure English fluency alongside native-language mastery; prioritize STEAM with WISE gender-inclusion; teach citizenship, tolerance, gender equality, mental health, media literacy through arts, debating, and a mandatory weekly 'life competences and responsibility' class."
+    implements: [CH1-HYP-3]
+    source_ref: "MoP 9.0 CH-1, pp. 13-14"
+
+  - id: CH1-POL-19
+    title: "Teacher satisfaction, pay, psychological support, and 360-degree feedback"
+    action: "Support EU education summits, reform teacher training with practical experience and lateral entry, pay overtime/extracurriculars, provide psychological care, invest in excluded communities, give teachers policy voice, and adopt 360-degree assessments."
+    implements: [CH1-HYP-3]
+    source_ref: "MoP 9.0 CH-1, pp. 14-15"
+
+  - id: CH1-POL-20
+    title: "Transform school buildings into community and networking hubs"
+    action: "Convert education centres into community idea-exchange hubs and invest in modern, networking-friendly school architecture (Orestad model)."
+    targets: [CH1-GOAL-2]
+    source_ref: "MoP 9.0 CH-1, p. 15"
+
+  - id: CH1-POL-21
+    title: "Expand Erasmus+, Erasmus Pro, intersectoral mobility, and lifelong learning"
+    action: "Significantly expand Erasmus+ and Erasmus Pro apprenticeships with regional outreach, facilitate university-industry/third-sector mobility, create an EU best-teacher prize, explore open-access regional universities, and fund post-baccalaureate/older-student scholarships."
+    targets: [CH1-GOAL-2]
+    source_ref: "MoP 9.0 CH-1, pp. 15-16"
+
+  - id: CH1-POL-22
+    title: "University centres of excellence and disadvantaged-area campuses"
+    action: "Create university centres of excellence while preserving academic freedom, invest in universities in economically disadvantaged regions and local craft schools, and involve companies and civil society in course design."
+    targets: [CH1-GOAL-2]
+    tensions:
+      - status: explicit
+        target: "Academic freedom vs. private-sector synergies"
+        severity: "Moderate"
+        resolution: "Involve private/civil-society actors selectively where relevant while explicitly preserving academic freedom and system integrity."
+    source_ref: "MoP 9.0 CH-1, p. 17"
+
+  - id: CH1-POL-23
+    title: "Universal health coverage, European Semester benchmarking, and independent providers"
+    action: "Guarantee universal health coverage, benchmark waiting times and diagnostics annually in the European Semester, and empower organizationally independent healthcare/insurance providers under Bismarck-style universal-affordability regulation."
+    implements: [CH1-HYP-4]
+    source_ref: "MoP 9.0 CH-1, pp. 18-19"
+
+  - id: CH1-POL-24
+    title: "Pan-European EHIC coverage, evidence-based guidelines, and antibiotic harmonization"
+    action: "Extend cross-border healthcare agreements and EHIC-linked EU-wide specialist e-booking, enforce evidence-based clinical guidelines, and harmonize EMA prescribing rules to curb antibiotic overuse."
+    targets: [CH1-GOAL-3]
+    source_ref: "MoP 9.0 CH-1, p. 19"
+
+  - id: CH1-POL-25
+    title: "Multi-professional centres, telemedicine, and European Health Express"
+    action: "Cut waiting lists via specialist e-booking, centralize multi-professional care (physically in rural areas, via ICT in urban areas), deploy European Health Express mobile clinics, and incentivize rural GPs."
+    targets: [CH1-GOAL-3]
+    source_ref: "MoP 9.0 CH-1, pp. 19-20"
+
+  - id: CH1-POL-26
+    title: "Universal mental healthcare, video consultations, and workplace dignity"
+    action: "Provide fast GP-referred access to mental healthcare and video consultations, run anti-stigma campaigns, adopt the WHO Mental Health Action Plan, and regulate workplace dignity, hours, and work-life balance."
+    targets: [CH1-GOAL-3]
+    source_ref: "MoP 9.0 CH-1, p. 20"
+
+  - id: CH1-POL-27
+    title: "Healthy-living education, youth tobacco ban, and sin/dietary tax reforms"
+    action: "Mandate school lifestyle/physical-activity education, ban tobacco sales to under-18s with vendor licensing/fines, raise tobacco and alcohol taxes, and test raising VAT on unhealthy fats/sugars while lowering VAT on fruits and vegetables."
+    implements: [CH1-HYP-5]
+    contested_contradictions:
+      - status: inferred
+        claimed_conflict: "Illicit market growth and regressive tax burden"
+        argument: "Higher tobacco, alcohol, and unhealthy-food taxes risk fueling informal/black markets (noted in text for tobacco) and disproportionately impacting low-income households."
+        response_type: "empirics_check"
+        response: "Text cites WHO evidence that tobacco taxes reliably cut consumption despite informal-economy risks, while pairing VAT hikes on unhealthy foods with VAT cuts on fruits and vegetables."
+    source_ref: "MoP 9.0 CH-1, pp. 21-22"
+
+  - id: CH1-POL-28
+    title: "Standardized STI vaccines, affordable testing, and elderly immunisation"
+    action: "Include HPV and Hepatitis B vaccines in public immunization programmes, make STI testing affordable and accessible to all, and set European guidelines for elderly immunization."
+    implements: [CH1-HYP-5]
+    source_ref: "MoP 9.0 CH-1, p. 22"
+
+  - id: CH1-POL-29
+    title: "Controlled decriminalization of personal drug possession (Portuguese model)"
+    action: "Decriminalize drug possession below a defined threshold to treat addiction as a medical rather than criminal issue and refocus police on large-scale smuggling."
+    implements: [CH1-HYP-6]
+    contested_contradictions:
+      - status: inferred
+        claimed_conflict: "Public order and criminal deterrence"
+        argument: "Decriminalizing possession could be perceived as normalizing drug use or weakening deterrence."
+        response_type: "empirics_check"
+        response: "Cites Portugal's empirical track record showing the 'war on drugs' fails while medicalized decriminalization improves outcomes and frees police capacity."
+    source_ref: "MoP 9.0 CH-1, p. 22"
+
+  - id: CH1-POL-30
+    title: "EU-wide preventive healthcare standards and screenings for minors"
+    action: "Establish EU standards for prenatal care, lifecycle screenings, targeted vulnerable-minor checks, standardized obligatory vaccinations, newborn heel-prick genetic tests, infant home visits, and adolescent depression/anxiety prevention."
+    implements: [CH1-HYP-5]
+    source_ref: "MoP 9.0 CH-1, pp. 22-23"
+
+  - id: CH1-POL-31
+    title: "Real-time environmental monitoring, urban traffic limits, and emission controls"
+    action: "Monitor air (SOx, NOx, particulates) and water quality in real time, restrict urban car/truck traffic on high-pollution days, expand affordable public transit and cycling, tighten industrial emission controls, and fund air-purification/green-space pilots."
+    implements: [CH1-HYP-5]
+    source_ref: "MoP 9.0 CH-1, pp. 23-24"
+
+  - id: CH1-POL-32
+    title: "Data-driven risk monitoring, opt-in screening packages, and tax deductibility"
+    action: "Monitor geographic/demographic disease risks, build an anonymized opt-in e-health system issuing personalized screening reminders (Västerbotten model), make healthcare expenses tax-deductible, and track chronic disease prevalence."
+    implements: [CH1-HYP-5]
+    tensions:
+      - status: explicit
+        target: "Patient data privacy"
+        severity: "High"
+        resolution: "Use strictly anonymized patient data and an opt-in consent model."
+    source_ref: "MoP 9.0 CH-1, pp. 24-25"
+
+  - id: CH1-POL-33
+    title: "EU-wide 116117 non-emergency medical helpline"
+    action: "Provide an EU-wide 116117 on-call medical assistance and specialist-booking service backed by a public awareness campaign to relieve emergency-room pressure."
+    targets: [CH1-GOAL-3]
+    source_ref: "MoP 9.0 CH-1, p. 25"
+
+  - id: CH1-POL-34
+    title: "Organ donation awareness and gradual transition to opt-out default"
+    action: "Send informed-decision letters to citizens turning 18, create a transparent donor registry, and gradually transition to an opt-out default organ donation system."
+    targets: [CH1-GOAL-3]
+    tensions:
+      - status: inferred
+        target: "Individual bodily autonomy and informed consent"
+        severity: "Moderate"
+        resolution: "Pair gradual opt-out transition with proactive age-18 information letters and an accessible opt-out mechanism."
+    source_ref: "MoP 9.0 CH-1, p. 25"
+
+  - id: CH1-POL-35
+    title: "Unbiased Individual Risk Assessments (IRA) for blood donation"
+    action: "Replace categorical exclusions (e.g., LGBTIQ+, sex workers) with a sex-, gender-, and orientation-neutral Individual Risk Assessment (questionnaire plus medical interview) and a maximum 3-month deferral after risky behaviour."
+    implements: [CH1-HYP-7]
+    source_ref: "MoP 9.0 CH-1, pp. 25-26"
+
+  - id: CH1-POL-36
+    title: "Elderly care autonomy (Buurtzorg model) and home palliative care"
+    action: "Expand flexible assisted-living programmes (Buurtzorg model), train clinicians in participatory treatment decision-making for co-morbid/end-of-life patients, and ensure home palliative care."
+    implements: [CH1-HYP-4]
+    source_ref: "MoP 9.0 CH-1, pp. 26-27"
+
+  - id: CH1-POL-37
+    title: "Affordable childcare and minimum 26-week equally-paid parental leave"
+    action: "Ensure affordable childcare and guarantee a minimum 26-week EU standard for equally-paid maternity, paternity, and parental leave (income-equivalent, inclusive of same-sex and single parents)."
+    targets: [CH1-GOAL-3]
+    cross_refs: ["MoP Social Equality: End discrimination against women, In the workplace"]
+    source_ref: "MoP 9.0 CH-1, p. 27"
+
+  - id: CH1-POL-38
+    title: "e-Health modernization: EHIC prescriptions/records and GDPR research"
+    action: "Implement e-booking, expand rural/complex-care telemedicine, load prescriptions and opt-in diagnoses/organ-donation/living-wills onto the EHIC, and fund standardized GDPR-compliant digital records for big-data research."
+    targets: [CH1-GOAL-5, CH1-GOAL-3]
+    tensions:
+      - status: explicit
+        target: "Sensitive medical data privacy"
+        severity: "High"
+        resolution: "Require opt-in consent for EHIC medical/will data and GDPR-compliant anonymization for research."
+    source_ref: "MoP 9.0 CH-1, pp. 27-28"
+
+  - id: CH1-POL-39
+    title: "European biomedical research centre, low-profit R&D, and open null-results"
+    action: "Found a publicly owned NIH-style European biomedical research centre, incentivize low-profit public-interest R&D (antibiotics, rare diseases, vaccines), invest in ethical individualized medicine, mandate null-result/raw-data publication, and require sustainable medicine packaging."
+    targets: [CH1-GOAL-5, CH1-GOAL-10]
+    source_ref: "MoP 9.0 CH-1, pp. 28-29"
+
+  - id: CH1-POL-40
+    title: "Empower nurses, harmonize doctor training, and support midwives"
+    action: "Promote Buurtzorg home-care nursing teams, nursing assistants, and nurse unionization; harmonize EU medical accreditation, admission tests, exchanges, and family-friendly hours; and review midwife insurance and digital care apps."
+    implements: [CH1-HYP-4]
+    source_ref: "MoP 9.0 CH-1, pp. 29-30"
+
+  - id: CH1-POL-41
+    title: "Healthcare cost efficiency and Europe-wide medicine marketplace"
+    action: "Avoid overall healthcare spending cuts, enable small self-governing care teams, dispense individualized medicine quantities, coordinate EU-level pharmaceutical price negotiations, create an EU marketplace for near-expiry drugs, and incentivize preventive care."
+    implements: [CH1-HYP-4]
+    source_ref: "MoP 9.0 CH-1, pp. 30-31"
+
+  - id: CH1-POL-42
+    title: "Accessible abortion, contraception, and EU-standard reproductive education"
+    action: "Make abortion and contraception accessible and affordable for all women as a holistic gender-equality/health issue, and mandate accurate European-standard reproductive health and rights curricula in schools."
+    targets: [CH1-GOAL-5]
+    cross_refs: ["MoP Social Equality: Own your body, Reproductive rights"]
+    source_ref: "MoP 9.0 CH-1, p. 31"
+
+  - id: CH1-POL-43
+    title: "Humanization of birth and eradication of obstetric violence"
+    action: "Enforce WHO childbirth standards, collect data on interventions/obstetric violence, legislate informed consent, train staff against sexism, create accessible non-mediated complaint/sanction mechanisms, ratify the Istanbul Convention, allow second companions, water births, mandatory birth plans, and public birth centres."
+    targets: [CH1-GOAL-5]
+    source_ref: "MoP 9.0 CH-1, pp. 32-33"
+
+  - id: CH1-POL-44
+    title: "Intelligent judicial systems: backlog reduction, mediation, and legal aid"
+    action: "Cut court backlogs via FIFO/urgent-case standards, expand alternative dispute resolution (mediation/negotiation), digitize small civil claims and defendant reminders, and expand legal aid for vulnerable populations."
+    targets: [CH1-GOAL-6]
+    source_ref: "MoP 9.0 CH-1, p. 35"
+
+  - id: CH1-POL-45
+    title: "Strengthen OLAF, European Ombudsman, and mandatory EPPO membership"
+    action: "Grant OLAF and the European Public Prosecutor's Office (EPPO) expanded investigative and national-court prosecution powers over corruption, and make EPPO membership mandatory to receive EU funding beyond the core budget."
+    implements: [CH1-HYP-8]
+    tensions:
+      - status: inferred
+        target: VAL-2
+        severity: "Moderate"
+        resolution: "Uses conditional EU funding access rather than Treaty-barred compulsion to incentivize Member State participation in EPPO."
+    source_ref: "MoP 9.0 CH-1, p. 36"
+
+  - id: CH1-POL-46
+    title: "Mandatory Transparency Register and strict 'revolving doors' limits"
+    action: "Make the European Transparency Register mandatory across all EU institutions (including Council/Commission) and all Member State levels, and enforce substantial cooling-off periods with binding ethics-committee powers."
+    implements: [CH1-HYP-8]
+    source_ref: "MoP 9.0 CH-1, p. 36"
+
+  - id: CH1-POL-47
+    title: "Mandatory e-procurement, party-finance disclosure, and Integrity Pacts"
+    action: "Mandate Member State administration digitization (cutting EU funds for non-compliance while funding infrastructure/retraining), publish full public expenditure, disclose Volt/party donors and MP office expenses, and expand Integrity Pacts."
+    implements: [CH1-HYP-8, CH1-HYP-1]
+    cross_refs: ["MoP EU Reform: Security"]
+    source_ref: "MoP 9.0 CH-1, pp. 36-37"
+
+  - id: CH1-POL-48
+    title: "Implement OECD BEPS, CCCTB digital taxation, and an EU tax authority"
+    action: "Urgently implement OECD/G20 BEPS, adopt the Common Consolidated Corporate Tax Base (CCCTB) taxing multinational digital presence, and establish an EU tax authority to combat cross-border tax avoidance."
+    implements: [CH1-HYP-8]
+    tensions:
+      - status: inferred
+        target: VAL-2
+        severity: "High"
+        resolution: "Targets cross-border multinational profit shifting that single Member States cannot police alone."
+    source_ref: "MoP 9.0 CH-1, pp. 37-38"
+
+  - id: CH1-POL-49
+    title: "Ban letterbox companies, sweetheart deals, and EU tax havens"
+    action: "Ban empty 'letterbox' companies and discriminatory sweetheart tax deals, require public beneficial-ownership registers, and reform national tax administrations to abolish EU tax havens and loopholes."
+    implements: [CH1-HYP-8]
+    source_ref: "MoP 9.0 CH-1, p. 38"
+
+  - id: CH1-POL-50
+    title: "Economic-crime prosecutors, whistleblower rewards, and supply-chain due diligence"
+    action: "Reinforce EPPO and specialized national economic-crime prosecutors, protect and remunerate whistleblowers, back the UN Binding Treaty on Business and Human Rights, and legislate value-chain due diligence."
+    implements: [CH1-HYP-8]
+    source_ref: "MoP 9.0 CH-1, p. 38"
+
+  - id: CH1-POL-51
+    title: "Regulate states of emergency, end ethnic profiling, and curb police violence"
+    action: "Limit state-of-emergency durations with human-rights monitoring, deepen Europol/Eurojust integration, ban ethnic profiling via mandatory stop forms and specific-suspicion rules, curb police violence and military-style protest policing, and train police on hate crimes."
+    targets: [CH1-GOAL-6]
+    cross_refs: ["MoP Other provisions for good governance: Military & non-military capabilities", "MoP Social Equality: Ethnicity, national origin, descent and skin colour in the law"]
+    source_ref: "MoP 9.0 CH-1, pp. 38-39"
+
+  - id: CH1-POL-52
+    title: "Rights-based prison reform, alternative sanctions, and inmate rehabilitation"
+    action: "Enforce Council of Europe prison-dignity standards, prioritize non-violent alternative sanctions, separate juveniles from adults, provide psychotherapy/ADHD care, varied education, culturally sensitive/same-sex searches, and officer cultural training."
+    targets: [CH1-GOAL-6]
+    source_ref: "MoP 9.0 CH-1, pp. 39-40"
+
+  - id: CH1-POL-53
+    title: "Universal high-quality internet connectivity as a public good"
+    action: "Invest across the EU to deliver top-speed mobile networks and WiFi equitably to urban, rural, and marginalized communities as a merit/public good."
+    targets: [CH1-GOAL-8]
+    source_ref: "MoP 9.0 CH-1, p. 41"
+
+  - id: CH1-POL-54
+    title: "Lifelong digital STEAM education and adult occupational retraining"
+    action: "Teach digital/STEAM skills from early childhood through lifelong learning (including digital mental-health awareness) and invest in adult occupational retraining against automation."
+    targets: [CH1-GOAL-8, CH1-GOAL-2]
+    source_ref: "MoP 9.0 CH-1, p. 41"
+
+  - id: CH1-POL-55
+    title: "Develop the Digital Single Market including cooperatives and mutuals"
+    action: "Prioritize completing the Digital Single Market for 500M consumers to give start-ups economies of scale while accommodating online cooperatives and mutual societies."
+    targets: [CH1-GOAL-8]
+    source_ref: "MoP 9.0 CH-1, pp. 41-42"
+
+  - id: CH1-POL-56
+    title: "Binding Digital Bill of Rights, encryption, GDPR, and balanced copyright"
+    action: "Enact a binding Digital Bill of Rights enshrining internet access, privacy, free expression, stakeholder governance, and Net Neutrality; strengthen GDPR and encryption while rejecting mass surveillance; secure IoT; and balance creator pay with open access."
+    targets: [CH1-GOAL-8]
+    tensions:
+      - status: explicit
+        target: "Creator compensation vs. open internet access"
+        severity: "Moderate"
+        resolution: "Explicitly balance fair creator rewards and sustainable creative industries against broad consumer access and freedom of information."
+    source_ref: "MoP 9.0 CH-1, pp. 42-43"
+
+  - id: CH1-POL-57
+    title: "Cybersecurity cooperation, misinformation accountability, and cyber-defence R&D"
+    action: "Strengthen Europol/EUIPO/platform cybercrime cooperation, combat online harassment and disinformation, hold social media accountable for misinformation like media platforms, protect EU data abroad, and shift military personnel spending toward cyber-defence R&D."
+    targets: [CH1-GOAL-8]
+    cross_refs: ["MoP EU Reform: External security and defence policy reform"]
+    tensions:
+      - status: inferred
+        target: "Freedom of expression online (VAL-1)"
+        severity: "High"
+        resolution: "Apply established media-accountability standards and anti-harassment enforcement transparently rather than arbitrary state censorship."
+    source_ref: "MoP 9.0 CH-1, p. 43"
+
+  - id: CH1-POL-58
+    title: "Ethical, vulnerable-first technology governance and public AI/IoT debate"
+    action: "Adopt a rights-based ethical framework measuring innovation by its benefit to the most vulnerable, and build a political culture/vocabulary to debate emerging AI and IoT challenges."
+    targets: [CH1-GOAL-8]
+    source_ref: "MoP 9.0 CH-1, pp. 43-44"
+
+  - id: CH1-POL-59
+    title: "EU directive mandating migration to FLOSS and public FLOSS platform"
+    action: "Enact a directive requiring EU institutions to migrate to FLOSS, build a public-administration FLOSS platform (Brazil/Canada/Italy models) with mandatory cost/scope assessment before proprietary software, support FLOSS publishers, and audit security/usability."
+    implements: [CH1-HYP-9]
+    tensions:
+      - status: inferred
+        target: VAL-3
+        severity: "Moderate"
+        resolution: "Require scope, cost, security, and usability assessments on the central catalogue while allowing proprietary fallback only where FLOSS is inadequate."
+    source_ref: "MoP 9.0 CH-1, p. 45"
+
+  - id: CH1-POL-60
+    title: "Civil-servant coding literacy, EIRA/ISA interoperability, and public code repos"
+    action: "Train public employees in basic software development, standardize requirements and change management, adopt ISA/EIRA interoperability standards, publish public-administration code on public/European repositories, and manage multilingual data definitions."
+    implements: [CH1-HYP-9]
+    source_ref: "MoP 9.0 CH-1, p. 46"
+
+  - id: CH1-POL-61
+    title: "Raise EU R&D spending to 4% of GDP by 2025 with diverse funding"
+    action: "Exceed the 3% Horizon Europe target by dedicating 4% of EU-wide GDP to research by 2025, mobilizing diverse government, private-foundation, and corporate funding to protect scientific freedom."
+    implements: [CH1-HYP-10]
+    cross_refs: ["MoP EU Reform: Relationship with other multilateral institutions"]
+    source_ref: "MoP 9.0 CH-1, pp. 47-48"
+
+  - id: CH1-POL-62
+    title: "University-industry platforms, EU research institutes, and R&D tax incentives"
+    action: "Build university-industry collaboration platforms, fund EU priority clusters (satellites, renewables), found European institutes (e.g., Informatics Lab), open tech incubators, recruit global researchers, expand open databases, and offer R&D tax exemptions and debt/equity instruments."
+    implements: [CH1-HYP-10]
+    source_ref: "MoP 9.0 CH-1, pp. 48-49"

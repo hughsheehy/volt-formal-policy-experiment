@@ -1,0 +1,467 @@
+challenge:
+  id: CH-2
+  name: "Economic Renaissance"
+  source_doc: "Volt's Mapping of Policies, Edition 9.0 (Challenge 2)"
+  mutable_by_chapters: true
+
+values:
+  - { id: VAL-1, name: "Democracy" }
+  - { id: VAL-2, name: "Subsidiarity" }
+  - { id: VAL-3, name: "Efficiency" }
+  - { id: VAL-4, name: "Transparency" }
+  - { id: VAL-5, name: "Clarity" }
+  - { id: VAL-6, name: "Ease of citizen involvement" }
+
+goals:
+  - id: CH2-GOAL-1
+    title: "Unleash entrepreneurship, SMEs, and accessible finance"
+    description: "Cut cross-border red tape, harmonize fast/low-cost business registration, bridge early-stage funding gaps, and enable second-chance insolvency for honest entrepreneurs."
+    serves: [VAL-3, VAL-6, VAL-2]
+    source_ref: "MoP 9.0 CH-2, pp. 3, 5-8"
+
+  - id: CH2-GOAL-2
+    title: "Foster social entrepreneurship and public-sector service mentality"
+    description: "Standardize and incentivize social enterprises, address wealth concentration, and transform public administrations into fast, digital, paperless service providers."
+    serves: [VAL-3, VAL-4, VAL-6]
+    source_ref: "MoP 9.0 CH-2, pp. 8-10"
+
+  - id: CH2-GOAL-3
+    title: "Build climate resilience and accelerate green, digital, and space innovation"
+    description: "Close climate adaptation financing gaps, boost academic-to-industry R&D transfer, modernize IP/patent rules, and grow green energy, Industry 4.0, and European space integration."
+    serves: [VAL-3, VAL-2, VAL-1]
+    source_ref: "MoP 9.0 CH-2, pp. 3, 9, 11-13"
+
+  - id: CH2-GOAL-4
+    title: "Establish an ethical, sovereign European AI ecosystem"
+    description: "Govern AI with enforceable ethics, explainability, GDPR enforcement, and a Digital Bill of Rights while building European AI R&D, CERAI, an AI-on-demand platform, digital skills, and fast internet."
+    serves: [VAL-1, VAL-4, VAL-3]
+    source_ref: "MoP 9.0 CH-2, pp. 14-18"
+
+  - id: CH2-GOAL-5
+    title: "Shape the future of work and tackle (youth) unemployment"
+    description: "Enable flexible, decentralized, and family-friendly working models, foster cooperatives, shift to preventive lifelong-learning 'Employment Insurance', and build a fluid European Labour Platform."
+    serves: [VAL-6, VAL-3, VAL-1]
+    source_ref: "MoP 9.0 CH-2, pp. 3, 18-25"
+
+  - id: CH2-GOAL-6
+    title: "Guarantee universal social protection and adequate minimum income"
+    description: "Establish poverty-line minimum income and wage floors, universal child benefits, UBI and youth start-up capital pilots, gig-worker social security, and sector-adapted retirement models."
+    serves: [VAL-1, VAL-6, VAL-2]
+    source_ref: "MoP 9.0 CH-2, pp. 3, 26-28"
+
+  - id: CH2-GOAL-7
+    title: "Reduce regional disparities and champion fair, sustainable trade"
+    description: "Replace blind transfers with coordinated structural and human-capital investments in disadvantaged regions, enforce transparent fund monitoring, and redistribute gains from standards-based FTAs."
+    serves: [VAL-2, VAL-4, VAL-1]
+    source_ref: "MoP 9.0 CH-2, pp. 3, 29-31"
+
+  - id: CH2-GOAL-8
+    title: "Harmonise EU taxation, curb evasion, and fund an EU own-resources budget"
+    description: "Simplify individual and corporate taxation, introduce an EU corporate tax and non-EU revenue tax, create a European Tax Authority, and triple the EU budget (~EUR 1 trillion/year) via EU-levied taxes."
+    serves: [VAL-4, VAL-3, VAL-1]
+    source_ref: "MoP 9.0 CH-2, pp. 3, 32-38"
+
+  - id: CH2-GOAL-9
+    title: "Mobilise Europe through smart, safe, and climate-proof transport"
+    description: "Cut transport pollution and road fatalities via clean urban mobility, safe open-source autonomous vehicles, high-speed rail to remote areas, multimodal freight, and climate-proofed infrastructure."
+    serves: [VAL-3, VAL-4, VAL-2]
+    source_ref: "MoP 9.0 CH-2, pp. 3, 38-41"
+
+hypotheses:
+  - id: CH2-HYP-1
+    status: explicit
+    claim: "Fast, low-cost insolvency procedures (2-3 years max) for honest entrepreneurs reduce loss-given-default and increase credit availability across the financial system."
+    assumptions:
+      - "Courts and insolvency regimes can reliably distinguish honest business failure from fraudulent bankruptcy."
+    effects:
+      - target: CH2-GOAL-1
+        direction: "+help"
+        falsified_if: "Faster discharge increases moral hazard or tightens creditor lending standards for start-ups."
+      - target: VAL-3
+        direction: "+help"
+    source_ref: "MoP 9.0 CH-2, p. 7"
+
+  - id: CH2-HYP-2
+    status: explicit
+    claim: "Adequately equipping data protection authorities and helping SMEs comply with GDPR prevents companies from migrating to soft-protection havens and prevents GDPR from privileging large multinationals."
+    assumptions:
+      - "National DPAs coordinate enforcement consistently across Member States."
+    effects:
+      - target: CH2-GOAL-4
+        direction: "+help"
+        falsified_if: "Compliance costs still force SMEs out of data-driven markets despite advisory support."
+      - target: VAL-3
+        direction: "+help"
+    source_ref: "MoP 9.0 CH-2, p. 16"
+
+  - id: CH2-HYP-3
+    status: inferred
+    claim: "De-linking social protection from traditional full-time employment via UBI standards and preventive Employment Insurance prevents AI-driven automation from causing widespread poverty and populist backlash."
+    assumptions:
+      - "Digital-economy and corporate tax revenues can sustainably finance universal social protection."
+    effects:
+      - target: CH2-GOAL-5
+        direction: "+help"
+        falsified_if: "Automation displaces workers faster than retraining or basic-income schemes can absorb."
+      - target: CH2-GOAL-6
+        direction: "+help"
+      - target: VAL-1
+        direction: "+help"
+    source_ref: "MoP 9.0 CH-2, pp. 18-19"
+
+  - id: CH2-HYP-4
+    status: explicit
+    claim: "Fostering cooperatives increases economic resilience during financial crises while strengthening economic democracy, corporate social responsibility, and efficient delivery of goods and services."
+    assumptions:
+      - "Cooperative governance models can scale and access capital competitively alongside traditional corporations."
+    effects:
+      - target: CH2-GOAL-5
+        direction: "+help"
+        falsified_if: "Cooperatives underperform traditional firms in capital-intensive or fast-scaling sectors."
+      - target: VAL-1
+        direction: "+help"
+    source_ref: "MoP 9.0 CH-2, p. 21"
+
+  - id: CH2-HYP-5
+    status: inferred
+    claim: "Combining a single European Labour Platform (expanding EURES and Cedefop) with harmonized qualifications and language/relocation reintegration packages reduces structural skills mismatches across Member States."
+    assumptions:
+      - "Unemployed workers are willing to relocate across borders when language training and financial support are provided."
+    effects:
+      - target: CH2-GOAL-5
+        direction: "+help"
+        falsified_if: "Cross-border mobility remains low due to non-economic cultural/family ties or housing bottlenecks."
+      - target: VAL-3
+        direction: "+help"
+    source_ref: "MoP 9.0 CH-2, pp. 24-25"
+
+  - id: CH2-HYP-6
+    status: explicit
+    claim: "Replacing blind regional transfers with coordinated, transparently monitored EU/Member State investments in human capital and green infrastructure reduces regional disparities while curbing corruption and white-elephant waste."
+    assumptions:
+      - "An EU-wide digital monitoring body can enforce accountability on large infrastructure disbursements."
+    effects:
+      - target: CH2-GOAL-7
+        direction: "+help"
+        falsified_if: "Coordinated programmes still suffer from low local absorption capacity or political capture."
+      - target: VAL-4
+        direction: "+help"
+    source_ref: "MoP 9.0 CH-2, pp. 29-31"
+
+  - id: CH2-HYP-7
+    status: explicit
+    claim: "Pairing free trade agreements with progressive redistribution mechanisms ensures trade gains enrich society as a whole rather than leaving harmed workers and regions behind."
+    assumptions:
+      - "Domestic progressive tax-and-transfer systems can accurately compensate sectors disrupted by trade."
+    effects:
+      - target: CH2-GOAL-7
+        direction: "+help"
+        falsified_if: "Trade-displaced communities experience persistent structural decline despite fiscal transfers."
+      - target: VAL-1
+        direction: "+help"
+    source_ref: "MoP 9.0 CH-2, p. 31"
+
+  - id: CH2-HYP-8
+    status: explicit
+    claim: "Empowering the EU to levy own taxes (corporate, emissions, FTT, VAT) and taxing non-EU multinationals on EU revenues curbs profit-shifting and finances a ~EUR 1 trillion/year EU budget for cyclical stabilization."
+    assumptions:
+      - "Member States agree to transfer partial tax sovereignty and EU revenue-taxation rules withstand trade retaliation."
+    effects:
+      - target: CH2-GOAL-8
+        direction: "+help"
+        falsified_if: "Non-EU firms pass revenue taxes onto European consumers or withdraw services."
+      - target: VAL-2
+        direction: "-hurt"
+        falsified_if: "Tax harmonization leaves Member States sufficient fiscal autonomy via supplementary national rates."
+    source_ref: "MoP 9.0 CH-2, pp. 32-33, 35-36"
+
+  - id: CH2-HYP-9
+    status: explicit
+    claim: "Collecting cross-border corporate taxes through a European Tax Authority (expanding EUROFISC) reduces Member State administrative burdens while recovering evaded multinational taxes more effectively than raw data-sharing alone."
+    assumptions:
+      - "National tax authorities lack the capacity to process cross-border corporate data independently."
+    effects:
+      - target: CH2-GOAL-8
+        direction: "+help"
+        falsified_if: "ETA adds a duplicative bureaucratic layer without increasing net tax recovery."
+      - target: VAL-3
+        direction: "+help"
+    source_ref: "MoP 9.0 CH-2, p. 37"
+
+  - id: CH2-HYP-10
+    status: explicit
+    claim: "Permitting autonomous vehicles once superior to average human drivers—and mandating open-source core software—reduces road deaths, traffic congestion, and natural monopolies while revitalizing rural areas."
+    assumptions:
+      - "EU-wide safety, liability, and cybersecurity standards can be verified reliably before deployment."
+    effects:
+      - target: CH2-GOAL-9
+        direction: "+help"
+        falsified_if: "Open-source requirements deter private R&D investment or AVs fail in complex mixed-traffic environments."
+      - target: VAL-3
+        direction: "+help"
+    source_ref: "MoP 9.0 CH-2, pp. 39-40"
+
+policies:
+  - id: CH2-POL-1
+    title: "Digital One-Stop-Shop & Points of Single Contact"
+    action: "Create an EU-level Digital One-Stop-Shop expanding national Points of Single Contact to automate tax reporting, balance sheets, government interactions, and SME/VC/incubator matching."
+    targets: [CH2-GOAL-1]
+    source_ref: "MoP 9.0 CH-2, p. 5"
+
+  - id: CH2-POL-2
+    title: "Harmonized EUR 1 / 3-day business registration & EU LLC form"
+    action: "Harmonize online company registration across Member States (EUR 1 fee, <=3 working days, max EUR 1,000 for licences) and build an EU-wide 1-day freelancer/LLC procedure combining Societas Europaea and Estonian e-residency."
+    targets: [CH2-GOAL-1]
+    source_ref: "MoP 9.0 CH-2, pp. 5-6"
+
+  - id: CH2-POL-3
+    title: "Paperless micro-enterprise start-up without licensing"
+    action: "Allow micro-enterprises in non-licensed sectors (e.g., coffee shops, hairdressers) to start operations immediately upon online registration without separate licences once legal requirements are met."
+    targets: [CH2-GOAL-1]
+    source_ref: "MoP 9.0 CH-2, p. 6"
+
+  - id: CH2-POL-4
+    title: "European incubator network & SME-startup intermediation"
+    action: "Build a European incubator network (expanding EBN and Startup Europe Club) with tax-privileged advisory roles and an EC-supervised intermediation network linking existing SMEs and start-ups."
+    targets: [CH2-GOAL-1]
+    source_ref: "MoP 9.0 CH-2, p. 6"
+
+  - id: CH2-POL-5
+    title: "European Open Data Platform with unified validation"
+    action: "Upgrade the EU Open Data Portal across mobility, smart cities, production, and tourism, backed by a single data protection policy and a single data validation authority."
+    targets: [CH2-GOAL-1]
+    cross_refs: ["MoP Citizen Empowerment: Foster vibrant, pluralistic and accessible public spheres"]
+    source_ref: "MoP 9.0 CH-2, p. 6"
+
+  - id: CH2-POL-6
+    title: "Second-chance insolvency & unlisted employee stock options"
+    action: "Distinguish honest from dishonest bankruptcies with faster, cheaper discharge (2-3 years max insolvency duration), and grant tax benefits for stock option pools and employee shares in unlisted companies."
+    implements: [CH2-HYP-1]
+    source_ref: "MoP 9.0 CH-2, p. 7"
+
+  - id: CH2-POL-7
+    title: "VC & business angel tax incentives and accredited investor database"
+    action: "Offer monitored capital-gains and loss-relief tax incentives for VC and business angel (EBAN) investments, and establish an independently evaluated EU database of accredited angels, incubators, and VC funds."
+    targets: [CH2-GOAL-1]
+    source_ref: "MoP 9.0 CH-2, pp. 7-8"
+
+  - id: CH2-POL-8
+    title: "Bridge early-stage funding gaps & scale up EIB for 'valleys of death'"
+    action: "Use co-investment funds, government guarantees, SME surplus-reinvestment/job-creation tax incentives, and an expanded EIB mandate (EUR 50k-1M tickets) to fund strategic-industry SMEs, alongside standardized impact-investment rules for institutional investors."
+    targets: [CH2-GOAL-1]
+    source_ref: "MoP 9.0 CH-2, pp. 7-8"
+
+  - id: CH2-POL-9
+    title: "Social entrepreneurship legal forms, certification & inequality taxes"
+    action: "Create standardized EU legal forms, public certification, and HR tax relief for social entrepreneurs; incentivize continuous-learning best practices; and enact progressive inheritance taxes to curb wealth concentration."
+    targets: [CH2-GOAL-2]
+    source_ref: "MoP 9.0 CH-2, pp. 8-9"
+
+  - id: CH2-POL-10
+    title: "Public-administration service KPIs & EU-wide digital ID"
+    action: "Evaluate public offices on time/service KPIs, integrate administrative data via an EU-wide uniform digital ID, and transition to completely paperless processes with harmonized ICT standards."
+    targets: [CH2-GOAL-2]
+    cross_refs: ["MoP Smart State: Administrative effectiveness to reduce waste and improve service quality"]
+    source_ref: "MoP 9.0 CH-2, pp. 9-10"
+
+  - id: CH2-POL-11
+    title: "EU climate-adaptation financing, capacity & equitable incentives"
+    action: "Expand EU public financing for climate adaptation, incentivize equitable private/individual adaptation without widening inequality, build technical planning capacity, and support locally driven climate-resilience actions."
+    targets: [CH2-GOAL-3]
+    source_ref: "MoP 9.0 CH-2, p. 9"
+
+  - id: CH2-POL-12
+    title: "Academic-private R&D transfer, innovation hubs & expert visas"
+    action: "Accelerate applied R&D transfer via joined research hubs, fibre/free-WiFi/public-cloud rollouts, synchronized EU-national research funding, open-data standards, and US-style post-degree expert work visas (e.g., for MINT graduates)."
+    targets: [CH2-GOAL-3]
+    cross_refs: ["MoP Smart State: Support Research"]
+    source_ref: "MoP 9.0 CH-2, pp. 11-12"
+
+  - id: CH2-POL-13
+    title: "Patent reform, import enforcement & startup contract standardization"
+    action: "Penalize imports violating patent standards, set patent-specification deadlines to stop blocking unused inventions, enforce social-contribution compliance on disruptive startups, standardize EU business contracts, and replace costly notary steps with online legal certification."
+    targets: [CH2-GOAL-3]
+    source_ref: "MoP 9.0 CH-2, p. 12"
+
+  - id: CH2-POL-14
+    title: "Single EU energy market, green-tech incentives & innovation sandboxes"
+    action: "Use long-term strategies and fiscal/regulatory 'public weight' for green energy and Industry 4.0, build a single EU renewable energy market, and create transferable regional regulatory-sandbox 'innovation zones' for physical AI/autonomous testing."
+    targets: [CH2-GOAL-3]
+    cross_refs: ["MoP EU Reform: EU neighbourhood policy"]
+    source_ref: "MoP 9.0 CH-2, pp. 12-13"
+
+  - id: CH2-POL-15
+    title: "European space institution integration & international space law"
+    action: "Further integrate EU space bodies and ESA with stable long-term financing to support Industry 4.0 and autonomous infrastructure while advancing international cooperation on space debris, traffic, and non-militarization."
+    targets: [CH2-GOAL-3]
+    cross_refs: ["Volt Space Policy"]
+    source_ref: "MoP 9.0 CH-2, p. 13"
+
+  - id: CH2-POL-16
+    title: "AI ethics guidelines, Coordination Offices & Digital Bill of Rights"
+    action: "Adopt binding AI ethics guidelines (human welfare, transparent AI-content labelling, citizen data ownership), establish High-Level AI Coordination Offices at the EC President's office and Member States, and enact a binding European Digital Bill of Rights enshrining net neutrality and internet access."
+    targets: [CH2-GOAL-4]
+    source_ref: "MoP 9.0 CH-2, p. 15"
+
+  - id: CH2-POL-17
+    title: "Effective GDPR enforcement & SME compliance support"
+    action: "Adequately equip data protection authorities to enforce GDPR consistently across the EU and assist SMEs with complex compliance requirements."
+    implements: [CH2-HYP-2]
+    source_ref: "MoP 9.0 CH-2, p. 16"
+
+  - id: CH2-POL-18
+    title: "Explainable AI regulation, Auditing Institution & autonomous weapons ban"
+    action: "Mandate explainable, trustworthy AI for high-risk/public-impact decisions overseen by a new European AI Auditing Institution and Certification Institutes; support CERAI AI-cybersecurity streams; and pursue a UN-level ban on lethal autonomous weapons."
+    targets: [CH2-GOAL-4]
+    source_ref: "MoP 9.0 CH-2, p. 16"
+
+  - id: CH2-POL-19
+    title: "3% digital turnover tax on large digital companies"
+    action: "Support the EC proposal for a 3% turnover tax on large digital companies in the EU country where turnover is generated to curb profit-shifting to tax havens."
+    targets: [CH2-GOAL-4, CH2-GOAL-8]
+    source_ref: "MoP 9.0 CH-2, p. 16"
+
+  - id: CH2-POL-20
+    title: "CERAI, EUR 20B/yr AI R&D, AI-on-demand platform & Venture EU"
+    action: "Invest EUR 20B/year in EU AI R&D, establish a CERN-like Center for European Research on AI (CERAI), build an AI-on-demand platform across 400+ Digital Innovation Hubs, scale EIB AI funding to EUR 1B/year, and launch the EUR 2.1B Venture EU VC fund-of-funds."
+    targets: [CH2-GOAL-4]
+    source_ref: "MoP 9.0 CH-2, pp. 17-18"
+
+  - id: CH2-POL-21
+    title: "Digital/AI skills from kindergarten & rural 'Fast Internet' standards"
+    action: "Scale up digital, coding, and digital-wellbeing education starting in kindergarten using adaptive AI tools, and enforce EU-wide minimum standards for high-speed internet coverage, net neutrality, and rural co-investment."
+    targets: [CH2-GOAL-4]
+    source_ref: "MoP 9.0 CH-2, pp. 17-18"
+
+  - id: CH2-POL-22
+    title: "De-linked AI social protection, Employment Insurance & Work 4.0"
+    action: "Establish EU-wide UBI standards and universal social security for AI-related job loss, shift from unemployment to preventive 'Employment Insurance' with accredited lifelong learning, and launch a European 'Work 4.0' consultation drawing on Danish flexicurity."
+    implements: [CH2-HYP-3]
+    source_ref: "MoP 9.0 CH-2, pp. 18-19"
+
+  - id: CH2-POL-23
+    title: "Working Time Choice Act, cross-border tax flexibility & work-hour reduction"
+    action: "Enact an EU Working Time Choice Act protecting gig, crowd, and self-employed workers; reform rigid cross-border double-taxation rules; and pilot 'more-people-working-less' working-hour reduction models."
+    targets: [CH2-GOAL-5]
+    source_ref: "MoP 9.0 CH-2, pp. 19-21"
+
+  - id: CH2-POL-24
+    title: "Family Working Time, equal parental leave & in-house childcare"
+    action: "Introduce up to 3 years of Family Working Time (e.g., 80% part-time with degressive wage compensation), equal paid maternity/paternity leave plus shareable leave, and incentives for in-house childcare."
+    targets: [CH2-GOAL-5]
+    source_ref: "MoP 9.0 CH-2, p. 21"
+
+  - id: CH2-POL-25
+    title: "Foster European cooperative societies"
+    action: "Promote cooperatives (such as European cooperative societies) as resilient, democratic, profit-sharing enterprises with high labour standards."
+    implements: [CH2-HYP-4]
+    source_ref: "MoP 9.0 CH-2, p. 21"
+
+  - id: CH2-POL-26
+    title: "Short-time work subsidies, digital remote work & Civic fellowship"
+    action: "Deploy temporary subsidized work-share programmes in crisis-hit sectors, pilot device-lending/library remote-work training, enact a Netherlands-style right to telework, standardize dual vocational training, and create a paid 1-year EU 'Civic fellowship'."
+    targets: [CH2-GOAL-5]
+    source_ref: "MoP 9.0 CH-2, p. 22"
+
+  - id: CH2-POL-27
+    title: "Erasmus Pro, Individual Long-Term Accounts & youth re-skilling"
+    action: "Create an EU-wide accredited educational umbrella programme, adopt Erasmus Pro (200,000 two-year apprenticeships/year, EUR 5B/year) and Individual Long-Term Learning Accounts, retrain shrinking-sector workers via MOOCs, standardize YEI analytics, fund regional artisanal training and youth mentoring, and pilot shortage-prediction algorithms."
+    targets: [CH2-GOAL-5]
+    source_ref: "MoP 9.0 CH-2, pp. 23-24"
+
+  - id: CH2-POL-28
+    title: "European Labour Platform, harmonized qualifications & EU labour contract"
+    action: "Expand EURES and Cedefop into a real-time European Labour Platform paired with a language/relocation reintegration package, pilot a 'European' labour contract, harmonize qualifications, and cut cross-border worker administrative burdens."
+    implements: [CH2-HYP-5]
+    source_ref: "MoP 9.0 CH-2, pp. 24-25"
+
+  - id: CH2-POL-29
+    title: "Minimum income above 40% median-income poverty line & child benefits"
+    action: "Strengthen minimum wages to exceed 40% of median income (regionally differentiated), back an EU Minimum Income Directive (covering business creation/social activity and gender budgeting), and harmonize universal minimum child benefits."
+    targets: [CH2-GOAL-6]
+    cross_refs: ["MoP Social Equality: Alleviate poverty, Social benefits and healthcare"]
+    source_ref: "MoP 9.0 CH-2, p. 26"
+
+  - id: CH2-POL-30
+    title: "Large-scale UBI & youth start-up capital ('social inheritance') pilots"
+    action: "Conduct large-scale experiments with Unconditional Basic Income (UBI) and with unconditional youth start-up capital (tiered from grant to soft loan by parental wealth)."
+    implements: [CH2-HYP-3]
+    source_ref: "MoP 9.0 CH-2, p. 27"
+
+  - id: CH2-POL-31
+    title: "Gig-worker social security & sector-differentiated retirement"
+    action: "Integrate gig/self-employed workers into statutory pension insurance (with opt-out for existing occupational schemes and start-up contribution relief), differentiate retirement ages by physical job demands, and promote part-time work for the elderly."
+    targets: [CH2-GOAL-6]
+    source_ref: "MoP 9.0 CH-2, pp. 27-28"
+
+  - id: CH2-POL-32
+    title: "Coordinated regional investments, ARRA-style monitoring & education shift"
+    action: "Replace blind transfers with coordinated EU-Member State investments (high-speed rail, clean energy, rural connectivity, potentially ECB-bond financed), build an EU-wide digital fund-monitoring body, transfer advanced tech/skills to lagging regions, and reorient cohesion funds from oversized infrastructure to schools, universities, and training."
+    implements: [CH2-HYP-6]
+    source_ref: "MoP 9.0 CH-2, pp. 29-31"
+
+  - id: CH2-POL-33
+    title: "Standards-enforcing FTAs & progressive trade-gain redistribution"
+    action: "Negotiate fair, sustainable FTAs with major global powers enforcing EU quality standards and civil rights, paired with progressive taxation/redistribution mechanisms so all citizens share trade gains."
+    implements: [CH2-HYP-7]
+    cross_refs: ["MoP EU Reform: Foreign & Neighbourhood Policy Reform"]
+    source_ref: "MoP 9.0 CH-2, p. 31"
+
+  - id: CH2-POL-34
+    title: "EU own-resources taxes to triple the EU budget (~EUR 1 trillion/year)"
+    action: "Empower the EU to levy own taxes (emissions, FTT, EU VAT, shared corporate tax) to finance a ~EUR 1 trillion/year EU budget (3x MFF 2021-2027) independent of Member State contributions for investment and cyclical stabilization."
+    implements: [CH2-HYP-8]
+    tensions:
+      - status: explicit
+        target: VAL-2
+        severity: "High"
+        resolution: "Explicitly acknowledged as a fierce integration battle; implemented gradually, measure by measure, with Member States retaining supplementary state-level rates."
+    source_ref: "MoP 9.0 CH-2, pp. 32-33"
+
+  - id: CH2-POL-35
+    title: "Individual tax simplification, SME investment relief & EU FTT"
+    action: "Simplify tax returns, lower taxes on SME dividends/interest, raise household SME-investment deductions to EUR 30k, cut low/middle-income tax burdens, curb cash transactions (with privacy & low card-fee rules), publish sectoral evasion data, and enact an EU Financial Transaction Tax (0.05% derivatives / 0.021% other)."
+    targets: [CH2-GOAL-8]
+    source_ref: "MoP 9.0 CH-2, pp. 32-33, 35"
+
+  - id: CH2-POL-36
+    title: "Common corporate tax base, baseline rate, beneficial-owner registry & startup relief"
+    action: "Establish an EU-wide corporate tax base and origin-of-income rules, an EU baseline corporate tax rate and band, BEPS-complementary corporate monitoring, a compulsory public beneficial-ownership registry, deductible social charges for 3 profit years, size-progressive rates, and 5-year startup tax cuts."
+    targets: [CH2-GOAL-8]
+    source_ref: "MoP 9.0 CH-2, pp. 33-34"
+
+  - id: CH2-POL-37
+    title: "EU corporate tax (15% min) & non-EU multinational revenue taxation"
+    action: "Transfer tax authority to the EU for EU firms (>EUR 50M revenue in >2 Member States) at a 15% minimum rate, and tax non-EU multinationals (>EUR 500M global, >EUR 50M EU turnover, <15% flat rate) on EU revenues with loss carry-forward."
+    implements: [CH2-HYP-8]
+    contested_contradictions:
+      - status: inferred
+        claimed_conflict: "Taxation of loss-making or low-margin firms via revenue tax"
+        argument: "Taxing turnover rather than profits could penalize capital-intensive or start-up-phase multinationals."
+        response_type: "condition_gate"
+        response: "Firms can opt for profit taxation by moving their HQ to the EU or proving margin thresholds, and loss-making firms may carry losses forward."
+    source_ref: "MoP 9.0 CH-2, pp. 35-36"
+
+  - id: CH2-POL-38
+    title: "Establish European Tax Authority (ETA) & CCCTB"
+    action: "Create a European Tax Authority expanding EUROFISC to collect group-level taxes (CCCTB) for corporations active in >=3 Member States, audit high-turnover/low-profit firms, oversee EU-sanctioned state aid, and provide cross-border digital tax-transaction retrieval."
+    implements: [CH2-HYP-9]
+    source_ref: "MoP 9.0 CH-2, pp. 37-38"
+
+  - id: CH2-POL-39
+    title: "Clean urban/next-gen mobility & high-speed rail to remote areas"
+    action: "Promote hybrid buses, Copenhagen-style bike infrastructure, electric/solar transport, and electrified/solar roads; map regional infrastructure productivity; and invest in high-speed rail and airport-city links connecting remote areas (e.g., Sicily) using low-interest-rate surplus capacity and welfare-multiplier assessments."
+    targets: [CH2-GOAL-9]
+    source_ref: "MoP 9.0 CH-2, pp. 39-41"
+
+  - id: CH2-POL-40
+    title: "EU autonomous-vehicle framework with open-source core software"
+    action: "Enable AV sandbox testing, set EU safety/liability/performance rules, mandate open-source core AV software (HD maps, decision algorithms, cybersecurity) to prevent natural monopolies, and permit AVs once superior to average human drivers."
+    implements: [CH2-HYP-10]
+    source_ref: "MoP 9.0 CH-2, pp. 39-40"
+
+  - id: CH2-POL-41
+    title: "Multimodal freight shift, transport-subsidy transparency & climate-proofing"
+    action: "Shift road freight to rail and inland waterways via trans-shipment hub subsidies, longer freight trains, and lower rail access charges; require public financial audits and profit-distribution caps on subsidized transport operators; and climate-proof all infrastructure investments."
+    targets: [CH2-GOAL-9]
+    source_ref: "MoP 9.0 CH-2, p. 41"
