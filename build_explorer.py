@@ -6,6 +6,11 @@ from pathlib import Path
 
 BASE = Path(__file__).resolve().parent
 DATA = json.loads((BASE / "data.json").read_text(encoding="utf-8"))
+RAW_YAML = {
+    m["file"]: (BASE / "output" / m["file"]).read_text(encoding="utf-8")
+    for m in DATA["modules"]
+    if (BASE / "output" / m["file"]).exists()
+}
 
 HTML_TEMPLATE = r"""<!DOCTYPE html>
 <html lang="en">
@@ -32,9 +37,11 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
       <nav class="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap pb-1 sm:pb-0">
         <button data-tab="policies" class="tab-btn text-xs px-3 py-1.5 rounded-md font-medium border cursor-pointer">Policies</button>
-        <button data-tab="hypotheses" class="tab-btn text-xs px-3 py-1.5 rounded-md font-medium border cursor-pointer">Hypotheses &amp; Goals</button>
+        <button data-tab="values" class="tab-btn text-xs px-3 py-1.5 rounded-md font-medium border cursor-pointer">Values &amp; Goals</button>
+        <button data-tab="hypotheses" class="tab-btn text-xs px-3 py-1.5 rounded-md font-medium border cursor-pointer">Hypotheses</button>
         <button data-tab="tensions" class="tab-btn text-xs px-3 py-1.5 rounded-md font-medium border cursor-pointer">Hotspots &amp; Tensions</button>
         <button data-tab="modules" class="tab-btn text-xs px-3 py-1.5 rounded-md font-medium border cursor-pointer">Modules</button>
+        <button data-tab="yaml" class="tab-btn text-xs px-3 py-1.5 rounded-md font-medium border cursor-pointer">Raw YAML</button>
       </nav>
     </header>
 
@@ -71,7 +78,10 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         <!-- TAB 1: POLICIES -->
         <div id="view-policies" class="space-y-2 max-h-[72vh] overflow-y-auto pr-1"></div>
 
-        <!-- TAB 2: HYPOTHESES & GOALS -->
+        <!-- TAB 2: VALUES & GOALS -->
+        <div id="view-values" class="hidden space-y-4 max-h-[72vh] overflow-y-auto pr-1"></div>
+
+        <!-- TAB 3: HYPOTHESES -->
         <div id="view-hypotheses" class="hidden space-y-4 max-h-[72vh] overflow-y-auto pr-1"></div>
 
         <!-- TAB 3: HOTSPOTS & TENSIONS -->
@@ -79,6 +89,26 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
         <!-- TAB 4: MODULES -->
         <div id="view-modules" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+
+        <!-- TAB 5: RAW YAML -->
+        <div id="view-yaml" class="hidden space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2 border-b border-slate-800">
+            <select id="yaml-file-select" class="text-xs px-2.5 py-1.5 rounded-md bg-slate-950 border border-slate-700 text-slate-100 max-w-full"></select>
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <div class="flex items-center gap-1">
+                <input id="yaml-search" type="text" placeholder="Find in YAML..."
+                  class="text-xs px-2.5 py-1 rounded-md bg-slate-950 border border-slate-700 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500 w-36 sm:w-44" />
+                <span id="yaml-match-count" class="text-[11px] text-slate-400 px-1 min-w-[3.5rem] text-center"></span>
+                <button onclick="stepYamlMatch(-1)" title="Previous match" class="text-xs px-1.5 py-1 rounded border border-slate-700 bg-slate-950 text-slate-300 hover:border-indigo-500 cursor-pointer">▲</button>
+                <button onclick="stepYamlMatch(1)" title="Next match" class="text-xs px-1.5 py-1 rounded border border-slate-700 bg-slate-950 text-slate-300 hover:border-indigo-500 cursor-pointer">▼</button>
+              </div>
+              <button id="yaml-copy-btn" onclick="copyYaml()" class="text-xs px-2.5 py-1 rounded border border-slate-700 bg-slate-950 text-slate-200 hover:border-indigo-500 cursor-pointer">Copy</button>
+              <button onclick="downloadYaml()" class="text-xs px-2.5 py-1 rounded border border-slate-700 bg-slate-950 text-slate-200 hover:border-indigo-500 cursor-pointer">Download</button>
+            </div>
+          </div>
+          <div id="yaml-meta" class="text-[11px] text-slate-400 flex items-center justify-between"></div>
+          <div id="yaml-viewer" class="max-h-[64vh] overflow-auto rounded-md border border-slate-800 bg-slate-950 font-mono text-xs leading-5"></div>
+        </div>
 
       </main>
 
@@ -92,14 +122,19 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
   <script>
     const DATA = __DATA_JSON__;
+    const RAW_YAML = __RAW_YAML_JSON__;
     const GOALS = Object.fromEntries(DATA.goals.map(g => [g.id, g]));
     const HYPS = Object.fromEntries(DATA.hypotheses.map(h => [h.id, h]));
     const POLS = Object.fromEntries(DATA.policies.map(p => [p.id, p]));
     const VALS = Object.fromEntries(DATA.values.map(v => [v.id, v]));
+    const MOD_BY_ID = Object.fromEntries(DATA.modules.map(m => [m.id, m]));
 
     let activeTab = "policies";
     let selected = { kind: "policy", id: DATA.policies[0]?.id };
     const falsifiedHyps = new Set();
+    let yamlMatches = [];
+    let yamlMatchIdx = -1;
+    let yamlHighlightLine = -1;
 
     function esc(s) {
       return String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
@@ -111,11 +146,17 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
     function initFilters() {
       const modSel = document.getElementById("module-filter");
+      const yamlSel = document.getElementById("yaml-file-select");
       DATA.modules.forEach(m => {
         const opt = document.createElement("option");
         opt.value = m.id;
         opt.textContent = `${m.id}: ${m.name} (${m.pol_count})`;
         modSel.appendChild(opt);
+
+        const yopt = document.createElement("option");
+        yopt.value = m.file;
+        yopt.textContent = `${m.id}: ${m.name} — output/${m.file}`;
+        yamlSel.appendChild(yopt);
       });
       document.getElementById("corpus-badge").textContent =
         `${DATA.policies.length} Policies · ${DATA.goals.length} Goals · ${DATA.hypotheses.length} Hypotheses`;
@@ -185,6 +226,79 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           </div>
         `;
       }).join("");
+    }
+
+    function renderValuesAndGoals() {
+      const q = document.getElementById("search-input").value.trim().toLowerCase();
+      const mod = document.getElementById("module-filter").value;
+      const valStats = {};
+      DATA.values.forEach(v => valStats[v.id] = { goals: 0, help: 0, hurt: 0 });
+      DATA.goals.forEach(g => (g.serves || []).forEach(vid => { if (valStats[vid]) valStats[vid].goals++; }));
+      DATA.hypotheses.forEach(h => (h.effects || []).forEach(e => {
+        if (valStats[e.target]) {
+          if (e.direction === "+help") valStats[e.target].help++;
+          if (e.direction === "-hurt") valStats[e.target].hurt++;
+        }
+      }));
+
+      const goals = DATA.goals.filter(g => {
+        if (mod && g.module_id !== mod) return false;
+        if (q && !`${g.id} ${g.title} ${g.description} ${g.module_id}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      const el = document.getElementById("view-values");
+      el.innerHTML = `
+        <div class="space-y-2">
+          <div>
+            <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-400">Guiding Principles / Axioms (${DATA.values.length})</h2>
+            <p class="text-[11px] text-slate-500 mt-0.5">Volt's 6 foundational principles from the schema. Goals serve these principles, and hypotheses predict +help / -hurt effects on them.</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+            ${DATA.values.map(v => {
+              const s = valStats[v.id];
+              const isSel = selected.kind === "value" && selected.id === v.id;
+              return `
+                <div onclick="selectItem('value','${v.id}')" class="p-3 rounded-md border cursor-pointer transition-colors ${
+                  isSel ? "border-violet-500 bg-slate-800" : "border-slate-800 bg-slate-950 hover:border-violet-500"
+                }">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-mono font-bold text-violet-400">${esc(v.id)}</span>
+                    <span class="text-[11px] text-slate-400">${s.goals} goals</span>
+                  </div>
+                  <div class="text-xs font-semibold text-white mt-1">${esc(v.name)}</div>
+                  <div class="flex gap-2 text-[11px] mt-1.5">
+                    <span class="text-emerald-400">+help: ${s.help}</span>
+                    <span class="text-rose-400">-hurt: ${s.hurt}</span>
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </div>
+        <div class="space-y-2 pt-2">
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-400">Goals (${goals.length})</h2>
+          ${goals.length ? goals.map(g => {
+            const isSel = selected.kind === "goal" && selected.id === g.id;
+            return `
+              <div onclick="selectItem('goal','${g.id}')" class="p-3 rounded-md border cursor-pointer transition-colors ${
+                isSel ? "border-sky-500 bg-slate-800" : "border-slate-800 bg-slate-950 hover:border-slate-600"
+              }">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span class="text-xs font-mono font-bold text-sky-400">${esc(g.id)}</span>
+                    <span class="text-xs text-slate-400">${esc(g.module_id)}</span>
+                  </div>
+                  <span class="text-xs text-slate-500">${esc(g.source_ref)}</span>
+                </div>
+                <div class="text-xs font-semibold text-slate-100 mt-1">${esc(g.title)}</div>
+                <p class="text-xs text-slate-400 mt-0.5 line-clamp-2">${esc(g.description)}</p>
+                ${(g.serves || []).length ? `<div class="flex flex-wrap gap-1 mt-1.5">${g.serves.map(vid => `<span class="text-[11px] px-1.5 py-0.5 rounded border border-violet-800 text-violet-300">${esc(vid)}</span>`).join("")}</div>` : ""}
+              </div>
+            `;
+          }).join("") : `<div class="text-xs text-slate-400 py-6 text-center">No matching goals found.</div>`}
+        </div>
+      `;
     }
 
     function renderHypotheses() {
@@ -296,7 +410,10 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
             }">${m.mutable_by_chapters ? "Chapter-Adaptable" : "Immutable"}</span>
           </div>
           <div class="text-xs font-semibold text-white">${esc(m.name)}</div>
-          <div class="text-xs text-slate-400">${m.goal_count} Goals · ${m.hyp_count} Hypotheses · ${m.pol_count} Policies</div>
+          <div class="flex items-center justify-between gap-2 pt-0.5">
+            <span class="text-xs text-slate-400">${m.goal_count} Goals · ${m.hyp_count} Hypotheses · ${m.pol_count} Policies</span>
+            <button onclick="event.stopPropagation(); openYamlForModule('${m.id}')" class="text-[11px] px-2 py-0.5 rounded border border-slate-700 text-slate-300 hover:border-indigo-500 hover:text-white cursor-pointer shrink-0">View YAML</button>
+          </div>
         </div>
       `).join("");
     }
@@ -311,7 +428,10 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           <div class="pb-2 border-b border-slate-800">
             <div class="flex items-center justify-between gap-2">
               <span class="font-mono font-bold text-indigo-400">${esc(p.id)}</span>
-              <span class="text-slate-400">${esc(p.source_ref)}</span>
+              <div class="flex items-center gap-2">
+                <span class="text-slate-400">${esc(p.source_ref)}</span>
+                <button onclick="openYamlForItem('${p.module_id}','${p.id}')" class="px-1.5 py-0.5 rounded border border-slate-700 text-slate-300 hover:border-indigo-500 hover:text-white cursor-pointer">YAML</button>
+              </div>
             </div>
             <h2 class="text-sm font-semibold text-white mt-1">${esc(p.title)}</h2>
             <div class="text-slate-400 mt-0.5">${esc(p.module_id)} · ${esc(p.module_name)}</div>
@@ -334,9 +454,9 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
               <div class="font-semibold uppercase tracking-wider text-slate-400">Direct Goals</div>
               ${p.targets.map(gid => {
                 const g = GOALS[gid];
-                return `<div class="p-2 rounded border border-slate-800 bg-slate-950">
+                return `<button onclick="selectItem('goal','${gid}')" class="block w-full text-left p-2 rounded border border-slate-800 bg-slate-950 hover:border-sky-500 cursor-pointer">
                   <span class="font-mono font-bold text-sky-400">${esc(gid)}</span>: ${esc(g?.title || "")}
-                </div>`;
+                </button>`;
               }).join("")}
             </div>` : ""}
           ${(p.tensions || []).length ? `
@@ -371,9 +491,12 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         const linkedPols = DATA.policies.filter(p => (p.implements || []).includes(h.id));
         el.innerHTML = `
           <div class="pb-2 border-b border-slate-800">
-            <div class="flex items-center justify-between">
+            <div class="flex items-center justify-between gap-2">
               <span class="font-mono font-bold text-emerald-400">${esc(h.id)}</span>
-              <span class="text-slate-400">${esc(h.source_ref)}</span>
+              <div class="flex items-center gap-2">
+                <span class="text-slate-400">${esc(h.source_ref)}</span>
+                <button onclick="openYamlForItem('${h.module_id}','${h.id}')" class="px-1.5 py-0.5 rounded border border-slate-700 text-slate-300 hover:border-indigo-500 hover:text-white cursor-pointer">YAML</button>
+              </div>
             </div>
             <div class="text-slate-400 mt-0.5">${esc(h.module_id)} · status: ${esc(h.status)}</div>
           </div>
@@ -389,10 +512,16 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           ${(h.effects || []).length ? `
             <div class="space-y-1">
               <div class="font-semibold uppercase tracking-wider text-slate-400">Predicted Effects</div>
-              ${h.effects.map(e => `<div class="p-2 rounded border border-slate-800 bg-slate-950 space-y-0.5">
-                <div class="flex justify-between"><span class="font-mono text-sky-400">${esc(e.target)}</span><span class="${e.direction==="+help"?"text-emerald-400":"text-rose-400"}">${esc(e.direction)}</span></div>
-                ${e.falsified_if ? `<div class="text-slate-400"><strong>Falsified if:</strong> ${esc(e.falsified_if)}</div>` : ""}
-              </div>`).join("")}
+              ${h.effects.map(e => {
+                const tgtKind = VALS[e.target] ? "value" : GOALS[e.target] ? "goal" : null;
+                const tgtEl = tgtKind
+                  ? `<button onclick="selectItem('${tgtKind}','${e.target}')" class="font-mono text-sky-400 hover:underline cursor-pointer">${esc(e.target)}</button>`
+                  : `<span class="font-mono text-sky-400">${esc(e.target)}</span>`;
+                return `<div class="p-2 rounded border border-slate-800 bg-slate-950 space-y-0.5">
+                  <div class="flex justify-between">${tgtEl}<span class="${e.direction==="+help"?"text-emerald-400":"text-rose-400"}">${esc(e.direction)}</span></div>
+                  ${e.falsified_if ? `<div class="text-slate-400"><strong>Falsified if:</strong> ${esc(e.falsified_if)}</div>` : ""}
+                </div>`;
+              }).join("")}
             </div>` : ""}
           <div class="space-y-1">
             <div class="font-semibold uppercase tracking-wider text-slate-400">Dependent Policies (${linkedPols.length})</div>
@@ -400,6 +529,93 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
               <span class="font-mono text-indigo-400">${esc(p.id)}</span> ${esc(p.title)}
             </button>`).join("")}
           </div>
+        `;
+      } else if (selected.kind === "goal") {
+        const g = GOALS[selected.id];
+        if (!g) return;
+        const linkedHyps = DATA.hypotheses.filter(h => (h.effects || []).some(e => e.target === g.id));
+        const directPols = DATA.policies.filter(p => (p.targets || []).includes(g.id));
+        el.innerHTML = `
+          <div class="pb-2 border-b border-slate-800">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono font-bold text-sky-400">${esc(g.id)}</span>
+              <div class="flex items-center gap-2">
+                <span class="text-slate-400">${esc(g.source_ref)}</span>
+                <button onclick="openYamlForItem('${g.module_id}','${g.id}')" class="px-1.5 py-0.5 rounded border border-slate-700 text-slate-300 hover:border-indigo-500 hover:text-white cursor-pointer">YAML</button>
+              </div>
+            </div>
+            <h2 class="text-sm font-semibold text-white mt-1">${esc(g.title)}</h2>
+            <div class="text-slate-400 mt-0.5">${esc(g.module_id)} · ${esc(g.module_name)}</div>
+          </div>
+          <p class="text-slate-200 leading-relaxed">${esc(g.description)}</p>
+          ${(g.serves || []).length ? `
+            <div class="space-y-1">
+              <div class="font-semibold uppercase tracking-wider text-slate-400">Serves Guiding Principles</div>
+              <div class="flex flex-wrap gap-1.5">
+                ${g.serves.map(vid => {
+                  const v = VALS[vid];
+                  return `<button onclick="selectItem('value','${vid}')" class="px-2 py-1 rounded border border-violet-800 bg-violet-950/30 text-violet-300 hover:border-violet-500 cursor-pointer">${esc(vid)}: ${esc(v?.name || "")}</button>`;
+                }).join("")}
+              </div>
+            </div>` : ""}
+          ${linkedHyps.length ? `
+            <div class="space-y-1">
+              <div class="font-semibold uppercase tracking-wider text-slate-400">Hypotheses Targeting Goal (${linkedHyps.length})</div>
+              ${linkedHyps.map(h => `<button onclick="selectItem('hyp','${h.id}')" class="block w-full text-left p-2 rounded border border-slate-800 bg-slate-950 hover:border-emerald-500 cursor-pointer">
+                <span class="font-mono font-bold text-emerald-400">${esc(h.id)}</span>
+                <div class="text-slate-300 mt-0.5">${esc(h.claim)}</div>
+              </button>`).join("")}
+            </div>` : ""}
+          ${directPols.length ? `
+            <div class="space-y-1">
+              <div class="font-semibold uppercase tracking-wider text-slate-400">Direct Policies (${directPols.length})</div>
+              ${directPols.map(p => `<button onclick="selectItem('policy','${p.id}')" class="block w-full text-left p-1.5 rounded border border-slate-800 bg-slate-950 hover:border-indigo-500 cursor-pointer">
+                <span class="font-mono text-indigo-400">${esc(p.id)}</span> ${esc(p.title)}
+              </button>`).join("")}
+            </div>` : ""}
+        `;
+      } else if (selected.kind === "value") {
+        const v = VALS[selected.id];
+        if (!v) return;
+        const servingGoals = DATA.goals.filter(g => (g.serves || []).includes(v.id));
+        const effectHyps = DATA.hypotheses.filter(h => (h.effects || []).some(e => e.target === v.id));
+        const tensionPols = DATA.policies.filter(p => (p.tensions || []).some(t => {
+          const tgt = String(t.target || "");
+          return tgt.includes(v.id) || tgt.toLowerCase().includes(v.name.toLowerCase());
+        }));
+        el.innerHTML = `
+          <div class="pb-2 border-b border-slate-800">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono font-bold text-violet-400">${esc(v.id)}</span>
+              <span class="text-slate-400">Guiding Principle / Axiom</span>
+            </div>
+            <h2 class="text-sm font-semibold text-white mt-1">${esc(v.name)}</h2>
+          </div>
+          <div class="space-y-1">
+            <div class="font-semibold uppercase tracking-wider text-slate-400">Goals Serving ${esc(v.id)} (${servingGoals.length})</div>
+            <div class="max-h-48 overflow-y-auto space-y-1 pr-1">
+              ${servingGoals.map(g => `<button onclick="selectItem('goal','${g.id}')" class="block w-full text-left p-1.5 rounded border border-slate-800 bg-slate-950 hover:border-sky-500 cursor-pointer">
+                <span class="font-mono text-sky-400">${esc(g.id)}</span> ${esc(g.title)}
+              </button>`).join("")}
+            </div>
+          </div>
+          <div class="space-y-1">
+            <div class="font-semibold uppercase tracking-wider text-slate-400">Hypothesis Effects (${effectHyps.length})</div>
+            <div class="max-h-40 overflow-y-auto space-y-1 pr-1">
+              ${effectHyps.map(h => `<button onclick="selectItem('hyp','${h.id}')" class="block w-full text-left p-1.5 rounded border border-slate-800 bg-slate-950 hover:border-emerald-500 cursor-pointer">
+                <span class="font-mono text-emerald-400">${esc(h.id)}</span> ${esc(h.claim)}
+              </button>`).join("")}
+            </div>
+          </div>
+          ${tensionPols.length ? `
+            <div class="space-y-1">
+              <div class="font-semibold uppercase tracking-wider text-slate-400">Policies with Tensions (${tensionPols.length})</div>
+              <div class="max-h-40 overflow-y-auto space-y-1 pr-1">
+                ${tensionPols.map(p => `<button onclick="selectItem('policy','${p.id}')" class="block w-full text-left p-1.5 rounded border border-slate-800 bg-slate-950 hover:border-amber-500 cursor-pointer">
+                  <span class="font-mono text-indigo-400">${esc(p.id)}</span> ${esc(p.title)}
+                </button>`).join("")}
+              </div>
+            </div>` : ""}
         `;
       }
     }
@@ -426,9 +642,129 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       renderAll();
     }
 
+    function highlightYamlLine(line, query) {
+      const escaped = esc(line);
+      let html;
+      if (/^\s*#/.test(line)) {
+        html = `<span class="text-slate-500 italic">${escaped}</span>`;
+      } else {
+        const m = escaped.match(/^(\s*(?:-\s+)?)([a-zA-Z0-9_]+)(:)(.*)$/);
+        if (m) {
+          html = `${m[1]}<span class="text-sky-400">${m[2]}</span><span class="text-slate-500">${m[3]}</span>${m[4]}`;
+        } else {
+          html = escaped;
+        }
+      }
+      if (query) {
+        const qEsc = esc(query).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        const re = new RegExp(qEsc, "gi");
+        html = html.split(/(<[^>]+>)/g).map(part =>
+          part.startsWith("<") ? part : part.replace(re, match => `<mark class="bg-amber-400/30 text-amber-200 rounded px-0.5">${match}</mark>`)
+        ).join("");
+      }
+      return html || " ";
+    }
+
+    function renderYaml(scrollToLine = -1) {
+      const file = document.getElementById("yaml-file-select").value;
+      const text = RAW_YAML[file] || "";
+      const lines = text.split("\n");
+      const query = document.getElementById("yaml-search").value.trim();
+      const qLower = query.toLowerCase();
+
+      yamlMatches = [];
+      if (qLower) {
+        lines.forEach((ln, idx) => {
+          if (ln.toLowerCase().includes(qLower)) yamlMatches.push(idx);
+        });
+      }
+      if (scrollToLine >= 0) {
+        yamlHighlightLine = scrollToLine;
+      } else if (yamlMatches.length > 0) {
+        if (yamlMatchIdx < 0 || yamlMatchIdx >= yamlMatches.length) yamlMatchIdx = 0;
+        yamlHighlightLine = yamlMatches[yamlMatchIdx];
+      } else {
+        yamlMatchIdx = -1;
+        yamlHighlightLine = -1;
+      }
+
+      document.getElementById("yaml-match-count").textContent =
+        qLower ? (yamlMatches.length ? `${yamlMatchIdx + 1}/${yamlMatches.length}` : "0/0") : "";
+      document.getElementById("yaml-meta").innerHTML =
+        `<span>output/${esc(file)}</span><span>${lines.length.toLocaleString()} lines · ${(text.length / 1024).toFixed(1)} KB</span>`;
+
+      const viewer = document.getElementById("yaml-viewer");
+      viewer.innerHTML = lines.map((ln, idx) => {
+        const isTarget = idx === yamlHighlightLine;
+        return `<div id="yaml-line-${idx}" class="flex ${isTarget ? "bg-indigo-950/70 ring-1 ring-inset ring-indigo-500/60" : "hover:bg-slate-900/70"}">` +
+          `<span class="select-none text-slate-600 text-right pr-3 pl-2 w-12 shrink-0 border-r border-slate-800/80">${idx + 1}</span>` +
+          `<span class="whitespace-pre px-3 text-slate-200">${highlightYamlLine(ln, query)}</span>` +
+          `</div>`;
+      }).join("");
+
+      if (yamlHighlightLine >= 0) {
+        const targetEl = document.getElementById(`yaml-line-${yamlHighlightLine}`);
+        if (targetEl) targetEl.scrollIntoView({ block: "center" });
+      }
+    }
+
+    function stepYamlMatch(delta) {
+      if (!yamlMatches.length) return;
+      yamlMatchIdx = (yamlMatchIdx + delta + yamlMatches.length) % yamlMatches.length;
+      renderYaml(yamlMatches[yamlMatchIdx]);
+    }
+
+    function openYamlForModule(modId) {
+      const m = MOD_BY_ID[modId];
+      if (!m) return;
+      document.getElementById("yaml-file-select").value = m.file;
+      document.getElementById("yaml-search").value = "";
+      yamlMatchIdx = -1;
+      setTab("yaml");
+      renderYaml(0);
+    }
+
+    function openYamlForItem(modId, itemId) {
+      const m = MOD_BY_ID[modId];
+      if (!m) return;
+      document.getElementById("yaml-file-select").value = m.file;
+      document.getElementById("yaml-search").value = itemId;
+      const lines = (RAW_YAML[m.file] || "").split("\n");
+      const exactIdx = lines.findIndex(ln => new RegExp(`^\\s*-\\s*id:\\s*["']?${itemId}["']?\\s*$`).test(ln));
+      const fallbackIdx = exactIdx >= 0 ? exactIdx : lines.findIndex(ln => ln.includes(itemId));
+      yamlMatchIdx = 0;
+      setTab("yaml");
+      renderYaml(fallbackIdx >= 0 ? fallbackIdx : 0);
+    }
+
+    async function copyYaml() {
+      const file = document.getElementById("yaml-file-select").value;
+      const text = RAW_YAML[file] || "";
+      const btn = document.getElementById("yaml-copy-btn");
+      try {
+        await navigator.clipboard.writeText(text);
+        btn.textContent = "Copied!";
+        setTimeout(() => { btn.textContent = "Copy"; }, 1500);
+      } catch {
+        btn.textContent = "Copy failed";
+        setTimeout(() => { btn.textContent = "Copy"; }, 1500);
+      }
+    }
+
+    function downloadYaml() {
+      const file = document.getElementById("yaml-file-select").value;
+      const text = RAW_YAML[file] || "";
+      const blob = new Blob([text], { type: "text/yaml;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = file;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+
     function setTab(tab) {
       activeTab = tab;
-      ["policies", "hypotheses", "tensions", "modules"].forEach(t => {
+      ["policies", "values", "hypotheses", "tensions", "modules", "yaml"].forEach(t => {
         document.getElementById(`view-${t}`).classList.toggle("hidden", t !== tab);
       });
       document.querySelectorAll(".tab-btn").forEach(btn => {
@@ -437,6 +773,9 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           active ? "bg-indigo-600 text-white border-indigo-500" : "bg-slate-900 text-slate-300 border-slate-700 hover:border-indigo-500"
         }`;
       });
+      if (tab === "yaml" && !document.getElementById("yaml-viewer").hasChildNodes()) {
+        renderYaml();
+      }
     }
 
     function renderAll() {
@@ -444,6 +783,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       btn.classList.toggle("hidden", falsifiedHyps.size === 0);
       document.getElementById("falsified-cnt").textContent = falsifiedHyps.size;
       renderPolicies();
+      renderValuesAndGoals();
       renderHypotheses();
       renderTensions();
       renderModules();
@@ -454,6 +794,11 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     document.getElementById("search-input").addEventListener("input", renderAll);
     document.getElementById("module-filter").addEventListener("change", renderAll);
     document.getElementById("flag-filter").addEventListener("change", renderAll);
+    document.getElementById("yaml-file-select").addEventListener("change", () => { yamlMatchIdx = 0; renderYaml(); });
+    document.getElementById("yaml-search").addEventListener("input", () => { yamlMatchIdx = 0; renderYaml(); });
+    document.getElementById("yaml-search").addEventListener("keydown", e => {
+      if (e.key === "Enter") { e.preventDefault(); stepYamlMatch(e.shiftKey ? -1 : 1); }
+    });
 
     initFilters();
     setTab("policies");
@@ -463,6 +808,13 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 </html>
 """
 
-out_html = HTML_TEMPLATE.replace("__DATA_JSON__", json.dumps(DATA))
-(BASE / "explorer.html").write_text(out_html, encoding="utf-8")
-print(f"Wrote explorer.html ({len(out_html):,} bytes)")
+data_json = json.dumps(DATA).replace("</", "<\\/")
+raw_yaml_json = json.dumps(RAW_YAML).replace("</", "<\\/")
+out_html = (
+    HTML_TEMPLATE
+    .replace("__DATA_JSON__", data_json)
+    .replace("__RAW_YAML_JSON__", raw_yaml_json)
+)
+for target in ("explorer.html", "index.html"):
+    (BASE / target).write_text(out_html, encoding="utf-8")
+    print(f"Wrote {target} ({len(out_html):,} bytes)")
