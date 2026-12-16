@@ -6,6 +6,35 @@ from pathlib import Path
 
 BASE = Path(__file__).resolve().parent
 DATA = json.loads((BASE / "data.json").read_text(encoding="utf-8"))
+VAL_DEFS = {
+    "VAL-1": {
+        "definition": "Volt supports institutions that give more decision-making power to the European people. This implies both ensuring that citizens’ representatives hold the bulk of the power and that these representatives have incentives to represent the general interests of their constituency.",
+        "source_ref": "MoP 9.0 CH-5+1 (EU Reform), p. 6",
+    },
+    "VAL-2": {
+        "definition": "Volt supports increased competencies at the European level only if that is the level at which they are best handled. All matters should be handled by the most appropriate level of government.",
+        "source_ref": "MoP 9.0 CH-5+1 (EU Reform), p. 7",
+    },
+    "VAL-3": {
+        "definition": "Volt supports the establishment of institutions that can act effectively, we must avoid the creation and continuation of institutions that are gridlocked by the need for consensus.",
+        "source_ref": "MoP 9.0 CH-5+1 (EU Reform), p. 7",
+    },
+    "VAL-4": {
+        "definition": "Volt supports popular involvement in political decision-making and believes that the people need to have access to what their representatives discuss and decide.",
+        "source_ref": "MoP 9.0 CH-5+1 (EU Reform), p. 7",
+    },
+    "VAL-5": {
+        "definition": "Unlike the current institutional set-up, Volt supports institutions and procedures that citizens can understand and make their own.",
+        "source_ref": "MoP 9.0 CH-5+1 (EU Reform), p. 7",
+    },
+    "VAL-6": {
+        "definition": "Volt supports a system which is, from elections to popular contributions, designed to simplify and encourage citizens’ involvement.",
+        "source_ref": "MoP 9.0 CH-5+1 (EU Reform), p. 7",
+    },
+}
+for v in DATA.get("values", []):
+    if v["id"] in VAL_DEFS:
+        v.update(VAL_DEFS[v["id"]])
 RAW_YAML = {
     m["file"]: (BASE / "output" / m["file"]).read_text(encoding="utf-8")
     for m in DATA["modules"]
@@ -267,6 +296,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
                     <span class="text-[11px] text-slate-400">${s.goals} goals</span>
                   </div>
                   <div class="text-xs font-semibold text-white mt-1">${esc(v.name)}</div>
+                  ${v.definition ? `<p class="text-[11px] text-slate-400 mt-1 line-clamp-3">${esc(v.definition)}</p>` : ""}
                   <div class="flex gap-2 text-[11px] mt-1.5">
                     <span class="text-emerald-400">+help: ${s.help}</span>
                     <span class="text-rose-400">-hurt: ${s.hurt}</span>
@@ -587,10 +617,11 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           <div class="pb-2 border-b border-slate-800">
             <div class="flex items-center justify-between gap-2">
               <span class="font-mono font-bold text-violet-400">${esc(v.id)}</span>
-              <span class="text-slate-400">Guiding Principle / Axiom</span>
+              <span class="text-slate-400">${esc(v.source_ref || "Guiding Principle / Axiom")}</span>
             </div>
             <h2 class="text-sm font-semibold text-white mt-1">${esc(v.name)}</h2>
           </div>
+          ${v.definition ? `<p class="text-slate-200 leading-relaxed">${esc(v.definition)}</p>` : ""}
           <div class="space-y-1">
             <div class="font-semibold uppercase tracking-wider text-slate-400">Goals Serving ${esc(v.id)} (${servingGoals.length})</div>
             <div class="max-h-48 overflow-y-auto space-y-1 pr-1">
