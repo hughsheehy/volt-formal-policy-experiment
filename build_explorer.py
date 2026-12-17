@@ -65,9 +65,9 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       </div>
 
       <nav class="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap pb-1 sm:pb-0">
-        <button data-tab="policies" class="tab-btn text-xs px-3 py-1.5 rounded-md font-medium border cursor-pointer">Policies</button>
         <button data-tab="values" class="tab-btn text-xs px-3 py-1.5 rounded-md font-medium border cursor-pointer">Values &amp; Goals</button>
         <button data-tab="hypotheses" class="tab-btn text-xs px-3 py-1.5 rounded-md font-medium border cursor-pointer">Hypotheses</button>
+        <button data-tab="policies" class="tab-btn text-xs px-3 py-1.5 rounded-md font-medium border cursor-pointer">Policies</button>
         <button data-tab="tensions" class="tab-btn text-xs px-3 py-1.5 rounded-md font-medium border cursor-pointer">Hotspots &amp; Tensions</button>
         <button data-tab="modules" class="tab-btn text-xs px-3 py-1.5 rounded-md font-medium border cursor-pointer">Modules</button>
         <button data-tab="yaml" class="tab-btn text-xs px-3 py-1.5 rounded-md font-medium border cursor-pointer">Raw YAML</button>
@@ -158,8 +158,8 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     const VALS = Object.fromEntries(DATA.values.map(v => [v.id, v]));
     const MOD_BY_ID = Object.fromEntries(DATA.modules.map(m => [m.id, m]));
 
-    let activeTab = "policies";
-    let selected = { kind: "policy", id: DATA.policies[0]?.id };
+    let activeTab = "values";
+    let selected = { kind: "value", id: DATA.values[0]?.id || "VAL-1" };
     const falsifiedHyps = new Set();
     let yamlMatches = [];
     let yamlMatchIdx = -1;
@@ -832,7 +832,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     });
 
     initFilters();
-    setTab("policies");
+    setTab("values");
     renderAll();
   </script>
 </body>
